@@ -3,9 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3200",
-    "build": "next build",
-    "typecheck": "next typegen && tsc --noEmit"
+    "generate": "tsx scripts/generate-public.ts",
+    "dev": "tsx scripts/generate-public.ts && next dev --port 3200",
+    "build": "tsx scripts/generate-public.ts && next build",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
     "@ai-ready-ds/tokens": "workspace:*",
@@ -21,7 +23,9 @@
     "@types/node": "^22.20.8",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "ajv": "^8.20.0",
     "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
     "typescript": "^5.7.0"
   }
 }
