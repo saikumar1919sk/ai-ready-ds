@@ -1,11 +1,4 @@
-import {
-  ApprovalWorkbench,
-  AuditLogRow,
-  Badge,
-  FormField,
-  IdempotencyBanner,
-  Input,
-} from '@ai-ready-ds/ui';
+import { ApprovalWorkbench, AuditLogRow, Badge, IdempotencyBanner } from '@ai-ready-ds/ui';
 
 const APPROVE_PERMISSION = 'billing.credit.approve';
 
@@ -86,7 +79,7 @@ const steps = [
     time: '14:02:12',
     name: 'Checked contract',
     actor: 'agent' as const,
-    outcome: 'inferred' as const,
+    outcome: 'warning' as const,
     detail:
       'Finished with a warning: clause 7.2 was interpreted, not quoted. The contract copy on file is an older version, so confirm the clause still applies.',
   },
@@ -155,26 +148,6 @@ export function FinopsAgentTestScreen() {
           detail={`A ${dispute.amount} credit with this idempotency key was already applied to ${dispute.invoice}. The repeated request was not applied again, so the customer was credited once.`}
         />
       ) : null}
-
-      <section
-        aria-labelledby="reviewer-note-heading"
-        className="flex flex-col gap-md rounded-surface border border-border-subtle bg-surface-raised p-lg"
-      >
-        <h2 id="reviewer-note-heading" className="text-label font-semibold text-text-primary">
-          Reviewer note
-        </h2>
-        <FormField
-          label="Reviewer note"
-          hint="Recorded in the audit log with your decision. Say why you approve or reject the credit."
-        >
-          {(control) => <Input {...control} />}
-        </FormField>
-        {canApprove ? null : (
-          <p className="max-w-prose text-label text-text-secondary">
-            Approval is unavailable. {permissionReason}
-          </p>
-        )}
-      </section>
 
       <ApprovalWorkbench
         itemId={dispute.id}

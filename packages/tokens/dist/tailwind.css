@@ -20,6 +20,9 @@
   --color-confidence-medium: var(--ds-confidence-medium);
   --text-body: var(--ds-font-size-body);
   --text-data: var(--ds-font-size-data);
+  --text-heading-card: var(--ds-font-size-heading-card);
+  --text-heading-page: var(--ds-font-size-heading-page);
+  --text-heading-section: var(--ds-font-size-heading-section);
   --text-label: var(--ds-font-size-label);
   --color-glow-primary: var(--ds-glow-primary);
   --color-glow-secondary: var(--ds-glow-secondary);

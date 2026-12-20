@@ -54,6 +54,27 @@
       }
     },
     {
+      "name": "Textarea",
+      "nodeId": "49:37",
+      "page": "09 · Components",
+      "description": "A multi-line text field for notes and comments. Always labelled, normally through FormField.",
+      "variants": 7,
+      "properties": {
+        "size": [
+          "md",
+          "sm"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus-visible",
+          "disabled",
+          "read-only",
+          "invalid"
+        ]
+      }
+    },
+    {
       "name": "Select",
       "nodeId": "30:187",
       "page": "09 · Components",
@@ -289,7 +310,7 @@
       "nodeId": "32:271",
       "page": "10 · AI patterns",
       "description": "The ordered steps an agent took, with who acted and how each step ended.",
-      "variants": 4,
+      "variants": 5,
       "properties": {
         "status": [
           "complete",
@@ -299,7 +320,8 @@
           "complete",
           "running",
           "with-retry",
-          "failed"
+          "failed",
+          "with-warning"
         ]
       }
     },

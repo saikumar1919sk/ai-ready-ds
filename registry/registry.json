@@ -34,6 +34,16 @@
       "surface": "solid"
     },
     {
+      "name": "textarea",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Textarea",
+      "description": "A multi-line text field for notes and comments. Always labelled, normally through FormField.",
+      "url": "/r/textarea.json",
+      "requiredStates": 6,
+      "surface": "solid"
+    },
+    {
       "name": "select",
       "type": "registry:ui",
       "kind": "component",
@@ -170,7 +180,7 @@
       "title": "Execution trace",
       "description": "The ordered steps an agent took, with who acted and how each step ended.",
       "url": "/r/execution-trace.json",
-      "requiredStates": 4,
+      "requiredStates": 5,
       "surface": "solid"
     },
     {

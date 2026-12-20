@@ -146,6 +146,42 @@
           ]
         }
       }
+    },
+    "heading-page": {
+      "$type": "dimension",
+      "$value": "{font-size.24}",
+      "$description": "Page title (h1). One per screen.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        }
+      }
+    },
+    "heading-section": {
+      "$type": "dimension",
+      "$value": "{font-size.18}",
+      "$description": "Section heading (h2) inside a screen.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        }
+      }
+    },
+    "heading-card": {
+      "$type": "dimension",
+      "$value": "{font-size.15}",
+      "$description": "Heading for a card, panel or dialog (h3).",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FONT_SIZE"
+          ]
+        }
+      }
     }
   }
 }

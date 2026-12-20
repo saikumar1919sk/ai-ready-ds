@@ -2,7 +2,7 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
-import { Button, Checkbox, DataTable, Dialog, FormField, Input, Tabs, Toast, Tooltip } from './index';
+import { Button, Checkbox, DataTable, Dialog, ExecutionTrace, FormField, Input, Tabs, Textarea, Toast, Tooltip } from './index';
 import { ApprovalWorkbench } from './patterns/approval-workbench';
 import { sampleProposal } from './patterns/approval-workbench.contract';
 import { ConfidenceBadge, confidenceLevel } from './patterns/confidence-badge';
@@ -40,6 +40,18 @@ describe('Button', () => {
     const reason = document.getElementById(button.getAttribute('aria-describedby')!);
     expect(reason?.textContent).toBe('Only billing admins can approve credits.');
   });
+
+  it('points at a visible reason instead of adding its own copy', () => {
+    render(
+      <>
+        <p id="why">Only billing admins can approve credits.</p>
+        <Button permission="denied" aria-describedby="why">Approve</Button>
+      </>,
+    );
+    const button = screen.getByRole('button', { name: 'Approve' });
+    expect(button.getAttribute('aria-describedby')).toBe('why');
+    expect(button.textContent).toBe('Approve');
+  });
 });
 
 describe('Checkbox and FormField', () => {
@@ -64,6 +76,30 @@ describe('Checkbox and FormField', () => {
     const described = input.getAttribute('aria-describedby')!.split(' ').map((id) => document.getElementById(id)?.textContent);
     expect(described).toEqual(['Shown to users.', 'Enter at least 3 characters.']);
     expect(screen.getByRole('alert').textContent).toBe('Enter at least 3 characters.');
+  });
+
+  it('wires a Textarea the same way, and lets it take several lines', async () => {
+    const onChange = vi.fn();
+    render(
+      <FormField label="Reviewer note" hint="Saved with your decision in the audit log." error="Enter a note." required>
+        {(c) => <Textarea {...c} onChange={onChange} />}
+      </FormField>,
+    );
+    const field = screen.getByRole('textbox', { name: /Reviewer note/ }) as HTMLTextAreaElement;
+    expect(field.tagName).toBe('TEXTAREA');
+    expect([field.getAttribute('aria-invalid'), field.required]).toEqual(['true', true]);
+    const described = field.getAttribute('aria-describedby')!.split(' ').map((id) => document.getElementById(id)?.textContent);
+    expect(described).toEqual(['Saved with your decision in the audit log.', 'Enter a note.']);
+    await userEvent.type(field, 'Line one{Enter}Line two');
+    expect(field.value).toBe('Line one\nLine two');
+    expect(onChange).toHaveBeenCalled();
+  });
+
+  it('keeps a read-only Textarea readable but unchanged', async () => {
+    render(<Textarea aria-label="Reviewer note" readOnly defaultValue="Clause 7.2 applies." />);
+    const field = screen.getByRole('textbox', { name: 'Reviewer note' }) as HTMLTextAreaElement;
+    await userEvent.type(field, ' More.');
+    expect(field.value).toBe('Clause 7.2 applies.');
   });
 });
 
@@ -183,23 +219,98 @@ describe('AI patterns', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Approve $1,240.00' }));
     expect(onApprove).toHaveBeenCalledTimes(1);
     rerender(<ApprovalWorkbench {...sampleProposal} permission="denied" permissionReason="Only billing admins can approve credits." onApprove={onApprove} />);
-    await userEvent.click(screen.getByRole('button', { name: /Approve \$1,240\.00/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Approve $1,240.00' }));
     expect(onApprove).toHaveBeenCalledTimes(1);
     rerender(<ApprovalWorkbench {...sampleProposal} decision="approved" />);
     expect(screen.queryByRole('button', { name: /Approve/ })).toBeNull();
     expect(screen.getByText(/Approved\. The decision is recorded/)).toBeTruthy();
   });
 
-  it('calls each workbench callback as its contract describes', async () => {
+  it('denies approval only: Approve is disabled, Reject is not, and the reason appears once', async () => {
+    const reason = 'Only billing admins can approve credits.';
     const on = { onApprove: vi.fn(), onReject: vi.fn(), onRequestReview: vi.fn() };
-    const { rerender } = render(<ApprovalWorkbench {...sampleProposal} {...on} />);
+    render(<ApprovalWorkbench {...sampleProposal} {...on} permission="denied" permissionReason={reason} />);
+    const approve = screen.getByRole('button', { name: 'Approve $1,240.00' });
+    const reject = screen.getByRole('button', { name: 'Reject' });
+    const review = screen.getByRole('button', { name: 'Request review' });
+
+    // Approve disabled. It stays focusable, as every denied Button does, so the reason can be read.
+    expect(approve.getAttribute('aria-disabled')).toBe('true');
+    expect(approve.getAttribute('data-state')).toBe('permission-denied');
+    // Reject and Request review enabled.
+    for (const button of [reject, review]) {
+      expect(button.getAttribute('aria-disabled')).toBeNull();
+      expect((button as HTMLButtonElement).disabled).toBe(false);
+      expect(button.getAttribute('data-state')).toBe('default');
+    }
+    // The reason is in the document exactly once, inside the decision bar, and Approve points to it.
+    const article = screen.getByRole('article');
+    expect(article.textContent!.split(reason).length - 1).toBe(1);
+    const shown = screen.getByText(reason);
+    expect(shown.closest('footer')).not.toBeNull();
+    expect(shown.classList.contains('sr-only')).toBe(false);
+    expect(approve.getAttribute('aria-describedby')).toBe(shown.id);
+    expect(reject.getAttribute('aria-describedby')).toBeNull();
+
+    await userEvent.click(approve);
+    await userEvent.click(reject);
+    await userEvent.click(review);
+    expect([on.onApprove, on.onReject, on.onRequestReview].map((f) => f.mock.calls.length)).toEqual([0, 1, 1]);
+  });
+
+  it('gives a reason even when the screen passes none', () => {
+    render(<ApprovalWorkbench {...sampleProposal} permission="denied" />);
+    const approve = screen.getByRole('button', { name: 'Approve $1,240.00' });
+    expect(document.getElementById(approve.getAttribute('aria-describedby')!)?.textContent).toBe('You do not have permission to approve this.');
+  });
+
+  it('passes the reviewer note to each workbench callback', async () => {
+    const on = { onApprove: vi.fn(), onReject: vi.fn(), onRequestReview: vi.fn() };
+    render(<ApprovalWorkbench {...sampleProposal} {...on} />);
+    const note = screen.getByRole('textbox', { name: 'Reviewer note' }) as HTMLTextAreaElement;
+    expect(note.tagName).toBe('TEXTAREA');
+    expect(document.getElementById(note.getAttribute('aria-describedby')!)?.textContent).toBe('Saved with your decision in the audit log.');
+    await userEvent.click(screen.getByRole('button', { name: 'Request review' }));
+    expect(on.onRequestReview).toHaveBeenLastCalledWith('');
+    await userEvent.type(note, 'Clause 7.2 applies.');
     await userEvent.click(screen.getByRole('button', { name: 'Reject' }));
     await userEvent.click(screen.getByRole('button', { name: 'Request review' }));
-    expect([on.onApprove, on.onReject, on.onRequestReview].map((f) => f.mock.calls.length)).toEqual([0, 1, 1]);
-    rerender(<ApprovalWorkbench {...sampleProposal} {...on} permission="denied" permissionReason="Only billing admins can approve credits." />);
-    await userEvent.click(screen.getByRole('button', { name: /Reject/ }));
-    await userEvent.click(screen.getByRole('button', { name: 'Request review' }));
-    expect([on.onApprove, on.onReject, on.onRequestReview].map((f) => f.mock.calls.length)).toEqual([0, 1, 2]);
+    await userEvent.click(screen.getByRole('button', { name: 'Approve $1,240.00' }));
+    expect([on.onReject, on.onRequestReview, on.onApprove].map((f) => f.mock.lastCall)).toEqual([['Clause 7.2 applies.'], ['Clause 7.2 applies.'], ['Clause 7.2 applies.']]);
+  });
+
+  it('keeps the note itself by default, and follows the note prop when controlled', async () => {
+    const onApprove = vi.fn();
+    const onNoteChange = vi.fn();
+    const { rerender } = render(<ApprovalWorkbench {...sampleProposal} defaultNote="Draft." onApprove={onApprove} onNoteChange={onNoteChange} />);
+    const note = () => screen.getByRole('textbox', { name: 'Reviewer note' }) as HTMLTextAreaElement;
+    expect(note().value).toBe('Draft.');
+    await userEvent.type(note(), ' Checked.');
+    expect(note().value).toBe('Draft. Checked.');
+    expect(onNoteChange).toHaveBeenLastCalledWith('Draft. Checked.');
+
+    rerender(<ApprovalWorkbench {...sampleProposal} note="From the screen." onApprove={onApprove} onNoteChange={onNoteChange} />);
+    await userEvent.type(note(), '!');
+    expect(onNoteChange).toHaveBeenLastCalledWith('From the screen.!');
+    expect(note().value).toBe('From the screen.');
+    await userEvent.click(screen.getByRole('button', { name: 'Approve $1,240.00' }));
+    expect(onApprove).toHaveBeenLastCalledWith('From the screen.');
+  });
+
+  it('keeps a written note readable after the decision, and drops an empty one', () => {
+    const { rerender } = render(<ApprovalWorkbench {...sampleProposal} decision="approved" note="Clause 7.2 applies." />);
+    const note = screen.getByRole('textbox', { name: 'Reviewer note' }) as HTMLTextAreaElement;
+    expect([note.value, note.readOnly]).toEqual(['Clause 7.2 applies.', true]);
+    rerender(<ApprovalWorkbench {...sampleProposal} decision="approved" note="" />);
+    expect(screen.queryByRole('textbox', { name: 'Reviewer note' })).toBeNull();
+  });
+
+  it('names a warning step in words and shows its detail', () => {
+    render(<ExecutionTrace label="Trace" steps={[{ id: '1', time: '14:02:11', name: 'propose_credit', actor: 'agent', outcome: 'warning', detail: 'Credit drafted, but the contract clause is ambiguous.' }]} />);
+    const step = within(screen.getByRole('list', { name: 'Trace' })).getByRole('listitem');
+    expect(step.textContent).toContain('Warning');
+    expect(step.textContent).toContain('Credit drafted, but the contract clause is ambiguous.');
+    expect(screen.getByRole('list', { name: 'Trace' }).getAttribute('data-state')).toContain('with-warning');
   });
 
   it('says what was not applied twice, for a credit as well as a charge', () => {

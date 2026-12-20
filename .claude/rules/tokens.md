@@ -10,11 +10,24 @@ Source of truth: `registry/tokens.json`. Tokens marked `"usable": false` are pri
 | Spacing, size | `{p,m,gap,size,h,w,...}-<xs\|sm\|md\|lg\|xl\|2xl\|control\|control-sm\|icon\|row>` | `p-lg`, `gap-sm`, `h-control`, `size-icon` |
 | Radius | `rounded-<control\|surface\|inset\|glass\|pill\|mark>` | `rounded-control` |
 | Font size | `text-<body\|label\|data>` | `text-body` |
+| Heading size | `text-heading-<page\|section\|card>` | `text-heading-section font-semibold`. See "Headings". |
 | Blur | `backdrop-blur-glass` | |
 | Shadow | `shadow-glass` (or `shadow-none`) | Glass layers only |
 | Glow | `bg-glow-{primary,secondary,tertiary}/NN` | Decorative light, on a `pointer-events-none` `aria-hidden` layer |
 
 Also allowed: `0`, `px`, `auto`, `full`, `screen`, `fit`, `min`, `max`, `prose`, and fractions such as `w-1/2`.
+
+## Headings
+
+Each heading level has one size token and one weight. The sizes change with density.
+
+| Element | Utilities | Use |
+|---|---|---|
+| `<h1>` | `text-heading-page font-semibold` | The page title. One per page; the shell owns it. |
+| `<h2>` | `text-heading-section font-semibold` | A section heading inside a screen. |
+| `<h3>` | `text-heading-card font-medium` | The heading of a card, panel or dialog. |
+
+Pick the token by the heading's level, not by how large it should look. Heading text is `text-text-primary`. Do not use Tailwind's own sizes (`text-lg`, `text-xl`) for headings.
 
 ## Rules (enforced by `lint-ui`)
 

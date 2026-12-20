@@ -4,7 +4,7 @@ import { render } from '@testing-library/react';
 import axe from 'axe-core';
 import { describe, expect, it } from 'vitest';
 import { contracts } from './contracts';
-import { Badge, Button, Checkbox, ConfidenceBadge, Input, Select } from './index';
+import { Badge, Button, Checkbox, ConfidenceBadge, Input, Select, Textarea } from './index';
 import { PSEUDO_STATES } from './lib/contract';
 
 type Probe = { id: string; title: string; 'aria-label': string; 'data-probe': string; className: string };
@@ -12,6 +12,7 @@ type Probe = { id: string; title: string; 'aria-label': string; 'data-probe': st
 const nativeSamples: Record<string, (probe: Probe) => React.ReactElement> = {
   button: (p) => <Button {...p}>Approve</Button>,
   input: (p) => <Input {...p} />,
+  textarea: (p) => <Textarea {...p} />,
   select: (p) => <Select {...p} options={[{ value: 'viewer', label: 'Viewer' }]} />,
   checkbox: (p) => <Checkbox {...p} />,
   badge: (p) => <Badge {...p}>Active</Badge>,

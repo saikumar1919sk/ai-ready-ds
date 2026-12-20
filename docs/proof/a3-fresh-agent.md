@@ -110,3 +110,27 @@ Limits of the new checks:
 - M1 compares types. It does not prove a component uses a prop it declares; the pass-through test covers that for `native` only.
 - The screen test runs in jsdom: no colour contrast, no layout, and dark differs from light only by the `data-theme` attribute. On tables it checks the first 20 body rows, because axe takes over a minute on 1,000 rows in jsdom.
 - The finding in problem 6, that the reason shows "under each disabled button", does not match the code: `Button` renders the reason in a screen-reader-only element. Sighted users see no reason unless the screen writes one.
+
+## Applied in round 2
+
+Branch `feat/a3-round-2`. Suggestions 3, 4, 5 and 8 are applied, after the Figma file was changed first: three heading variables, a Textarea component set, a `with-warning` state on Execution trace, and the reviewer note and approve-only denial on the Approval workbench's permission-denied variant. Both snapshots in `figma/` were refreshed from that file. With round 1, all eleven suggestions are now applied.
+
+| # | What changed |
+|---|---|
+| 3 | `ExecutionTrace` has a `warning` outcome. It uses `status.warning`, is labelled "Warning" in words and shows its `detail`. New required state `with-warning`, with a fixture whose last step is a warning. `ai-patterns.md` has an "ExecutionTrace outcomes" table: `grounded` and `inferred` describe the evidence a step relied on; `done`, `warning` and `failed` describe how it ended; `pending` means waiting. The same sentence is in the registry, on the `outcome` prop. |
+| 4 | `ApprovalWorkbench permission="denied"` now disables only the approve button. Reject and Request review stay enabled. The reason is shown once, in the decision bar, and the approve button points to it with `aria-describedby`. A test asserts all three: Approve disabled, Reject enabled, the reason text present exactly once. `CLAUDE.md` and `ai-patterns.md` say so, and no longer tell a screen to write the reason itself. |
+| 4 | To say the reason once, `Button` changed: a denied button that is given `aria-describedby` is described by that element and no longer adds a hidden copy of `permissionReason`. Without `aria-describedby` it behaves as before. |
+| 5 | New core component `Textarea`, the 21st contract: sizes `md` and `sm`, the same six states as `Input`, native `<textarea>` attributes passed through, wired by `FormField` like `Input`. Lint P1 now bans a raw `<textarea>` in design-system source as well as in app code; only `components/textarea.tsx` may render one. |
+| 5 | `ApprovalWorkbench` has the reviewer note built in: `FormField` and `Textarea`, label "Reviewer note", hint "Saved with your decision in the audit log." `onApprove`, `onReject` and `onRequestReview` receive the note text. The note is uncontrolled by default (`defaultNote`), or controlled with `note` and `onNoteChange`. After a decision a written note stays, read-only. |
+| 8 | Three heading tokens, per density: `font-size.heading-page`, `font-size.heading-section` and `font-size.heading-card` (174 tokens). `tokens.md` and the Screens section of `CLAUDE.md` name the style for each level: `<h1>` `text-heading-page font-semibold`, `<h2>` `text-heading-section font-semibold`, `<h3>` `text-heading-card font-medium`. |
+
+Changes to `finops-agent-test.tsx`, and nothing else in it: its own "Reviewer note" section was removed, with the single-line `Input`, the doubled label and the screen's own copy of the permission reason, because the workbench now provides the note and shows the reason; and the "Checked contract" step, whose detail begins "Finished with a warning", changed from `inferred` to `warning`. `finops-approval.tsx` did not need to change.
+
+This closes problems 1, 2, 5 and 6 from the table at the top, and the component half of problem 4: the note now reaches the decision callbacks.
+
+Still open after round 2:
+
+- Problem 4, on the screen: `finops-agent-test.tsx` still passes no `onApprove`, `onReject` or `onRequestReview`, so its buttons do nothing. Its permission reason is now true, because Reject is enabled.
+- Problem 7, on the screen: it still uses `duplicate-detected` and still hard-codes the banner on.
+- Existing headings were not moved to the new tokens. The shell's `<h1>`, the `<h2>` in both screens and the `<h2>` inside `ApprovalWorkbench` still use the sizes they had. No lint rule requires the heading utilities yet.
+- "Approve disabled" means `aria-disabled="true"` with activation blocked, as for every denied `Button`. The button stays focusable so that its reason can be read; it does not have the native `disabled` attribute.

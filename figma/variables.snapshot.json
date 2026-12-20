@@ -2298,6 +2298,60 @@
       }
     },
     {
+      "collection": "Density",
+      "name": "font-size/heading-page",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": "Page title (h1). One per screen.",
+      "web": "var(--ds-font-size-heading-page)",
+      "values": {
+        "Comfortable": {
+          "alias": "font-size/24"
+        },
+        "Compact": {
+          "alias": "font-size/20"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "font-size/heading-section",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": "Section heading (h2) inside a screen.",
+      "web": "var(--ds-font-size-heading-section)",
+      "values": {
+        "Comfortable": {
+          "alias": "font-size/18"
+        },
+        "Compact": {
+          "alias": "font-size/16"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "font-size/heading-card",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": "Heading for a card, panel or dialog (h3).",
+      "web": "var(--ds-font-size-heading-card)",
+      "values": {
+        "Comfortable": {
+          "alias": "font-size/15"
+        },
+        "Compact": {
+          "alias": "font-size/14"
+        }
+      }
+    },
+    {
       "collection": "Semantic",
       "name": "confidence/threshold-high",
       "type": "FLOAT",

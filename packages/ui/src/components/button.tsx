@@ -9,7 +9,7 @@ export const buttonSchema = z.object({
   loading: z.boolean().default(false).describe('Shows a spinner, sets aria-busy and blocks activation. The label stays readable.'),
   disabled: z.boolean().default(false),
   permission: z.enum(['allowed', 'denied']).default('allowed').describe('denied: the user may see the action but not perform it.'),
-  permissionReason: z.string().optional().describe('Announced to assistive technology when permission is denied.'),
+  permissionReason: z.string().optional().describe('Announced to assistive technology when permission is denied. Not shown on screen. Leave it out when aria-describedby points at a visible reason.'),
 });
 
 export type ButtonProps = z.input<typeof buttonSchema> &
@@ -29,6 +29,9 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   const denied = permission === 'denied';
   const blocked = disabled || loading || denied;
   const reasonId = React.useId();
+  // The reason is said once: when the caller points at a visible reason, the button does not add its own copy.
+  const describedBy = rest['aria-describedby'];
+  const ownReason = denied && !describedBy;
   const state = denied ? 'permission-denied' : loading ? 'loading' : disabled ? 'disabled' : 'default';
   return (
     <button
@@ -41,7 +44,6 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
       disabled={disabled && !denied && !loading}
       aria-disabled={blocked || undefined}
       aria-busy={loading || undefined}
-      aria-describedby={denied ? reasonId : rest['aria-describedby']}
       onClick={blocked ? (e) => e.preventDefault() : onClick}
       className={cx(
         'inline-flex select-none items-center justify-center gap-sm whitespace-nowrap rounded-control font-medium transition-colors',
@@ -51,11 +53,12 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
         className,
       )}
       {...rest}
+      aria-describedby={ownReason ? reasonId : describedBy}
     >
       {loading && <Loader2 aria-hidden="true" className="size-icon animate-spin motion-reduce:animate-none" />}
       {denied && <Lock aria-hidden="true" className="size-icon" />}
       {children}
-      {denied && (
+      {ownReason && (
         <span id={reasonId} className="sr-only">
           {permissionReason ?? 'You do not have permission to do this.'}
         </span>

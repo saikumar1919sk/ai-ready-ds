@@ -9,6 +9,7 @@ import { formFieldContract } from './components/form-field.contract';
 import { inputContract } from './components/input.contract';
 import { selectContract } from './components/select.contract';
 import { tabsContract } from './components/tabs.contract';
+import { textareaContract } from './components/textarea.contract';
 import { toastContract } from './components/toast.contract';
 import { tooltipContract } from './components/tooltip.contract';
 import { confidenceBadgeContract } from './patterns/confidence-badge.contract';
@@ -24,6 +25,7 @@ import { streamingTextContract } from './patterns/streaming-text.contract';
 export const contracts: readonly Contract[] = [
   buttonContract,
   inputContract,
+  textareaContract,
   selectContract,
   checkboxContract,
   badgeContract,

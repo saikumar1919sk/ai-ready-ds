@@ -63,6 +63,9 @@ export type SemanticShapeToken =
 export type DensityToken =
   | 'font-size.body'
   | 'font-size.data'
+  | 'font-size.heading-card'
+  | 'font-size.heading-page'
+  | 'font-size.heading-section'
   | 'font-size.label'
   | 'size.control'
   | 'size.control-sm'
