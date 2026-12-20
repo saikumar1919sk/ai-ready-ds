@@ -76,6 +76,14 @@
       ]
     },
     "slots": {},
+    "callbacks": {},
+    "native": {
+      "element": "select",
+      "omitted": [
+        "children"
+      ]
+    },
+    "className": true,
     "requiredStates": [
       "default",
       "hover",

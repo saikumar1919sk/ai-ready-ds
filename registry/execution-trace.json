@@ -100,6 +100,9 @@
       ]
     },
     "slots": {},
+    "callbacks": {},
+    "native": null,
+    "className": true,
     "requiredStates": [
       "complete",
       "running",

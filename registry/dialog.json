@@ -56,6 +56,11 @@
       "children": "The body.",
       "footer": "Actions, primary last."
     },
+    "callbacks": {
+      "onOpenChange": "(open: boolean) => void. Called when the dialog asks to open or close: the trigger, Escape, the Close button or a click outside. Needed when `open` is controlled."
+    },
+    "native": null,
+    "className": false,
     "requiredStates": [
       "closed",
       "open",

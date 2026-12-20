@@ -134,6 +134,9 @@
     "slots": {
       "renderCell": "A function (row, columnKey) that returns custom cell content, for example a Badge."
     },
+    "callbacks": {},
+    "native": null,
+    "className": true,
     "requiredStates": [
       "default",
       "hover",

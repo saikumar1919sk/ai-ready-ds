@@ -59,6 +59,9 @@
     "slots": {
       "children": "One focusable element that the tooltip describes."
     },
+    "callbacks": {},
+    "native": null,
+    "className": false,
     "requiredStates": [
       "closed",
       "open"

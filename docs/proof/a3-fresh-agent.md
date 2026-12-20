@@ -72,7 +72,7 @@ Checked in the browser in light with comfortable density and in dark with compac
 
 It also reported a hole in the test's own rules: every `registry/<name>.json` embeds the component source in `files[].content`, so "may read `registry/*.json`" and "must not read `packages/ui/src/**`" contradict each other. It says it read `meta` only, plus the four-line `cx` source. That is its own report; the main session did not audit its reads.
 
-## Suggested improvements (not applied)
+## Suggested improvements
 
 1. **List event handlers in the registry.** Add `onApprove`, `onReject` and `onRequestReview` to the approval-workbench contract's `meta` (and the same for other components with callbacks), and say in `components.md` where callbacks are documented.
 2. **Fix the confidence-badge accessibility example.** It says "High confidence 0.82"; at the current thresholds 0.82 is Medium. Use a value that matches, or state the level without a number.
@@ -85,3 +85,28 @@ It also reported a hole in the test's own rules: every `registry/<name>.json` em
 9. **Say which `IdempotencyBanner` status means "already applied",** and whether its wording suits credits as well as charges.
 10. **Decide whether agents may read `files[].content`.** If `meta` is the intended interface, say "read `meta`; the embedded source is for installing, not for reading" in `CLAUDE.md`.
 11. **Consider a screen-level check.** Problems 1 to 4 passed the gate. An axe run over each demo screen would have caught the duplicate `<main>`; the others need the documentation fixes above.
+
+## Applied in round 1
+
+Branch `fix/a3-round-1`. Suggestions 1, 2, 6, 7, 9, 10 and 11 are applied. Suggestions 3, 4, 5 and 8 are not: they need Figma changes first. The screen exactly as the subagent wrote it is kept in `docs/proof/a3-round-1/finops-agent-test.tsx.txt`.
+
+| # | What changed |
+|---|---|
+| 1 | `meta` now has `callbacks`, `native` and `className`. Added `onApprove`, `onReject` and `onRequestReview` to approval-workbench. The audit of the other 19 contracts also added `onOpenChange` (dialog), `onValueChange` (tabs), `onDismiss` (toast), `onReport` (quarantined-content), `className` on 12 contracts, and `native` on the six that spread props onto an element (button, input, select, checkbox, badge, confidence-badge). |
+| 1 | New rule **M1**: `defineContract` compares the component's TypeScript props with what the contract lists, in both directions, so `pnpm ui:typecheck` fails and names the props. `lib/contract-drift.check.ts` proves the rule still fires. A test renders each `native` component and checks the attributes reach the element. |
+| 2 | The confidence-badge accessibility example now reads "Medium confidence 0.82". The level is computed from the token thresholds, and a test compares the example with what is rendered. |
+| 6 | `CLAUDE.md` has a "Screens" section: no `<main>`, page background, padding or glow in a screen; headings start at `<h2>`; one named export; how to add a tab. It also says that `ApprovalWorkbench` exposes `permissionReason` to assistive technology only, so a screen shows it once in visible text. |
+| 7 | `components.md` has a "Native attributes" table: for each of the six components, the element, what passes through and the exceptions. |
+| 9 | `IdempotencyBanner` no longer says "charged". It takes `operation` ("credit") and says "The credit was not applied twice", or "Nothing was applied twice" without it. `reconciled` is documented as the status for "already applied", in the contract and in `ai-patterns.md`. |
+| 10 | `CLAUDE.md` says to read `meta`; `files[].content` is for installing. |
+| 11 | New screen test, `apps/demo/src/screens.test.tsx`, in the gate as `pnpm demo:test`: every screen in light and dark, axe on the whole page, exactly one `<main>` and one `<h1>`, no page background, padding or glow in a screen, and every file in `screens/` in the navigation. |
+
+Changes to `finops-agent-test.tsx`, and nothing else in it: the root `<main>` with `min-h-screen`, `bg-surface-base` and `p-xl` became `<div className="flex flex-col gap-lg">`; its `<h1>` became an `<h2>`; the default export was removed. The shell's product name in `app.tsx` became the page's `<h1>`, because no page had one.
+
+Still open after round 1, from the table at the top: problems 1, 2, 4 and 5 (suggestions 3, 4 and 5). The screen still uses `duplicate-detected`, still hard-codes the banner on, and still tells the reviewer they can reject while Reject is disabled.
+
+Limits of the new checks:
+
+- M1 compares types. It does not prove a component uses a prop it declares; the pass-through test covers that for `native` only.
+- The screen test runs in jsdom: no colour contrast, no layout, and dark differs from light only by the `data-theme` attribute. On tables it checks the first 20 body rows, because axe takes over a minute on 1,000 rows in jsdom.
+- The finding in problem 6, that the reason shows "under each disabled button", does not match the code: `Button` renders the reason in a screen-reader-only element. Sighted users see no reason unless the screen writes one.

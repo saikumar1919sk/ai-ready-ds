@@ -58,6 +58,9 @@
       ]
     },
     "slots": {},
+    "callbacks": {},
+    "native": null,
+    "className": true,
     "requiredStates": [
       "grounded",
       "inferred",

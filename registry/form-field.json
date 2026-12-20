@@ -56,6 +56,9 @@
     "slots": {
       "children": "A function that receives the control props (id, aria-describedby, invalid, required, disabled) and returns the control."
     },
+    "callbacks": {},
+    "native": null,
+    "className": true,
     "requiredStates": [
       "default",
       "required",

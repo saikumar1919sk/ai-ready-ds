@@ -70,6 +70,11 @@
     "slots": {
       "panels": "An object with one panel per tab value."
     },
+    "callbacks": {
+      "onValueChange": "(value: string) => void. Called with the tab value when the person selects another tab. Needed when `value` is controlled."
+    },
+    "native": null,
+    "className": true,
     "requiredStates": [
       "default",
       "selected",

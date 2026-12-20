@@ -261,6 +261,13 @@
       ]
     },
     "slots": {},
+    "callbacks": {
+      "onApprove": "() => void. Called when the reviewer activates the approve button. Not called while permission is denied. Record the decision, then pass decision=\"approved\" and the audit entry.",
+      "onReject": "() => void. Called when the reviewer activates Reject. Not called while permission is denied. Confirm first if needed, then pass decision=\"rejected\".",
+      "onRequestReview": "() => void. Called when the reviewer activates Request review. Always available, including while permission is denied."
+    },
+    "native": null,
+    "className": true,
     "requiredStates": [
       "pending",
       "approved",

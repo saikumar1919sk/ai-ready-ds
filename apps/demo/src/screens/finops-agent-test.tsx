@@ -133,12 +133,12 @@ export function FinopsAgentTestScreen() {
   const permissionReason = `You need the ${APPROVE_PERMISSION} permission to approve credits. You can still reject this proposal or ask a billing approver to review it.`;
 
   return (
-    <main className="flex min-h-screen flex-col gap-lg bg-surface-base p-xl text-body text-text-primary">
+    <div className="flex flex-col gap-lg">
       <header className="flex flex-col gap-sm">
         <div className="flex flex-wrap items-center gap-md">
-          <h1 className="text-body font-semibold text-text-primary">
+          <h2 className="text-body font-semibold text-text-primary">
             Dispute {dispute.id}: duplicate charge on {dispute.invoice}
-          </h1>
+          </h2>
           <Badge tone="info">Awaiting review</Badge>
         </div>
         <p className="max-w-prose text-label text-text-secondary">
@@ -203,8 +203,6 @@ export function FinopsAgentTestScreen() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }
-
-export default FinopsAgentTestScreen;

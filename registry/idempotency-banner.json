@@ -15,7 +15,7 @@
     {
       "path": "components/patterns/idempotency-banner.tsx",
       "type": "registry:component",
-      "content": "import * as React from 'react';\nimport { AlertOctagon, CheckCircle2, Copy, RefreshCw } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const idempotencyBannerSchema = z.object({\n  status: z.enum(['duplicate-detected', 'reconciling', 'reconciled', 'conflict']).describe('duplicate-detected: the same request arrived again and was not repeated. reconciling: the outcome is being confirmed. reconciled: confirmed, applied once. conflict: two different outcomes exist and a person must decide.'),\n  idempotencyKey: z.string(),\n  attempts: z.number().int().min(1).describe('How many times the request was received.'),\n  detail: z.string().optional(),\n});\n\nexport type IdempotencyBannerProps = z.input<typeof idempotencyBannerSchema> & {\n  /** One action, for example a Button that opens the two outcomes. Required for conflict. */\n  action?: React.ReactNode;\n  className?: string;\n};\n\nconst ICON = { 'duplicate-detected': Copy, reconciling: RefreshCw, reconciled: CheckCircle2, conflict: AlertOctagon } as const;\nconst TONE = { 'duplicate-detected': 'text-status-info', reconciling: 'text-integrity-pending', reconciled: 'text-status-success', conflict: 'text-status-danger' } as const;\nconst TITLE = {\n  'duplicate-detected': 'This request was already received',\n  reconciling: 'Confirming that it was applied once',\n  reconciled: 'Applied once',\n  conflict: 'Two different outcomes need a decision',\n} as const;\n\n/** Tells the reviewer that a retried operation was, or was not, applied exactly once. */\nexport function IdempotencyBanner({ status, idempotencyKey, attempts, detail, action, className }: IdempotencyBannerProps) {\n  const Icon = ICON[status];\n  return (\n    <div\n      data-ds=\"idempotency-banner\"\n      data-state={status}\n      role={status === 'conflict' ? 'alert' : 'status'}\n      className={cx('flex items-start gap-md rounded-surface border border-border-subtle bg-surface-raised p-lg', className)}\n    >\n      <Icon aria-hidden=\"true\" className={cx('size-icon shrink-0', TONE[status], status === 'reconciling' && 'animate-spin motion-reduce:animate-none')} />\n      <div className=\"flex min-w-0 flex-1 flex-col gap-xs\">\n        <p className=\"text-body font-medium text-text-primary\">{TITLE[status]}</p>\n        <p className=\"text-label text-text-secondary\">\n          Received {attempts} {attempts === 1 ? 'time' : 'times'} with key <span className=\"font-mono text-data text-text-primary\">{idempotencyKey}</span>. Nothing was charged twice.\n        </p>\n        {detail && <p className=\"text-label text-text-secondary\">{detail}</p>}\n        {action && <div className=\"pt-xs\">{action}</div>}\n      </div>\n    </div>\n  );\n}\n"
+      "content": "import * as React from 'react';\nimport { AlertOctagon, CheckCircle2, Copy, RefreshCw } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const idempotencyBannerSchema = z.object({\n  status: z\n    .enum(['duplicate-detected', 'reconciling', 'reconciled', 'conflict'])\n    .describe(\n      'duplicate-detected: the same request arrived again and was not repeated; it does not yet say the first one went through. reconciling: the outcome is being confirmed. reconciled: confirmed, applied exactly once. Use this one for \"already applied\". conflict: two different outcomes exist and a person must decide.',\n    ),\n  idempotencyKey: z.string(),\n  attempts: z.number().int().min(1).describe('How many times the request was received.'),\n  operation: z.string().optional().describe('What the request does, as a lower-case noun: \"credit\", \"charge\", \"refund\", \"payout\". The banner then says \"The credit was not applied twice.\" Without it: \"Nothing was applied twice.\"'),\n  detail: z.string().optional(),\n});\n\nexport type IdempotencyBannerProps = z.input<typeof idempotencyBannerSchema> & {\n  /** One action, for example a Button that opens the two outcomes. Required for conflict. */\n  action?: React.ReactNode;\n  className?: string;\n};\n\nconst ICON = { 'duplicate-detected': Copy, reconciling: RefreshCw, reconciled: CheckCircle2, conflict: AlertOctagon } as const;\nconst TONE = { 'duplicate-detected': 'text-status-info', reconciling: 'text-integrity-pending', reconciled: 'text-status-success', conflict: 'text-status-danger' } as const;\nconst TITLE = {\n  'duplicate-detected': 'This request was already received',\n  reconciling: 'Confirming that it was applied once',\n  reconciled: 'Applied once',\n  conflict: 'Two different outcomes need a decision',\n} as const;\n\n/** Tells the reviewer that a retried operation was, or was not, applied exactly once. */\nexport function IdempotencyBanner({ status, idempotencyKey, attempts, operation, detail, action, className }: IdempotencyBannerProps) {\n  const Icon = ICON[status];\n  return (\n    <div\n      data-ds=\"idempotency-banner\"\n      data-state={status}\n      role={status === 'conflict' ? 'alert' : 'status'}\n      className={cx('flex items-start gap-md rounded-surface border border-border-subtle bg-surface-raised p-lg', className)}\n    >\n      <Icon aria-hidden=\"true\" className={cx('size-icon shrink-0', TONE[status], status === 'reconciling' && 'animate-spin motion-reduce:animate-none')} />\n      <div className=\"flex min-w-0 flex-1 flex-col gap-xs\">\n        <p className=\"text-body font-medium text-text-primary\">{TITLE[status]}</p>\n        <p className=\"text-label text-text-secondary\">\n          Received {attempts} {attempts === 1 ? 'time' : 'times'} with key <span className=\"font-mono text-data text-text-primary\">{idempotencyKey}</span>. {operation ? `The ${operation} was not applied twice.` : 'Nothing was applied twice.'}\n        </p>\n        {detail && <p className=\"text-label text-text-secondary\">{detail}</p>}\n        {action && <div className=\"pt-xs\">{action}</div>}\n      </div>\n    </div>\n  );\n}\n"
     }
   ],
   "meta": {
@@ -36,7 +36,7 @@
             "reconciled",
             "conflict"
           ],
-          "description": "duplicate-detected: the same request arrived again and was not repeated. reconciling: the outcome is being confirmed. reconciled: confirmed, applied once. conflict: two different outcomes exist and a person must decide."
+          "description": "duplicate-detected: the same request arrived again and was not repeated; it does not yet say the first one went through. reconciling: the outcome is being confirmed. reconciled: confirmed, applied exactly once. Use this one for \"already applied\". conflict: two different outcomes exist and a person must decide."
         },
         "idempotencyKey": {
           "type": "string"
@@ -46,6 +46,10 @@
           "minimum": 1,
           "maximum": 9007199254740991,
           "description": "How many times the request was received."
+        },
+        "operation": {
+          "description": "What the request does, as a lower-case noun: \"credit\", \"charge\", \"refund\", \"payout\". The banner then says \"The credit was not applied twice.\" Without it: \"Nothing was applied twice.\"",
+          "type": "string"
         },
         "detail": {
           "type": "string"
@@ -60,6 +64,9 @@
     "slots": {
       "action": "One action. Required when status is conflict."
     },
+    "callbacks": {},
+    "native": null,
+    "className": true,
     "requiredStates": [
       "duplicate-detected",
       "reconciling",
@@ -90,11 +97,15 @@
     "usage": {
       "use": [
         "Use when an agent or a network retry may have sent the same money-moving request twice.",
-        "Always show the idempotency key and the number of attempts."
+        "Always show the idempotency key and the number of attempts.",
+        "Use status=\"reconciled\" when the operation was already applied, exactly once, and that is confirmed.",
+        "Use status=\"duplicate-detected\" when a repeat arrived and was dropped but the first request is not confirmed yet.",
+        "Pass operation (\"credit\", \"charge\", \"refund\") so the sentence names what was not applied twice."
       ],
       "never": [
         "Never dismiss a conflict automatically.",
-        "Never say \"duplicate\" without saying whether anything was applied twice."
+        "Never say \"duplicate\" without saying whether anything was applied twice.",
+        "Never describe a credit or a refund as a charge."
       ]
     }
   }

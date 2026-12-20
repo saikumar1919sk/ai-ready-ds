@@ -1,6 +1,6 @@
 // build-registry: contracts -> registry/<name>.json + registry/registry.json
 // Each item is a shadcn-style registry item, extended with a `meta` block that carries the contract:
-// props as JSON Schema, required states, allowed tokens, accessibility and usage rules.
+// props as JSON Schema, slots, callbacks, native pass-through, required states, allowed tokens, accessibility and usage rules.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,6 +52,11 @@ for (const c of contracts) {
       source: c.files.map((f) => `packages/ui/src/${f}`),
       props: z.toJSONSchema(c.props, { io: 'input' }),
       slots: c.slots ?? {},
+      callbacks: c.callbacks ?? {},
+      // null: only the props, slots and callbacks above are accepted. Otherwise every attribute and event handler
+      // of this element is passed through to it, except the omitted ones.
+      native: c.native ? { element: c.native.element, omitted: [...(c.native.omitted ?? [])] } : null,
+      className: Boolean(c.className || c.native),
       requiredStates: c.requiredStates,
       stateSelectors: c.stateSelectors ?? {},
       tokens: [...c.tokens].sort(),

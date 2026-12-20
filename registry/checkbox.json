@@ -51,6 +51,14 @@
       }
     },
     "slots": {},
+    "callbacks": {},
+    "native": {
+      "element": "input",
+      "omitted": [
+        "type"
+      ]
+    },
+    "className": true,
     "requiredStates": [
       "default",
       "checked",

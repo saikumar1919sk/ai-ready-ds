@@ -6,6 +6,8 @@ import { Button, Checkbox, DataTable, Dialog, FormField, Input, Tabs, Toast, Too
 import { ApprovalWorkbench } from './patterns/approval-workbench';
 import { sampleProposal } from './patterns/approval-workbench.contract';
 import { ConfidenceBadge, confidenceLevel } from './patterns/confidence-badge';
+import { confidenceBadgeContract } from './patterns/confidence-badge.contract';
+import { IdempotencyBanner } from './patterns/idempotency-banner';
 import { QuarantinedContent } from './patterns/quarantined-content';
 import { StreamingText } from './patterns/streaming-text';
 
@@ -186,5 +188,31 @@ describe('AI patterns', () => {
     rerender(<ApprovalWorkbench {...sampleProposal} decision="approved" />);
     expect(screen.queryByRole('button', { name: /Approve/ })).toBeNull();
     expect(screen.getByText(/Approved\. The decision is recorded/)).toBeTruthy();
+  });
+
+  it('calls each workbench callback as its contract describes', async () => {
+    const on = { onApprove: vi.fn(), onReject: vi.fn(), onRequestReview: vi.fn() };
+    const { rerender } = render(<ApprovalWorkbench {...sampleProposal} {...on} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Reject' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Request review' }));
+    expect([on.onApprove, on.onReject, on.onRequestReview].map((f) => f.mock.calls.length)).toEqual([0, 1, 1]);
+    rerender(<ApprovalWorkbench {...sampleProposal} {...on} permission="denied" permissionReason="Only billing admins can approve credits." />);
+    await userEvent.click(screen.getByRole('button', { name: /Reject/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Request review' }));
+    expect([on.onApprove, on.onReject, on.onRequestReview].map((f) => f.mock.calls.length)).toEqual([0, 1, 2]);
+  });
+
+  it('says what was not applied twice, for a credit as well as a charge', () => {
+    const { rerender } = render(<IdempotencyBanner status="reconciled" idempotencyKey="dsp-48213-v3" attempts={2} />);
+    expect(screen.getByRole('status').textContent).toContain('Nothing was applied twice.');
+    rerender(<IdempotencyBanner status="reconciled" idempotencyKey="dsp-48213-v3" attempts={2} operation="credit" />);
+    expect(screen.getByRole('status').textContent).toContain('The credit was not applied twice.');
+    expect(screen.getByRole('status').textContent).not.toContain('charged');
+  });
+
+  it('gives a spoken example in the confidence contract that matches what is rendered', () => {
+    const example = confidenceBadgeContract.a11y.announcements[0]!.match(/"(.+) (\d\.\d\d)"/)!;
+    render(<ConfidenceBadge value={Number(example[2])} />);
+    expect(screen.getByText(example[1]!)).toBeTruthy();
   });
 });

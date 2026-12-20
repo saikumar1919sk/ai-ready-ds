@@ -1,5 +1,7 @@
 // The reference app. Everything here is composed from registry components and semantic tokens;
 // lint rule P1 fails the build if a raw <button>, <input>, <select> or <table> appears.
+// This file is the shell: it owns the page background, the glow layers, the padding, the one <h1> and the one <main>.
+// A screen is a tab panel inside <main>. The rules for screens are in CLAUDE.md under "Screens".
 import { useEffect, useState } from 'react';
 import { Button, Tabs, Tooltip } from '@ai-ready-ds/ui';
 import { FinopsAgentTestScreen } from './screens/finops-agent-test';
@@ -25,7 +27,7 @@ export function App() {
       <div className="relative mx-auto flex w-full max-w-screen flex-col gap-xl p-xl">
         <header className="flex flex-wrap items-center gap-md rounded-glass border border-border-glass bg-surface-glass px-lg py-md shadow-glass backdrop-blur-glass">
           <div className="flex min-w-0 flex-1 flex-col">
-            <p className="font-medium text-text-primary">AI-Ready DS</p>
+            <h1 className="font-medium text-text-primary">AI-Ready DS</h1>
             <p className="text-label text-text-secondary">Reference screens built only from the registry</p>
           </div>
           <Tooltip content="Switches the data-theme attribute. No component re-renders with new values.">

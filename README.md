@@ -38,6 +38,7 @@ packages/ui/
   scripts/figma-components-diff.ts   fails if Figma variants and code props disagree
 registry/                       generated: tokens.json, registry.json, one file per component
 apps/demo/                      FinOps approval and IAM users screens, built only from the registry
+  src/screens.test.tsx          screen-level axe and landmark test, every screen in light and dark
 docs/adr/                       decisions and their reasons
 ```
 
@@ -50,12 +51,13 @@ docs/adr/                       decisions and their reasons
 | `tokens:validate` | A token breaks naming, tier or alias rules, lacks a mode, or a declared pairing misses its contrast minimum |
 | `tokens:build` | The Style Dictionary build errors |
 | `tokens:diff` | A Figma variable and a token differ in value, mode, type, CSS name or description |
-| `ui:typecheck` | A prop or enum value is used that the schema does not define |
+| `ui:typecheck` | A prop or enum value is used that the schema does not define; or a contract's props, slots, callbacks and native attributes differ from the component's real props (M1) |
 | `ui:registry` | A contract cannot be serialised |
 | `ui:lint` | Raw values, non-token utilities (including any shadow other than `shadow-glass`), undeclared tokens, glass on data, glow outside a decorative layer, trust or confidence colours outside their pattern, raw HTML controls in app code |
 | `ui:figma` | A Figma component set and its contract differ in name, description, variant props or states |
 | `ui:test` | A required state has no fixture, cannot be found in the DOM, or has an axe violation; or a behaviour test fails |
 | `demo:typecheck`, `demo:build` | The reference app does not compile |
+| `demo:test` | A screen, in light or dark, has an axe violation, a second `<main>` or `<h1>`, its own page background, padding or glow, or is missing from the navigation |
 
 ## Using it
 

@@ -57,6 +57,11 @@
       ]
     },
     "slots": {},
+    "callbacks": {
+      "onReport": "() => void. Called once when the reviewer activates Report as safe. The content stays quarantined."
+    },
+    "native": null,
+    "className": true,
     "requiredStates": [
       "default",
       "expanded",

@@ -25,6 +25,17 @@ These exist because AI interfaces show things a deterministic app never does: un
 - **G2** `text.muted` never appears on glass.
 - **G3** `glow.*` colours only on decorative, non-interactive layers.
 
+## IdempotencyBanner statuses
+
+| The situation | `status` |
+|---|---|
+| A repeat of the request arrived and was dropped. Whether the first one went through is not confirmed yet. | `duplicate-detected` |
+| The outcome is being confirmed. | `reconciling` |
+| **Already applied**: the operation went through exactly once, and that is confirmed. | `reconciled` |
+| Two different outcomes exist. A person must decide. | `conflict` |
+
+Pass `operation` as a lower-case noun (`"credit"`, `"charge"`, `"refund"`) and the banner says "The credit was not applied twice." Without it the banner says "Nothing was applied twice." Never describe a credit as a charge. Show the banner only when a retry actually happened; do not hard-code it on.
+
 ## Rules a reviewer still checks
 
 - Untrusted content is rendered as plain text. Never pass it to `dangerouslySetInnerHTML`, a markdown renderer or a link.

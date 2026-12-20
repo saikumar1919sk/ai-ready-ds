@@ -57,6 +57,11 @@
     "slots": {
       "action": "One follow-up action, such as Undo."
     },
+    "callbacks": {
+      "onDismiss": "() => void. Called when the person activates Dismiss. The toast does not remove itself; the caller stops rendering it."
+    },
+    "native": null,
+    "className": true,
     "requiredStates": [
       "default",
       "dismissible",
