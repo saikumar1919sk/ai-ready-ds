@@ -43,6 +43,9 @@
     "slots": {
       "action": "One Button that resolves the empty state."
     },
+    "callbacks": {},
+    "native": null,
+    "className": true,
     "requiredStates": [
       "default",
       "with-action"

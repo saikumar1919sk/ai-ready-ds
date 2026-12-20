@@ -7,7 +7,9 @@ export const buttonContract = defineContract({
   kind: 'component',
   description: 'Triggers an action. One primary button per view; everything else is secondary or ghost.',
   files: ['components/button.tsx'],
+  component: Button,
   props: buttonSchema,
+  native: { element: 'button' },
   slots: { children: 'The label. Required: an icon-only button needs aria-label.' },
   requiredStates: ['default', 'hover', 'focus-visible', 'active', 'disabled', 'loading', 'permission-denied'],
   tokens: [

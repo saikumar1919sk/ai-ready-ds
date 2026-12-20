@@ -51,6 +51,9 @@
       ]
     },
     "slots": {},
+    "callbacks": {},
+    "native": null,
+    "className": true,
     "requiredStates": [
       "streaming",
       "complete",

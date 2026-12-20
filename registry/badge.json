@@ -45,6 +45,12 @@
     "slots": {
       "children": "The status in words. Required."
     },
+    "callbacks": {},
+    "native": {
+      "element": "span",
+      "omitted": []
+    },
+    "className": true,
     "requiredStates": [
       "default"
     ],

@@ -52,6 +52,12 @@
       }
     },
     "slots": {},
+    "callbacks": {},
+    "native": {
+      "element": "input",
+      "omitted": []
+    },
+    "className": true,
     "requiredStates": [
       "default",
       "hover",

@@ -73,6 +73,12 @@
     "slots": {
       "children": "The label. Required: an icon-only button needs aria-label."
     },
+    "callbacks": {},
+    "native": {
+      "element": "button",
+      "omitted": []
+    },
+    "className": true,
     "requiredStates": [
       "default",
       "hover",

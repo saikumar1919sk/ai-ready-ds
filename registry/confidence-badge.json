@@ -44,6 +44,12 @@
       ]
     },
     "slots": {},
+    "callbacks": {},
+    "native": {
+      "element": "span",
+      "omitted": []
+    },
+    "className": true,
     "requiredStates": [
       "high",
       "medium",
@@ -65,7 +71,7 @@
       "role": "none",
       "keyboard": [],
       "announcements": [
-        "Read as \"High confidence 0.82\". The meter is decorative and hidden."
+        "Read as \"Medium confidence 0.82\". The meter is decorative and hidden."
       ]
     },
     "usage": {

@@ -8,6 +8,7 @@ export const tooltipContract = defineContract({
   kind: 'component',
   description: 'A short description of a control, shown on hover and on keyboard focus.',
   files: ['components/tooltip.tsx'],
+  component: Tooltip,
   props: tooltipSchema,
   slots: { children: 'One focusable element that the tooltip describes.' },
   requiredStates: ['closed', 'open'],

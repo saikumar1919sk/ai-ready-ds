@@ -3,10 +3,38 @@
 ## Using a component
 
 1. Find it in `registry/registry.json`.
-2. Read `registry/<name>.json`: `meta.props` is the full list of props (JSON Schema, with defaults and enums), `meta.slots` lists the React-node props, `meta.usage` says when to use it and what never to do.
+2. Read `meta` in `registry/<name>.json`. Together these four keys are every prop the component accepts:
+
+   | Key | What it lists |
+   |---|---|
+   | `meta.props` | Value props, as JSON Schema with defaults and enums. |
+   | `meta.slots` | Props that take a React node, or a function that returns one (`children`, `footer`, `renderCell`). |
+   | `meta.callbacks` | Event handlers the component defines, each with its signature and when it fires (`onApprove`, `onOpenChange`). |
+   | `meta.native` | `null`, or the HTML element the remaining props are spread onto. See "Native attributes". |
+
+   `meta.className` says whether `className` is accepted. `meta.usage` says when to use the component and what never to do.
 3. Import from `@ai-ready-ds/ui`.
 
-TypeScript rejects props and enum values that are not in the schema. Do not cast around it.
+TypeScript rejects props and enum values that are not listed. Do not cast around it.
+
+Rule **M1** (checked by `tsc`, in `packages/ui/src/lib/contract.ts`) keeps this true: a contract that lists a prop the component does not accept, or misses one it does, does not compile.
+
+## Native attributes
+
+Six components spread their remaining props onto one HTML element. For these, every attribute and event handler of that element is accepted and reaches it unchanged, apart from the exceptions in the table.
+
+| Component | Element | Passes through, for example | Exceptions |
+|---|---|---|---|
+| `Input` | `<input>` | `value`, `defaultValue`, `onChange`, `onBlur`, `placeholder`, `type`, `name`, `id`, `required`, `autoComplete`, `aria-*`, `data-*`, `className` | `size`, `disabled`, `readOnly` are the design-system props of the same name. `aria-invalid` is set from `invalid`. |
+| `Select` | `<select>` | `value`, `defaultValue`, `onChange`, `name`, `id`, `required`, `aria-*`, `data-*`, `className` | No `children`: pass `options`. `placeholder` is the design-system prop (a disabled first option). `size` and `disabled` are the design-system props. `aria-invalid` is set from `invalid`. |
+| `Checkbox` | `<input type="checkbox">` | `onChange`, `name`, `value`, `id`, `required`, `aria-*`, `data-*`, `className` | No `type`. `checked`, `defaultChecked` and `disabled` are the design-system props. `aria-invalid` is set from `invalid`. |
+| `Button` | `<button>` | `onClick`, `type` (defaults to `button`), `name`, `value`, `form`, `aria-*`, `data-*`, `className` | `disabled` is the design-system prop. `onClick` does not fire while `loading`, `disabled` or `permission="denied"`. |
+| `Badge` | `<span>` | `id`, `title`, `aria-*`, `data-*`, `className` | None. |
+| `ConfidenceBadge` | `<span>` | `id`, `title`, `aria-*`, `data-*`, `className` | None. |
+
+`Input`, `Select`, `Checkbox` and `Button` forward `ref` to the element. Every other component has `meta.native: null` and accepts only its own props, slots and callbacks; an `aria-*` or `data-*` attribute on those is a type error.
+
+`FormField` passes its child function `{ id, aria-describedby, invalid, required, disabled }`. Spread the whole object onto `Input` or `Select` (`{(c) => <Input {...c} value={v} onChange={…} />}`); on `Checkbox` too. Do not put `placeholder` text in place of a label.
 
 ## Required states
 
@@ -33,4 +61,4 @@ Enterprise states to handle in every screen you build:
 
 ## Adding a component
 
-Write the schema and component in `<name>.tsx`, then the contract in `<name>.contract.tsx`. Set `data-ds="<name>"` and `data-state="<state>"` on the root so the state test can find each state. Register it in `contracts.ts` and `index.ts`, then run `pnpm check`.
+Write the schema and component in `<name>.tsx`, then the contract in `<name>.contract.tsx`. In the contract, set `component` and list every non-schema prop: nodes in `slots`, event handlers in `callbacks` (start each description with the signature), `className: true`, and `native: { element, omitted }` if the rest is spread onto an element. If the list and the component's props disagree, `tsc` fails with "M1 meta drift" and names the props. Set `data-ds="<name>"` and `data-state="<state>"` on the root so the state test can find each state. Register it in `contracts.ts` and `index.ts`, then run `pnpm check`.
