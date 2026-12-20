@@ -17,12 +17,15 @@
     "ui:test": "pnpm --filter @ai-ready-ds/ui test",
     "ui:registry": "pnpm --filter @ai-ready-ds/ui registry",
     "ui:lint": "pnpm --filter @ai-ready-ds/ui lint",
-    "check": "pnpm tokens:check && pnpm ui:typecheck && pnpm ui:registry && pnpm ui:lint && pnpm ui:figma && pnpm ui:test && pnpm demo:typecheck && pnpm demo:test && pnpm demo:build",
+    "check": "pnpm tokens:check && pnpm ui:typecheck && pnpm ui:registry && pnpm ui:lint && pnpm ui:figma && pnpm ui:test && pnpm demo:typecheck && pnpm demo:test && pnpm demo:build && pnpm docs:typecheck && pnpm docs:build",
     "demo:typecheck": "pnpm --filter @ai-ready-ds/demo typecheck",
     "demo:test": "pnpm --filter @ai-ready-ds/demo test",
     "demo:build": "pnpm --filter @ai-ready-ds/demo build",
     "demo:dev": "pnpm --filter @ai-ready-ds/demo dev",
-    "ui:figma": "pnpm --filter @ai-ready-ds/ui figma"
+    "ui:figma": "pnpm --filter @ai-ready-ds/ui figma",
+    "docs:dev": "pnpm --filter @ai-ready-ds/docs dev",
+    "docs:typecheck": "pnpm --filter @ai-ready-ds/docs typecheck",
+    "docs:build": "pnpm --filter @ai-ready-ds/docs build"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

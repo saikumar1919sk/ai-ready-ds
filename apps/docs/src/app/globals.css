@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@import "@ai-ready-ds/tokens/tokens.css";
+@import "@ai-ready-ds/tokens/tailwind.css";
+@source "../../../../packages/ui/src";
+
+/* Glass falls back to a solid surface under prefers-reduced-transparency: tokens.css swaps
+   --ds-surface-glass and --ds-blur-glass, so no rule is needed here. */
