@@ -42,7 +42,7 @@ export function Shell({ version, children }: { version: string; children: ReactN
           <span className="font-mono text-data text-text-secondary">v{version}</span>
           <nav aria-label="Sections" className="flex flex-1 flex-wrap items-center gap-xs px-md">
             {sections.map((section) => {
-              const current = pathname === `/${section.slug}`;
+              const current = pathname === `/${section.slug}` || pathname.startsWith(`/${section.slug}/`);
               return (
                 <Link
                   key={section.slug}
