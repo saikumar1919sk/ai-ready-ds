@@ -4,7 +4,7 @@
 // A screen is a tab panel inside <main>. The rules for screens are in CLAUDE.md under "Screens".
 import { useEffect, useState } from 'react';
 import { Button, Tabs, Tooltip } from '@ai-ready-ds/ui';
-import { FinopsAgentTestScreen } from './screens/finops-agent-test';
+import { FinopsAgentTest } from './screens/finops-agent-test';
 import { FinopsApproval } from './screens/finops-approval';
 import { IamUsers } from './screens/iam-users';
 
@@ -49,7 +49,7 @@ export function App() {
               { value: 'iam', label: 'IAM users' },
               { value: 'finops-agent-test', label: 'FinOps fresh-agent test' },
             ]}
-            panels={{ finops: <FinopsApproval />, iam: <IamUsers />, 'finops-agent-test': <FinopsAgentTestScreen /> }}
+            panels={{ finops: <FinopsApproval />, iam: <IamUsers />, 'finops-agent-test': <FinopsAgentTest /> }}
           />
         </main>
       </div>
