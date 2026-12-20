@@ -35,9 +35,12 @@ async function cssBlock({ source, include = [], selector, only }) {
   return file.output.trim();
 }
 
+// Light is the default and also a named theme, so data-theme="light" works on any ancestor, including inside a dark one.
+const LIGHT = ':root,\n[data-theme="light"]';
+
 const light = await cssBlock({
   source: ['tokens/primitives/**/*.tokens.json', 'tokens/semantic/**/*.tokens.json', 'tokens/density/comfortable.tokens.json'],
-  selector: ':root',
+  selector: LIGHT,
 });
 const dark = await cssBlock({
   include: ['tokens/primitives/**/*.tokens.json'],
@@ -56,16 +59,16 @@ const tokensCss = [
   HEADER,
   '/* Default theme: light, comfortable density. */',
   light,
-  ':root {\n  color-scheme: light;\n}',
+  `${LIGHT} {\n  color-scheme: light;\n}`,
   '/* Dark is a peer mode: set data-theme="dark" on any ancestor. */',
   dark,
   '[data-theme="dark"] {\n  color-scheme: dark;\n}',
   '/* Compact density: set data-density="compact" on any ancestor. Colours do not change. */',
   compact,
   '/* Glass elevation: a two-layer shadow coloured by shadow.glass and shadow.glass-edge (cobalt in light, black in dark). */',
-  `:root,\n[data-theme="dark"] {\n  ${cssVar('shadow.glass-elevation')}: 0 10px 28px -4px var(${cssVar('shadow.glass')}), 0 1px 2px 0 var(${cssVar('shadow.glass-edge')});\n}`,
+  `${LIGHT},\n[data-theme="dark"] {\n  ${cssVar('shadow.glass-elevation')}: 0 10px 28px -4px var(${cssVar('shadow.glass')}), 0 1px 2px 0 var(${cssVar('shadow.glass-edge')});\n}`,
   '/* Accessibility: glass falls back to a solid surface when the user asks for less transparency. */',
-  `@media (prefers-reduced-transparency: reduce) {\n  :root,\n  [data-theme="dark"] {\n    ${cssVar('surface.glass')}: var(${cssVar('surface.overlay')});\n    ${cssVar('blur.glass')}: 0px;\n  }\n}`,
+  `@media (prefers-reduced-transparency: reduce) {\n  :root,\n  [data-theme="light"],\n  [data-theme="dark"] {\n    ${cssVar('surface.glass')}: var(${cssVar('surface.overlay')});\n    ${cssVar('blur.glass')}: 0px;\n  }\n}`,
   '',
 ].join('\n\n').replace(/\n{3,}/g, '\n\n');
 
