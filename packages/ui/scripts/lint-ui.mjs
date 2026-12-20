@@ -12,6 +12,7 @@
 //   A4  the accent colour never appears next to a warning meaning
 //   P1  app code builds from registry components: no raw interactive HTML elements.
 //       A raw <textarea> is banned everywhere, design-system source included, except in the Textarea component.
+//   H1  <h1>, <h2> and <h3> use the heading token of their level: text-heading-page, -section, -card, with its weight
 //
 // Run `pnpm ui:registry` first: the allowed tokens come from registry/*.json.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -61,6 +62,11 @@ const WIDTH_PREFIX = new Set(['w', 'min-w', 'max-w', 'basis']);
 const RAW_HTML = new Set(['button', 'input', 'select', 'textarea', 'table', 'dialog']);
 // Elements with exactly one home: outside that file they fail P1 in design-system source as well as in app code.
 const SOLE_OWNER = { textarea: 'packages/ui/src/components/textarea.tsx' };
+
+// The one style of each heading level: [size utility, weight utility]. The same table is in .claude/rules/tokens.md.
+const HEADING = { h1: ['text-heading-page', 'font-semibold'], h2: ['text-heading-section', 'font-semibold'], h3: ['text-heading-card', 'font-medium'] };
+const TEXT_SIZE = new Set([...textSizeKeys, 'xs', 'sm', 'base', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl', '8xl', '9xl'].map((k) => `text-${k}`));
+const FONT_WEIGHT = new Set(['thin', 'extralight', 'light', 'normal', 'medium', 'semibold', 'bold', 'extrabold', 'black'].map((k) => `font-${k}`));
 
 const errors = [];
 const report = (file, rule, msg) => errors.push(`${file}: [${rule}] ${msg}`);
@@ -136,8 +142,29 @@ function lintFile(path) {
     return false;
   };
 
+  /** Every class name written in the element's className, whether a plain string or pieces inside cx(). */
+  const classesOf = (element) => {
+    const attr = element.attributes.properties.find((a) => ts.isJsxAttribute(a) && a.name.getText() === 'className');
+    const found = [];
+    const collect = (n) => {
+      if (ts.isStringLiteral(n) || ts.isNoSubstitutionTemplateLiteral(n)) found.push(...n.text.split(/\s+/).filter(Boolean).map((c) => splitVariants(c).at(-1)));
+      ts.forEachChild(n, collect);
+    };
+    if (attr) collect(attr);
+    return found;
+  };
+
   const visit = (node) => {
     if (ts.isJsxAttribute(node) && node.name.getText() === 'style') report(file, 'T1', 'inline style attribute');
+    if ((ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) && HEADING[node.tagName.getText()]) {
+      const tag = node.tagName.getText();
+      const [size, weight] = HEADING[tag];
+      const classes = classesOf(node);
+      const wrong = classes.filter((c) => (TEXT_SIZE.has(c) && c !== size) || (FONT_WEIGHT.has(c) && c !== weight));
+      if (!classes.includes(size) || !classes.includes(weight) || wrong.length) {
+        report(file, 'H1', `<${tag}> must use "${size} ${weight}"${wrong.length ? ` and not "${wrong.join(' ')}"` : ''}. If the heading should look smaller or larger, it is the wrong level: change the element, not the size`);
+      }
+    }
     if (isApp && (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))) {
       const tag = node.tagName.getText();
       if (RAW_HTML.has(tag)) report(file, 'P1', `raw <${tag}>: use the registry component instead`);

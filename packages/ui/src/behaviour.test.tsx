@@ -1,9 +1,10 @@
 // Behaviour the state matrix cannot express: what happens when a person uses the thing.
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { Button, Checkbox, DataTable, Dialog, ExecutionTrace, FormField, Input, Tabs, Textarea, Toast, Tooltip } from './index';
 import { ApprovalWorkbench } from './patterns/approval-workbench';
+import { AuditLogRow } from './patterns/audit-log-row';
 import { sampleProposal } from './patterns/approval-workbench.contract';
 import { ConfidenceBadge, confidenceLevel } from './patterns/confidence-badge';
 import { confidenceBadgeContract } from './patterns/confidence-badge.contract';
@@ -303,6 +304,146 @@ describe('AI patterns', () => {
     expect([note.value, note.readOnly]).toEqual(['Clause 7.2 applies.', true]);
     rerender(<ApprovalWorkbench {...sampleProposal} decision="approved" note="" />);
     expect(screen.queryByRole('textbox', { name: 'Reviewer note' })).toBeNull();
+  });
+
+  it('confirms a review request once, and takes another only after the note changes', async () => {
+    const onRequestReview = vi.fn();
+    render(<ApprovalWorkbench {...sampleProposal} onRequestReview={onRequestReview} />);
+    const review = screen.getByRole('button', { name: 'Request review' }) as HTMLButtonElement;
+    const status = within(screen.getByRole('article')).getByRole('status');
+    // The live region is there from the start and empty, so that the confirmation is announced when it arrives.
+    expect(status.textContent).toBe('');
+    expect(review.disabled).toBe(false);
+
+    await userEvent.click(review);
+    expect(onRequestReview).toHaveBeenCalledTimes(1);
+    expect(status.textContent).toContain('Review requested');
+    expect(status.closest('footer')).not.toBeNull();
+    expect(review.disabled).toBe(true);
+    await userEvent.click(review);
+    expect(onRequestReview).toHaveBeenCalledTimes(1);
+
+    // A changed note is a new request.
+    await userEvent.type(screen.getByRole('textbox', { name: 'Reviewer note' }), 'Please check clause 7.2.');
+    expect(status.textContent).toBe('');
+    expect(review.disabled).toBe(false);
+    await userEvent.click(review);
+    expect(onRequestReview.mock.calls).toEqual([[''], ['Please check clause 7.2.']]);
+    expect(status.textContent).toContain('Review requested');
+    expect(review.disabled).toBe(true);
+    // Asking for review does not block the decision itself.
+    expect((screen.getByRole('button', { name: 'Reject' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('keeps the confirmation when the screen clears a controlled note, until the reviewer edits it', async () => {
+    const onRequestReview = vi.fn();
+    const { rerender } = render(<ApprovalWorkbench {...sampleProposal} note="First." onRequestReview={onRequestReview} onNoteChange={() => undefined} />);
+    const review = screen.getByRole('button', { name: 'Request review' }) as HTMLButtonElement;
+    const status = within(screen.getByRole('article')).getByRole('status');
+    await userEvent.click(review);
+    // The screen saved the request and emptied the note. That is not an edit by the reviewer.
+    rerender(<ApprovalWorkbench {...sampleProposal} note="" onRequestReview={onRequestReview} onNoteChange={() => undefined} />);
+    expect(status.textContent).toContain('Review requested');
+    expect(review.disabled).toBe(true);
+    await userEvent.type(screen.getByRole('textbox', { name: 'Reviewer note' }), 'x');
+    expect(status.textContent).toBe('');
+    expect(review.disabled).toBe(false);
+  });
+
+  it('offers Request review only when the screen can take the request', () => {
+    const { rerender } = render(<ApprovalWorkbench {...sampleProposal} />);
+    expect(screen.queryByRole('button', { name: 'Request review' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Reject' })).toBeTruthy();
+    rerender(<ApprovalWorkbench {...sampleProposal} onRequestReview={() => undefined} />);
+    expect(screen.getByRole('button', { name: 'Request review' })).toBeTruthy();
+  });
+
+  it('waits for the request to be saved, and confirms nothing if saving fails', async () => {
+    let settle!: { resolve: () => void; reject: (e: Error) => void };
+    const onRequestReview = vi.fn(() => new Promise<void>((resolve, reject) => (settle = { resolve, reject })));
+    render(<ApprovalWorkbench {...sampleProposal} onRequestReview={onRequestReview} />);
+    const review = screen.getByRole('button', { name: 'Request review' }) as HTMLButtonElement;
+    const status = within(screen.getByRole('article')).getByRole('status');
+
+    await userEvent.click(review);
+    expect(review.getAttribute('aria-busy')).toBe('true');
+    expect(status.textContent).toBe('');
+    // A second click while the first is being saved sends nothing.
+    await userEvent.click(review);
+    expect(onRequestReview).toHaveBeenCalledTimes(1);
+    await act(async () => settle.reject(new Error('The server did not respond.')));
+    expect(status.textContent).toBe('');
+    expect([review.getAttribute('aria-busy'), review.disabled]).toEqual([null, false]);
+
+    // The reviewer can try again without touching the note.
+    await userEvent.click(review);
+    expect(onRequestReview).toHaveBeenCalledTimes(2);
+    await act(async () => settle.resolve());
+    expect(status.textContent).toContain('Review requested');
+    expect(review.disabled).toBe(true);
+  });
+
+  it('starts clean for the next item shown in the same workbench', async () => {
+    const { rerender } = render(<ApprovalWorkbench {...sampleProposal} onRequestReview={() => undefined} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Request review' }));
+    rerender(<ApprovalWorkbench {...sampleProposal} itemId="DSP-48214" onRequestReview={() => undefined} />);
+    expect(within(screen.getByRole('article')).getByRole('status').textContent).toBe('');
+    expect((screen.getByRole('button', { name: 'Request review' }) as HTMLButtonElement).disabled).toBe(false);
+  });
+
+  it('moves keyboard focus to the note when Request review disables itself', async () => {
+    render(<ApprovalWorkbench {...sampleProposal} onRequestReview={() => undefined} />);
+    const review = screen.getByRole('button', { name: 'Request review' });
+    review.focus();
+    await userEvent.keyboard('{Enter}');
+    expect((review as HTMLButtonElement).disabled).toBe(true);
+    expect(document.activeElement).toBe(screen.getByRole('textbox', { name: 'Reviewer note' }));
+  });
+
+  it('shows one status message once decided, not the review confirmation as well', async () => {
+    const { rerender } = render(<ApprovalWorkbench {...sampleProposal} onRequestReview={() => undefined} />);
+    await userEvent.click(screen.getByRole('button', { name: 'Request review' }));
+    rerender(<ApprovalWorkbench {...sampleProposal} decision="approved" onRequestReview={() => undefined} />);
+    const statuses = within(screen.getByRole('article')).getAllByRole('status');
+    expect(statuses.map((s) => s.textContent)).toEqual(['Approved. The decision is recorded in the audit log.']);
+  });
+
+  it('renders the audit entry it is given, once, with its note', () => {
+    const entry = { entryId: 'A-991203', action: 'Approved partial credit of $1,240.00', actor: 'a.khan@acme.io', agency: 'human' as const, at: '2026-12-20T14:06:41Z', integrity: 'pending' as const, note: 'Clause 7.2 applies.' };
+    render(<ApprovalWorkbench {...sampleProposal} decision="approved" audit={entry} />);
+    const rows = document.querySelectorAll('[data-ds="audit-log-row"]');
+    expect(rows.length).toBe(1);
+    expect(rows[0]!.textContent).toContain('Note: Clause 7.2 applies.');
+  });
+
+  it('formats the audit time for reading and keeps the raw value in dateTime', () => {
+    const base = { entryId: 'A-991203', action: 'Approved partial credit of $1,240.00', actor: 'a.khan@acme.io', agency: 'human' as const, integrity: 'sealed' as const };
+    const { rerender } = render(<AuditLogRow {...base} at="2026-12-20T14:06:41Z" />);
+    const time = () => document.querySelector('time')!;
+    expect(time().getAttribute('datetime')).toBe('2026-12-20T14:06:41Z');
+    expect(time().textContent).toBe('20 Dec 2026, 14:06:41 UTC');
+    // An offset is converted to UTC for display; dateTime keeps exactly what was passed.
+    rerender(<AuditLogRow {...base} at="2026-12-20T19:36:41+05:30" />);
+    expect(time().getAttribute('datetime')).toBe('2026-12-20T19:36:41+05:30');
+    expect(time().textContent).toBe('20 Dec 2026, 14:06:41 UTC');
+    // Only a full timestamp with Z or an offset names one instant. Anything else is shown as given:
+    // no offset would be read in the viewer's zone, a date alone would gain a time, and loose text can parse as a date.
+    for (const given of ['2026-12-20T14:06:41', '2026-12-20', 'Entry 12', 'earlier today', '7']) {
+      rerender(<AuditLogRow {...base} at={given} />);
+      expect([time().textContent, time().getAttribute('datetime')]).toEqual([given, given]);
+    }
+    rerender(<AuditLogRow {...base} at="2026-12-20T14:06:41.250+0000" />);
+    expect(time().textContent).toBe('20 Dec 2026, 14:06:41 UTC');
+  });
+
+  it('shows the reviewer note on its own line, apart from the action', () => {
+    const base = { entryId: 'A-991203', action: 'Approved partial credit of $1,240.00', actor: 'a.khan@acme.io', agency: 'human' as const, at: '2026-12-20T14:06:41Z', integrity: 'pending' as const };
+    const { rerender } = render(<AuditLogRow {...base} note="Clause 7.2 applies." />);
+    const note = screen.getByText('Note: Clause 7.2 applies.');
+    expect(note.tagName).toBe('P');
+    expect(screen.getByText(base.action).textContent).toBe(base.action);
+    rerender(<AuditLogRow {...base} />);
+    expect(screen.queryByText(/^Note:/)).toBeNull();
   });
 
   it('names a warning step in words and shows its detail', () => {

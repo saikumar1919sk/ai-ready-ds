@@ -22,7 +22,7 @@
     {
       "path": "components/patterns/approval-workbench.tsx",
       "type": "registry:component",
-      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { Button } from '@/components/ui/button';\nimport { FormField } from '@/components/ui/form-field';\nimport { Textarea } from '@/components/ui/textarea';\nimport { cx } from '@/lib/cx';\nimport { AuditLogRow, auditLogRowSchema } from './audit-log-row';\nimport { CitationChip, citationChipSchema } from './citation-chip';\nimport { ConfidenceBadge } from './confidence-badge';\nimport { ExecutionTrace, traceStepSchema } from './execution-trace';\nimport { QuarantinedContent, quarantinedContentSchema } from './quarantined-content';\n\nexport const approvalWorkbenchSchema = z.object({\n  itemId: z.string().describe('The id of the thing being decided, for example a dispute number.'),\n  title: z.string().describe('What the agent proposes, including the amount.'),\n  subtitle: z.string().optional(),\n  confidence: z.number().min(0).max(1),\n  citations: z.array(citationChipSchema).default([]),\n  quarantined: z.array(quarantinedContentSchema).default([]).describe('Untrusted content the agent set aside while working.'),\n  steps: z.array(traceStepSchema),\n  audit: auditLogRowSchema.optional().describe('The audit entry for this decision, once one exists.'),\n  decision: z.enum(['pending', 'approved', 'rejected']).default('pending'),\n  permission: z.enum(['allowed', 'denied']).default('allowed').describe('denied: the reviewer may not approve. Only the approve button is disabled; Reject and Request review stay available.'),\n  permissionReason: z.string().optional().describe('Why the reviewer may not approve. Shown once, in the decision bar, and linked to the approve button. Do not repeat it on the screen.'),\n  approveLabel: z.string().default('Approve'),\n  note: z.string().optional().describe('The reviewer note, when the screen controls it. Pass it together with onNoteChange. Leave it out and the workbench keeps the note itself.'),\n  defaultNote: z.string().default('').describe('The starting text of the reviewer note when the workbench keeps it itself. Ignored when note is passed.'),\n});\n\nexport type ApprovalWorkbenchProps = z.input<typeof approvalWorkbenchSchema> & {\n  onApprove?: (note: string) => void;\n  onReject?: (note: string) => void;\n  onRequestReview?: (note: string) => void;\n  onNoteChange?: (note: string) => void;\n  className?: string;\n};\n\nconst OUTCOME = { approved: 'Approved. The decision is recorded in the audit log.', rejected: 'Rejected. The decision is recorded in the audit log.' } as const;\nconst NO_REASON = 'You do not have permission to approve this.';\n\n/**\n * Where a person decides on one agent proposal. Evidence and the reviewer note sit on a solid card;\n * the decision bar is frosted glass because it floats above the evidence.\n */\nexport function ApprovalWorkbench({ itemId, title, subtitle, confidence, citations = [], quarantined = [], steps, audit, decision = 'pending', permission = 'allowed', permissionReason, approveLabel = 'Approve', note, defaultNote = '', onApprove, onReject, onRequestReview, onNoteChange, className }: ApprovalWorkbenchProps) {\n  const headingId = React.useId();\n  const reasonId = React.useId();\n  const [ownNote, setOwnNote] = React.useState(defaultNote);\n  const noteText = note ?? ownNote;\n  const pending = decision === 'pending';\n  const denied = permission === 'denied';\n  const state = [decision, denied && 'permission-denied'].filter(Boolean).join(' ');\n  return (\n    <article data-ds=\"approval-workbench\" data-state={state} aria-labelledby={headingId} className={cx('flex flex-col gap-lg', className)}>\n      <div className=\"flex flex-col gap-lg rounded-surface border border-border-subtle bg-surface-raised p-xl\">\n        <header className=\"flex flex-wrap items-start gap-md\">\n          <div className=\"flex min-w-0 flex-1 flex-col gap-xs\">\n            <h2 id={headingId} className=\"text-lg font-medium text-text-primary\">\n              <span className=\"font-mono text-data text-text-secondary\">{itemId}</span> {title}\n            </h2>\n            {subtitle && <p className=\"text-label text-text-secondary\">{subtitle}</p>}\n          </div>\n          <ConfidenceBadge value={confidence} />\n        </header>\n        {citations.length > 0 && (\n          <ul aria-label=\"Sources\" className=\"flex flex-wrap gap-sm\">\n            {citations.map((c) => (\n              <li key={c.index} className=\"max-w-full\">\n                <CitationChip {...c} />\n              </li>\n            ))}\n          </ul>\n        )}\n        {quarantined.map((q) => (\n          <QuarantinedContent key={q.detectedAt + q.source} {...q} />\n        ))}\n        <ExecutionTrace label=\"How the agent reached this proposal\" steps={steps} />\n        {/* Once decided, the note is part of the record: it stays readable but can no longer change. An empty one is not shown. */}\n        {(pending || noteText !== '') && (\n          <FormField label=\"Reviewer note\" hint=\"Saved with your decision in the audit log.\">\n            {(control) => (\n              <Textarea\n                {...control}\n                readOnly={!pending}\n                value={noteText}\n                onChange={(e) => {\n                  if (note === undefined) setOwnNote(e.target.value);\n                  onNoteChange?.(e.target.value);\n                }}\n              />\n            )}\n          </FormField>\n        )}\n        {audit && <AuditLogRow {...audit} />}\n      </div>\n      <footer className=\"sticky bottom-lg flex flex-wrap items-center gap-sm rounded-glass border border-border-glass bg-surface-glass px-lg py-md shadow-glass backdrop-blur-glass\">\n        {pending ? (\n          <>\n            {denied ? (\n              <p id={reasonId} className=\"min-w-0 flex-1 text-label text-text-primary\">\n                {permissionReason ?? NO_REASON}\n              </p>\n            ) : (\n              <p className=\"min-w-0 flex-1 text-label text-text-secondary\">Your decision is recorded in the audit log.</p>\n            )}\n            <Button variant=\"ghost\" onClick={() => onRequestReview?.(noteText)}>\n              Request review\n            </Button>\n            <Button onClick={() => onReject?.(noteText)}>Reject</Button>\n            <Button variant=\"primary\" permission={permission} aria-describedby={denied ? reasonId : undefined} onClick={() => onApprove?.(noteText)}>\n              {approveLabel}\n            </Button>\n          </>\n        ) : (\n          <p role=\"status\" className=\"text-label font-medium text-text-primary\">\n            {OUTCOME[decision]}\n          </p>\n        )}\n      </footer>\n    </article>\n  );\n}\n"
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { Button } from '@/components/ui/button';\nimport { FormField } from '@/components/ui/form-field';\nimport { Textarea } from '@/components/ui/textarea';\nimport { cx } from '@/lib/cx';\nimport { AuditLogRow, auditLogRowSchema } from './audit-log-row';\nimport { CitationChip, citationChipSchema } from './citation-chip';\nimport { ConfidenceBadge } from './confidence-badge';\nimport { ExecutionTrace, traceStepSchema } from './execution-trace';\nimport { QuarantinedContent, quarantinedContentSchema } from './quarantined-content';\n\nexport const approvalWorkbenchSchema = z.object({\n  itemId: z.string().describe('The id of the thing being decided, for example a dispute number. Rendered with title as the workbench\\'s own <h2>.'),\n  title: z.string().describe('What the agent proposes, including the amount. Rendered with itemId as the <h2>; do not repeat it above the workbench.'),\n  subtitle: z.string().optional().describe('One line under the heading.'),\n  confidence: z.number().min(0).max(1).describe('The raw model score. Rendered as a ConfidenceBadge in the header; do not add another.'),\n  citations: z.array(citationChipSchema).default([]).describe('Rendered as a list of CitationChip, labelled \"Sources\".'),\n  quarantined: z.array(quarantinedContentSchema).default([]).describe('Untrusted content the agent set aside while working. Each item is rendered as a QuarantinedContent block, collapsed.'),\n  steps: z.array(traceStepSchema).describe('Rendered as an ExecutionTrace. When the decision is made, change the step that was pending to done or failed.'),\n  audit: auditLogRowSchema.optional().describe('The audit entry for this decision, once one exists. Rendered as an AuditLogRow under the reviewer note. This is where the entry is shown: do not also put it in another list on the same screen.'),\n  decision: z.enum(['pending', 'approved', 'rejected']).default('pending').describe('approved or rejected: the decision bar shows the outcome in a role=\"status\" message in place of the buttons, and the reviewer note becomes read-only (an empty note is not shown).'),\n  permission: z.enum(['allowed', 'denied']).default('allowed').describe('denied: the reviewer may not approve. Only the approve button is disabled; Reject and Request review stay available.'),\n  permissionReason: z.string().optional().describe('Why the reviewer may not approve. Shown once, in the decision bar, and linked to the approve button. Do not repeat it on the screen.'),\n  approveLabel: z.string().default('Approve'),\n  note: z.string().optional().describe('The reviewer note, when the screen controls it. The workbench renders the field itself, a Textarea labelled \"Reviewer note\". Pass it together with onNoteChange. Leave it out and the workbench keeps the note itself.'),\n  defaultNote: z.string().default('').describe('The starting text of the reviewer note when the workbench keeps it itself. Ignored when note is passed.'),\n});\n\nexport type ApprovalWorkbenchProps = z.input<typeof approvalWorkbenchSchema> & {\n  onApprove?: (note: string) => void;\n  onReject?: (note: string) => void;\n  onRequestReview?: (note: string) => void | Promise<void>;\n  onNoteChange?: (note: string) => void;\n  className?: string;\n};\n\nconst OUTCOME = { approved: 'Approved. The decision is recorded in the audit log.', rejected: 'Rejected. The decision is recorded in the audit log.' } as const;\nconst REVIEW_REQUESTED = 'Review requested. Change the note to request another.';\nconst NO_REASON = 'You do not have permission to approve this.';\n\n/**\n * Where a person decides on one agent proposal. Evidence and the reviewer note sit on a solid card;\n * the decision bar is frosted glass because it floats above the evidence.\n */\nexport function ApprovalWorkbench({ itemId, title, subtitle, confidence, citations = [], quarantined = [], steps, audit, decision = 'pending', permission = 'allowed', permissionReason, approveLabel = 'Approve', note, defaultNote = '', onApprove, onReject, onRequestReview, onNoteChange, className }: ApprovalWorkbenchProps) {\n  const headingId = React.useId();\n  const reasonId = React.useId();\n  const [ownNote, setOwnNote] = React.useState(defaultNote);\n  const noteText = note ?? ownNote;\n  // The item a review was requested for. Held by item, so the next proposal shown in the same workbench starts clean.\n  // It is cleared when the reviewer edits the note: the same request cannot be sent twice, and a changed note is a new one.\n  const [requestedFor, setRequestedFor] = React.useState<string | null>(null);\n  const [requesting, setRequesting] = React.useState(false);\n  const reviewRequested = requestedFor === itemId;\n  const noteRef = React.useRef<HTMLTextAreaElement>(null);\n  const reviewRef = React.useRef<HTMLButtonElement>(null);\n\n  const confirmReview = () => {\n    // The button is about to be disabled. If focus is on it, move it to the note, so a keyboard user keeps their place.\n    if (document.activeElement === reviewRef.current) noteRef.current?.focus();\n    setRequestedFor(itemId);\n  };\n  const requestReview = () => {\n    if (!onRequestReview || requesting) return;\n    const result = onRequestReview(noteText);\n    if (!(result instanceof Promise)) return confirmReview();\n    // The screen is saving the request. Confirm only once it has; if it fails, say nothing and let the reviewer try again.\n    setRequesting(true);\n    result.then(confirmReview, () => undefined).finally(() => setRequesting(false));\n  };\n  const pending = decision === 'pending';\n  const denied = permission === 'denied';\n  const state = [decision, denied && 'permission-denied'].filter(Boolean).join(' ');\n  return (\n    <article data-ds=\"approval-workbench\" data-state={state} aria-labelledby={headingId} className={cx('flex flex-col gap-lg', className)}>\n      <div className=\"flex flex-col gap-lg rounded-surface border border-border-subtle bg-surface-raised p-xl\">\n        <header className=\"flex flex-wrap items-start gap-md\">\n          <div className=\"flex min-w-0 flex-1 flex-col gap-xs\">\n            <h2 id={headingId} className=\"text-heading-section font-semibold text-text-primary\">\n              <span className=\"font-mono text-data text-text-secondary\">{itemId}</span> {title}\n            </h2>\n            {subtitle && <p className=\"text-label text-text-secondary\">{subtitle}</p>}\n          </div>\n          <ConfidenceBadge value={confidence} />\n        </header>\n        {citations.length > 0 && (\n          <ul aria-label=\"Sources\" className=\"flex flex-wrap gap-sm\">\n            {citations.map((c) => (\n              <li key={c.index} className=\"max-w-full\">\n                <CitationChip {...c} />\n              </li>\n            ))}\n          </ul>\n        )}\n        {quarantined.map((q) => (\n          <QuarantinedContent key={q.detectedAt + q.source} {...q} />\n        ))}\n        <ExecutionTrace label=\"How the agent reached this proposal\" steps={steps} />\n        {/* Once decided, the note is part of the record: it stays readable but can no longer change. An empty one is not shown. */}\n        {(pending || noteText !== '') && (\n          <FormField label=\"Reviewer note\" hint=\"Saved with your decision in the audit log.\">\n            {(control) => (\n              <Textarea\n                {...control}\n                ref={noteRef}\n                readOnly={!pending}\n                value={noteText}\n                onChange={(e) => {\n                  setRequestedFor(null);\n                  if (note === undefined) setOwnNote(e.target.value);\n                  onNoteChange?.(e.target.value);\n                }}\n              />\n            )}\n          </FormField>\n        )}\n        {audit && <AuditLogRow {...audit} />}\n      </div>\n      <footer className=\"sticky bottom-lg flex flex-wrap items-center gap-sm rounded-glass border border-border-glass bg-surface-glass px-lg py-md shadow-glass backdrop-blur-glass\">\n        {pending ? (\n          <>\n            <div className=\"flex min-w-0 flex-1 flex-col\">\n              {denied ? (\n                <p id={reasonId} className=\"text-label text-text-primary\">\n                  {permissionReason ?? NO_REASON}\n                </p>\n              ) : (\n                <p className=\"text-label text-text-secondary\">Your decision is recorded in the audit log.</p>\n              )}\n              {/* Always in the DOM, empty until a review is requested, so that the confirmation is announced when it appears. */}\n              <p role=\"status\" className=\"text-label font-medium text-text-primary\">\n                {reviewRequested ? REVIEW_REQUESTED : ''}\n              </p>\n            </div>\n            {/* Without a handler there is nothing to request, so the action is not offered. */}\n            {onRequestReview && (\n              <Button ref={reviewRef} variant=\"ghost\" loading={requesting} disabled={reviewRequested} onClick={requestReview}>\n                Request review\n              </Button>\n            )}\n            <Button onClick={() => onReject?.(noteText)}>Reject</Button>\n            <Button variant=\"primary\" permission={permission} aria-describedby={denied ? reasonId : undefined} onClick={() => onApprove?.(noteText)}>\n              {approveLabel}\n            </Button>\n          </>\n        ) : (\n          <p role=\"status\" className=\"text-label font-medium text-text-primary\">\n            {OUTCOME[decision]}\n          </p>\n        )}\n      </footer>\n    </article>\n  );\n}\n"
     }
   ],
   "meta": {
@@ -37,22 +37,25 @@
       "properties": {
         "itemId": {
           "type": "string",
-          "description": "The id of the thing being decided, for example a dispute number."
+          "description": "The id of the thing being decided, for example a dispute number. Rendered with title as the workbench's own <h2>."
         },
         "title": {
           "type": "string",
-          "description": "What the agent proposes, including the amount."
+          "description": "What the agent proposes, including the amount. Rendered with itemId as the <h2>; do not repeat it above the workbench."
         },
         "subtitle": {
+          "description": "One line under the heading.",
           "type": "string"
         },
         "confidence": {
           "type": "number",
           "minimum": 0,
-          "maximum": 1
+          "maximum": 1,
+          "description": "The raw model score. Rendered as a ConfidenceBadge in the header; do not add another."
         },
         "citations": {
           "default": [],
+          "description": "Rendered as a list of CitationChip, labelled \"Sources\".",
           "type": "array",
           "items": {
             "type": "object",
@@ -90,7 +93,7 @@
         },
         "quarantined": {
           "default": [],
-          "description": "Untrusted content the agent set aside while working.",
+          "description": "Untrusted content the agent set aside while working. Each item is rendered as a QuarantinedContent block, collapsed.",
           "type": "array",
           "items": {
             "type": "object",
@@ -101,7 +104,7 @@
               },
               "source": {
                 "type": "string",
-                "description": "Where it came from, in words a reviewer understands."
+                "description": "Where it came from, as a noun phrase a reviewer understands, with no capital and no full stop: \"support thread 8841\", \"the customer's email of 18 December\". The component puts \"From\" before it and a full stop after it: \"From support thread 8841.\""
               },
               "detectedAt": {
                 "type": "string",
@@ -159,7 +162,7 @@
                   "warning",
                   "failed"
                 ],
-                "description": "grounded and inferred: the evidence the step relied on. done, warning and failed: how the step ended. pending: waiting. quarantined: the step set untrusted content aside. With warning, say what the concern is in detail."
+                "description": "grounded and inferred: the evidence the step relied on. done, warning and failed: how the step ended. pending: waiting for approval or for another step; once the decision is made, the screen changes it to done or failed. quarantined: the step set untrusted content aside. With warning, say what the concern is in detail."
               },
               "detail": {
                 "type": "string"
@@ -178,10 +181,11 @@
               "actor",
               "outcome"
             ]
-          }
+          },
+          "description": "Rendered as an ExecutionTrace. When the decision is made, change the step that was pending to done or failed."
         },
         "audit": {
-          "description": "The audit entry for this decision, once one exists.",
+          "description": "The audit entry for this decision, once one exists. Rendered as an AuditLogRow under the reviewer note. This is where the entry is shown: do not also put it in another list on the same screen.",
           "type": "object",
           "properties": {
             "entryId": {
@@ -190,7 +194,7 @@
             },
             "action": {
               "type": "string",
-              "description": "What was done, in the past tense."
+              "description": "What was done, in the past tense. Only the action: a reviewer note goes in note."
             },
             "actor": {
               "type": "string",
@@ -206,7 +210,7 @@
             },
             "at": {
               "type": "string",
-              "description": "When, as an ISO 8601 timestamp."
+              "description": "When, as an ISO 8601 timestamp. It must end in Z or an offset, or it is shown exactly as given. Pass the raw value: the row formats it for display (\"20 Dec 2026, 14:06:41 UTC\") inside a <time> element whose dateTime keeps the value as given."
             },
             "integrity": {
               "type": "string",
@@ -221,6 +225,10 @@
             "hash": {
               "description": "Content hash of a sealed entry.",
               "type": "string"
+            },
+            "note": {
+              "description": "The reviewer note saved with this entry, as plain text. Shown on a second line, after the word \"Note\". Put the note here, never in action.",
+              "type": "string"
             }
           },
           "required": [
@@ -234,6 +242,7 @@
         },
         "decision": {
           "default": "pending",
+          "description": "approved or rejected: the decision bar shows the outcome in a role=\"status\" message in place of the buttons, and the reviewer note becomes read-only (an empty note is not shown).",
           "type": "string",
           "enum": [
             "pending",
@@ -259,7 +268,7 @@
           "type": "string"
         },
         "note": {
-          "description": "The reviewer note, when the screen controls it. Pass it together with onNoteChange. Leave it out and the workbench keeps the note itself.",
+          "description": "The reviewer note, when the screen controls it. The workbench renders the field itself, a Textarea labelled \"Reviewer note\". Pass it together with onNoteChange. Leave it out and the workbench keeps the note itself.",
           "type": "string"
         },
         "defaultNote": {
@@ -279,7 +288,7 @@
     "callbacks": {
       "onApprove": "(note: string) => void. Called with the reviewer note when the reviewer activates the approve button. Not called while permission is denied. Record the decision and the note, then pass decision=\"approved\" and the audit entry.",
       "onReject": "(note: string) => void. Called with the reviewer note when the reviewer activates Reject. Available while permission is denied: denial covers approval only. Confirm first if needed, then pass decision=\"rejected\".",
-      "onRequestReview": "(note: string) => void. Called with the reviewer note when the reviewer activates Request review. Always available, including while permission is denied.",
+      "onRequestReview": "(note: string) => void | Promise<void>. Called with the reviewer note when the reviewer activates Request review. Available while permission is denied. Request review is shown only when this is passed. Record the request. If saving can fail, return the promise: the button shows loading until it settles, and the workbench confirms only if it resolves; on rejection it confirms nothing, so show the error yourself. The confirmation is a role=\"status\" message, \"Review requested\", and Request review is then disabled until the reviewer edits the note, so the same request is not sent twice. Do not add a confirmation of your own.",
       "onNoteChange": "(note: string) => void. Called with the new text each time the reviewer edits the note. Needed only when the screen controls the note through the note prop."
     },
     "native": null,
@@ -313,6 +322,7 @@
       "announcements": [
         "The proposal title labels the region.",
         "The outcome is announced through role=\"status\".",
+        "A review request is confirmed through role=\"status\": \"Review requested\". Request review is then disabled until the reviewer edits the note; if it had focus, focus moves to the reviewer note.",
         "Without permission, the approve button is aria-disabled and described by the reason shown in the decision bar. Reject and Request review are unaffected.",
         "The reviewer note is labelled \"Reviewer note\" and described by its hint."
       ]
@@ -320,6 +330,8 @@
     "usage": {
       "use": [
         "Use for every agent action that needs human sign-off.",
+        "Pass the data and let the workbench render it: the <h2> from itemId and title, a ConfidenceBadge from confidence, CitationChips from citations, a QuarantinedContent block for each item in quarantined, an ExecutionTrace from steps, the reviewer note, and an AuditLogRow from audit.",
+        "When the decision is made, pass the new decision, pass its audit entry as audit, and change the step that was waiting for approval to done or failed.",
         "Put the amount in the approve button label.",
         "Show quarantined content and the full trace before the decision.",
         "Use the built-in reviewer note. Each decision callback receives its text; save it with the audit entry.",
@@ -327,6 +339,9 @@
       ],
       "never": [
         "Never add a second reviewer note field next to the workbench.",
+        "Never repeat the audit entry in another list on the same screen; the workbench already shows it.",
+        "Never render a second confidence badge, citation list, quarantine block or trace for the same proposal beside the workbench.",
+        "Never add your own confirmation after Request review; the workbench shows one.",
         "Never repeat permissionReason elsewhere on the screen; the decision bar already shows it.",
         "Never auto-approve, whatever the confidence.",
         "Never hide the trace or quarantined content behind a tab.",

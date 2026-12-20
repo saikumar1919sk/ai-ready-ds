@@ -39,21 +39,51 @@ It runs, in order: token validation and contrast, token build, Figma drift check
 
 ## Screens
 
-A screen is one file in `apps/demo/src/screens/`. The shell, `apps/demo/src/app.tsx`, renders it as a tab panel inside the page's only `<main>`. The shell already provides the page: the white base, the three glow layers, the padding, the glass header with the theme and density switches, and the `<h1>`.
+A screen is one file in `apps/demo/src/screens/`. The shell, `apps/demo/src/app.tsx`, renders it as a tab panel inside the page's only `<main>`. The shell already provides the page: the white base, the three glow layers, the padding, the glass header with the Scenario select and the theme and density switches, and the `<h1>`.
 
 - **No `<main>`.** The root of a screen is a plain `<div className="flex flex-col gap-lg">`. Use `<section>` with `aria-label` or `aria-labelledby` for its parts.
 - **No page background, no page padding, no full-height root.** Nothing like `bg-surface-base`, `p-xl` or `min-h-screen` on the root. Cards inside the screen still use `bg-surface-raised` and their own padding.
 - **No glow layers.** The shell has them. A second set covers the first.
 - **No theme or density code.** The shell sets `data-theme` and `data-density`.
-- **Headings start at `<h2>`.** The shell owns the one `<h1>`, the page title, which uses `text-heading-page font-semibold`. In a screen, section headings (`<h2>`) use `text-heading-section font-semibold`, and card, panel and dialog headings (`<h3>`) use `text-heading-card font-medium`. `ApprovalWorkbench` renders its own `<h2>` from `itemId` and `title`, so do not repeat that title above it.
+- **Headings start at `<h2>`.** The shell owns the one `<h1>`, the page title, which uses `text-heading-page font-semibold`. In a screen, section headings (`<h2>`) use `text-heading-section font-semibold`, and card, panel and dialog headings (`<h3>`) use `text-heading-card font-medium`. `ApprovalWorkbench` renders its own `<h2>` from `itemId` and `title`, so do not repeat that title above it. Lint rule **H1** fails an `<h1>`, `<h2>` or `<h3>` that does not use the utilities of its level. If a heading looks too large or too small, it is the wrong level: change the element, not the size.
 - **Export.** One named export per file, a PascalCase component (`export function IamUsers()`), in a kebab-case file (`iam-users.tsx`). No default export.
-- **Navigation.** In `app.tsx`: import the component, add `{ value, label }` to the `tabs` array of `<Tabs>`, and add the same `value` as a key in `panels`. A file in `screens/` that is not in the navigation fails the screen test.
+- **Navigation.** In `app.tsx`: import the component and add one entry to the `screens` array: `{ value, label, scenarios }`. The tab and the panel are built from it. A file in `screens/` that is not in the navigation fails the screen test.
+- **Permissions and scenario state are props.** See "Permissions and scenarios", below. A screen never renders a control that switches them.
+
+### Permissions and scenarios
+
+A screen does not know who the user is or what happened before it opened. It is told, through props: what the user may do (`canApprove`), and which situation it is showing (`view="loading"`, `creditAttempts={2}`).
+
+- **Props, with defaults from a fixture.** Declare the props on the screen component. Put their default values in one object named `fixture` at the top of the file, and use it for the defaults: `export function FinopsAgentTest({ canApprove = fixture.canApprove }: { canApprove?: boolean })`. Rendered with no props, the screen shows the fixture. Write the props type inline; the file still has one export.
+- **No switches in the screen.** Never add a checkbox, button, select or "demo control" that changes a permission or a scenario. A screen shows one state at a time, the one its props describe. Controls that belong to the task itself, such as filters or the decision buttons, are not switches.
+- **The shell's Scenario select shows the other states.** `app.tsx` has the page's only Scenario select, in the header, outside the screens. Each entry in `screens` lists `scenarios: [{ value, label, panel }]`, where `panel` is the screen with that scenario's props (`<FinopsAgentTest canApprove />`). The first scenario passes no props. To show another state in the demo, add a scenario there. Choosing a scenario remounts the screen, so nothing is carried over.
+- **Show what the props say.** `canApprove={false}` becomes `ApprovalWorkbench permission="denied"` with `permissionReason`. Show `IdempotencyBanner` only when the props say a retry happened.
 
 `ApprovalWorkbench permission="denied"` disables only the approve button. Reject and Request review stay enabled. The workbench shows `permissionReason` itself, once, in its decision bar, and the approve button points to it. So pass the reason as `permissionReason` and do not write it anywhere else on the screen.
 
 `ApprovalWorkbench` also has the reviewer note built in: a `Textarea` labelled "Reviewer note". Do not add a note field of your own. `onApprove`, `onReject` and `onRequestReview` each receive the note text; save it with the audit entry. To control the note from the screen, pass `note` and `onNoteChange`.
 
-The screen test (`apps/demo/src/screens.test.tsx`) renders the shell with each screen, in light and in dark, runs axe on the whole page, and fails on a second `<main>`, a second or missing `<h1>`, page background or padding on a screen root, or a glow layer inside a screen. It runs in jsdom, so it does not check colour contrast or layout.
+`ApprovalWorkbench` renders its evidence itself, from its props. Pass the data and do not render the same thing again beside it:
+
+| Prop | What the workbench renders |
+|---|---|
+| `itemId`, `title` | Its own `<h2>` |
+| `confidence` | A `ConfidenceBadge` |
+| `citations` | A list of `CitationChip`, labelled "Sources" |
+| `quarantined` | One `QuarantinedContent` block per item |
+| `steps` | An `ExecutionTrace` |
+| `note`, `defaultNote` | The reviewer note, a `Textarea` |
+| `audit` | An `AuditLogRow`, under the note |
+
+When the decision is made, do three things: pass the new `decision`; pass the decision's audit entry as `audit`; and change the step that was `pending` to `done` or `failed`. **Never repeat the `audit` entry in another list on the same screen.** The workbench is where it is shown. A list of other entries leaves it out.
+
+Request review is shown only when `onRequestReview` is passed. After it is called the workbench confirms by itself: a `role="status"` message, "Review requested", and Request review is disabled until the reviewer edits the note, so the same request cannot be sent twice. Record the request; do not add a confirmation of your own. If saving can fail, return the promise from `onRequestReview`: the workbench confirms only when it resolves, and shows nothing when it rejects, so show the error yourself. The confirmation belongs to one `itemId`; a new item starts clean.
+
+`AuditLogRow` takes the reviewer note as `note` and shows it on a second line. Put the note there, never into `action`. Pass `at` as the raw ISO 8601 timestamp, ending in `Z` or an offset: the row formats it for reading ("20 Dec 2026, 14:06:41 UTC") inside a `<time>` whose `dateTime` keeps the raw value. Do not format it yourself. A value without `Z` or an offset is shown exactly as given, because it does not name one instant.
+
+A list of "recent" audit entries shows the newest N, newest first, whatever their integrity, and links to the full log. It may leave older entries out. The full log never hides an entry: sealed and superseded entries always stay in it.
+
+The screen test (`apps/demo/src/screens.test.tsx`) renders the shell with each screen, in light and in dark, runs axe on the whole page, and fails on a second `<main>`, a second or missing `<h1>`, page background or padding on a screen root, or a glow layer inside a screen. It checks that the page has one Scenario select, in the header. It also takes each FinOps screen to a decided state: it clicks Approve, then fails if the decision's audit entry is on the page more than once, if a step still says "Waiting for approval", or if the decision is announced by more or fewer than one new status message. A new screen with an `ApprovalWorkbench` is added to the `FINOPS` list in that file. It runs in jsdom, so it does not check colour contrast or layout.
 
 ## Changing the system itself
 

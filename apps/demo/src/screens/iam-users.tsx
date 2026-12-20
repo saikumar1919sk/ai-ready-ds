@@ -20,11 +20,13 @@ const USERS = Array.from({ length: 1000 }, (_, i) => {
 
 type View = 'ready' | 'loading' | 'error' | 'permission-denied';
 
-export function IamUsers() {
+// What the screen is given when the shell passes nothing. The shell's Scenario select passes the other values.
+const fixture: { view: View } = { view: 'ready' };
+
+export function IamUsers({ view = fixture.view }: { view?: View }) {
   const [query, setQuery] = useState('');
   const [role, setRole] = useState('all');
   const [services, setServices] = useState(true);
-  const [view, setView] = useState<View>('ready');
 
   const rows = useMemo(
     () => USERS.filter((u) => (role === 'all' || u.role === role) && (services || u.kind === 'Person') && u.user.includes(query.trim().toLowerCase())),
@@ -44,13 +46,6 @@ export function IamUsers() {
           <Checkbox checked={services} onChange={(e) => setServices(e.target.checked)} />
           Include service accounts
         </label>
-        <div className="flex gap-sm">
-          {(['ready', 'loading', 'error', 'permission-denied'] as const).map((v) => (
-            <Button key={v} size="sm" variant={view === v ? 'primary' : 'secondary'} aria-pressed={view === v} onClick={() => setView(v)}>
-              {v === 'ready' ? 'Data' : v === 'loading' ? 'Loading' : v === 'error' ? 'Error' : 'No access'}
-            </Button>
-          ))}
-        </div>
       </section>
 
       <p role="status" className="text-label text-text-secondary">

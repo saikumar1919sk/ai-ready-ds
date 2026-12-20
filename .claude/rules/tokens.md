@@ -27,7 +27,7 @@ Each heading level has one size token and one weight. The sizes change with dens
 | `<h2>` | `text-heading-section font-semibold` | A section heading inside a screen. |
 | `<h3>` | `text-heading-card font-medium` | The heading of a card, panel or dialog. |
 
-Pick the token by the heading's level, not by how large it should look. Heading text is `text-text-primary`. Do not use Tailwind's own sizes (`text-lg`, `text-xl`) for headings.
+Pick the token by the heading's level, not by how large it should look. Heading text is `text-text-primary`. Do not use Tailwind's own sizes (`text-lg`, `text-xl`) for headings. `Dialog` renders its title as an `<h3>`. Lint rule H1 checks all of this.
 
 ## Rules (enforced by `lint-ui`)
 
@@ -35,6 +35,7 @@ Pick the token by the heading's level, not by how large it should look. Heading 
 - **T2** Every colour, spacing, radius, blur and shadow utility resolves to a token. `p-4`, `rounded-lg`, `shadow-lg` and `text-red-500` fail.
 - **G3** Glow colours appear only on decorative layers marked `pointer-events-none` (and `aria-hidden`).
 - **T3** A component uses exactly the tokens its contract lists. Add a token to the source and the contract together.
+- **H1** Every `<h1>`, `<h2>` and `<h3>`, in design-system source and in app code, has the size and weight utilities of its level and no other text size or font weight. If the heading should look different, change its level.
 - `max-w-md`, `max-w-lg` and similar resolve to spacing tokens here, not container widths. Use `max-w-prose`, `max-w-full` or a fraction.
 
 ## Theme: Glacier Blue

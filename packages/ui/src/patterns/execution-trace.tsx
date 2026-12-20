@@ -9,7 +9,7 @@ export const traceStepSchema = z.object({
   actor: z.enum(['human', 'agent', 'system']),
   outcome: z
     .enum(['grounded', 'inferred', 'quarantined', 'pending', 'done', 'warning', 'failed'])
-    .describe('grounded and inferred: the evidence the step relied on. done, warning and failed: how the step ended. pending: waiting. quarantined: the step set untrusted content aside. With warning, say what the concern is in detail.'),
+    .describe('grounded and inferred: the evidence the step relied on. done, warning and failed: how the step ended. pending: waiting for approval or for another step; once the decision is made, the screen changes it to done or failed. quarantined: the step set untrusted content aside. With warning, say what the concern is in detail.'),
   detail: z.string().optional(),
   retry: z.number().int().min(1).optional().describe('Which retry this is. Retries are idempotent.'),
 });

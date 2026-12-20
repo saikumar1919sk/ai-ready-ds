@@ -37,7 +37,10 @@ export function Dialog({ title, description, open, defaultOpen = false, onOpenCh
         >
           <div className="flex items-start gap-md">
             <div className="flex min-w-0 flex-1 flex-col gap-xs">
-              <RadixDialog.Title className="text-lg font-medium text-text-primary">{title}</RadixDialog.Title>
+              {/* Radix renders an <h2> by default. A dialog heading is an <h3>, like a card or panel heading. */}
+              <RadixDialog.Title asChild>
+                <h3 className="text-heading-card font-medium text-text-primary">{title}</h3>
+              </RadixDialog.Title>
               {description && <RadixDialog.Description className="text-body text-text-secondary">{description}</RadixDialog.Description>}
             </div>
             <RadixDialog.Close

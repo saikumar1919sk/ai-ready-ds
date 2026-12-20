@@ -5,7 +5,7 @@ import { cx } from '../lib/cx';
 
 export const quarantinedContentSchema = z.object({
   content: z.string().describe('The untrusted text, exactly as retrieved. It is rendered as plain text and never interpreted.'),
-  source: z.string().describe('Where it came from, in words a reviewer understands.'),
+  source: z.string().describe('Where it came from, as a noun phrase a reviewer understands, with no capital and no full stop: "support thread 8841", "the customer\'s email of 18 December". The component puts "From" before it and a full stop after it: "From support thread 8841."'),
   detectedAt: z.string().describe('When it was quarantined, as an ISO 8601 timestamp.'),
   defaultExpanded: z.boolean().default(false),
   reported: z.boolean().default(false).describe('A reviewer has reported it as safe. It stays quarantined until that is reviewed.'),

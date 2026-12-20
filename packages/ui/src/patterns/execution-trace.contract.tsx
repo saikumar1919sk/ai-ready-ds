@@ -26,8 +26,8 @@ export const executionTraceContract = defineContract({
     announcements: ['Each step reads as time, actor, action and outcome, all in words.', 'A running trace sets aria-busy and announces that the agent is still working.'],
   },
   usage: {
-    use: ['Use to explain how an agent reached a proposal.', 'Show retries, and say they are idempotent.', 'Pick the outcome by what it describes: grounded or inferred for the evidence a step relied on; done, warning or failed for how a step ended; pending while it waits.', 'Give a warning step a detail that says what the concern is.'],
-    never: ['Never hide failed, warning or quarantined steps.', 'Never show a step that ended with a warning as inferred; trust is not an outcome.', 'Never use the untrusted colour here; a quarantined step is named in words.', 'Never place a trace on glass.'],
+    use: ['Use to explain how an agent reached a proposal.', 'Show retries, and say they are idempotent.', 'Pick the outcome by what it describes: grounded or inferred for the evidence a step relied on; done, warning or failed for how a step ended; pending while it waits.', 'Give a warning step a detail that says what the concern is.', 'When the decision a pending step waits for is made, change that step to done or failed.'],
+    never: ['Never hide failed, warning or quarantined steps.', 'Never leave a step as pending after its decision is made.', 'Never show a step that ended with a warning as inferred; trust is not an outcome.', 'Never use the untrusted colour here; a quarantined step is named in words.', 'Never place a trace on glass.'],
   },
   dependencies: ['zod'],
   fixtures: {
