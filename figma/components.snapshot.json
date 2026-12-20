@@ -1,0 +1,397 @@
+{
+  "source": "Figma file 8BCc7nIbYEDqgwKxZRaNnb, component sets on pages 09 and 10",
+  "componentSets": [
+    {
+      "name": "Button",
+      "nodeId": "30:126",
+      "page": "09 · Components",
+      "description": "Triggers an action. One primary button per view; everything else is secondary or ghost.",
+      "variants": 24,
+      "properties": {
+        "variant": [
+          "primary",
+          "secondary",
+          "ghost"
+        ],
+        "size": [
+          "md",
+          "sm"
+        ],
+        "permission": [
+          "allowed",
+          "denied"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus-visible",
+          "active",
+          "disabled",
+          "loading",
+          "permission-denied"
+        ]
+      }
+    },
+    {
+      "name": "Input",
+      "nodeId": "30:152",
+      "page": "09 · Components",
+      "description": "A single-line text field. Always labelled, normally through FormField.",
+      "variants": 7,
+      "properties": {
+        "size": [
+          "md",
+          "sm"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus-visible",
+          "disabled",
+          "read-only",
+          "invalid"
+        ]
+      }
+    },
+    {
+      "name": "Select",
+      "nodeId": "30:187",
+      "page": "09 · Components",
+      "description": "Choose one option from a short list. Built on the native select element.",
+      "variants": 6,
+      "properties": {
+        "size": [
+          "md",
+          "sm"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus-visible",
+          "disabled",
+          "invalid"
+        ]
+      }
+    },
+    {
+      "name": "Checkbox",
+      "nodeId": "30:212",
+      "page": "09 · Components",
+      "description": "Turns one option on or off, or selects rows in a table.",
+      "variants": 7,
+      "properties": {
+        "state": [
+          "default",
+          "checked",
+          "indeterminate",
+          "hover",
+          "focus-visible",
+          "disabled",
+          "invalid"
+        ]
+      }
+    },
+    {
+      "name": "Badge",
+      "nodeId": "30:240",
+      "page": "09 · Components",
+      "description": "A short status label with a coloured dot. For system status only; trust, confidence and integrity have their own patterns.",
+      "variants": 6,
+      "properties": {
+        "tone": [
+          "neutral",
+          "accent",
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "state": [
+          "default"
+        ]
+      }
+    },
+    {
+      "name": "Form field",
+      "nodeId": "30:272",
+      "page": "09 · Components",
+      "description": "Wraps one control with its label, hint and error message, and links them for assistive technology.",
+      "variants": 4,
+      "properties": {
+        "state": [
+          "default",
+          "required",
+          "invalid",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "name": "Empty state",
+      "nodeId": "30:287",
+      "page": "09 · Components",
+      "description": "Fills the place where content would be. Says what is missing and offers the next step.",
+      "variants": 2,
+      "properties": {
+        "state": [
+          "default",
+          "with-action"
+        ]
+      }
+    },
+    {
+      "name": "Tooltip",
+      "nodeId": "31:64",
+      "page": "09 · Components",
+      "description": "A short description of a control, shown on hover and on keyboard focus.",
+      "variants": 5,
+      "properties": {
+        "side": [
+          "top",
+          "right",
+          "bottom",
+          "left"
+        ],
+        "state": [
+          "closed",
+          "open"
+        ]
+      }
+    },
+    {
+      "name": "Toast",
+      "nodeId": "31:142",
+      "page": "09 · Components",
+      "description": "A brief message about something that just happened. It floats above the page and can be dismissed.",
+      "variants": 7,
+      "properties": {
+        "tone": [
+          "info",
+          "success",
+          "warning",
+          "danger"
+        ],
+        "state": [
+          "default",
+          "dismissible",
+          "hover",
+          "focus-visible"
+        ]
+      }
+    },
+    {
+      "name": "Dialog",
+      "nodeId": "31:194",
+      "page": "09 · Components",
+      "description": "A modal sheet for one focused task or confirmation.",
+      "variants": 4,
+      "properties": {
+        "state": [
+          "closed",
+          "open",
+          "hover",
+          "focus-visible"
+        ]
+      }
+    },
+    {
+      "name": "Tabs",
+      "nodeId": "31:238",
+      "page": "09 · Components",
+      "description": "Switches between views of the same subject without leaving the page.",
+      "variants": 5,
+      "properties": {
+        "state": [
+          "default",
+          "selected",
+          "hover",
+          "focus-visible",
+          "disabled"
+        ]
+      }
+    },
+    {
+      "name": "Data table",
+      "nodeId": "31:500",
+      "page": "09 · Components",
+      "description": "A dense, sortable, keyboard-navigable table for records. Density follows the data-density attribute.",
+      "variants": 8,
+      "properties": {
+        "status": [
+          "ready",
+          "loading",
+          "error",
+          "permission-denied"
+        ],
+        "state": [
+          "default",
+          "hover",
+          "focus-visible",
+          "sorted",
+          "empty",
+          "loading",
+          "error",
+          "permission-denied"
+        ]
+      }
+    },
+    {
+      "name": "Confidence badge",
+      "nodeId": "32:63",
+      "page": "10 · AI patterns",
+      "description": "Shows how certain the model is about one output, as a word, a three-step meter and the number.",
+      "variants": 3,
+      "properties": {
+        "state": [
+          "high",
+          "medium",
+          "low"
+        ]
+      }
+    },
+    {
+      "name": "Citation chip",
+      "nodeId": "32:97",
+      "page": "10 · AI patterns",
+      "description": "Says where a claim came from and how far to trust it: grounded, inferred or unverified.",
+      "variants": 5,
+      "properties": {
+        "trust": [
+          "grounded",
+          "inferred",
+          "unverified"
+        ],
+        "state": [
+          "grounded",
+          "inferred",
+          "unverified",
+          "hover",
+          "focus-visible"
+        ]
+      }
+    },
+    {
+      "name": "Quarantined content",
+      "nodeId": "32:130",
+      "page": "10 · AI patterns",
+      "description": "Shows text the agent retrieved but does not trust, such as a suspected prompt injection. Displayed for review and never executed.",
+      "variants": 3,
+      "properties": {
+        "state": [
+          "default",
+          "expanded",
+          "reported"
+        ]
+      }
+    },
+    {
+      "name": "Execution trace",
+      "nodeId": "32:271",
+      "page": "10 · AI patterns",
+      "description": "The ordered steps an agent took, with who acted and how each step ended.",
+      "variants": 4,
+      "properties": {
+        "status": [
+          "complete",
+          "running"
+        ],
+        "state": [
+          "complete",
+          "running",
+          "with-retry",
+          "failed"
+        ]
+      }
+    },
+    {
+      "name": "Audit log row",
+      "nodeId": "32:343",
+      "page": "10 · AI patterns",
+      "description": "One line of an audit log. Shows who acted and whether the record can still change.",
+      "variants": 5,
+      "properties": {
+        "integrity": [
+          "mutable",
+          "pending",
+          "sealed",
+          "superseded"
+        ],
+        "agency": [
+          "human",
+          "agent",
+          "system"
+        ],
+        "state": [
+          "mutable",
+          "pending",
+          "sealed",
+          "superseded"
+        ]
+      }
+    },
+    {
+      "name": "Idempotency banner",
+      "nodeId": "32:385",
+      "page": "10 · AI patterns",
+      "description": "Tells the reviewer that a retried operation was, or was not, applied exactly once.",
+      "variants": 4,
+      "properties": {
+        "status": [
+          "duplicate-detected",
+          "reconciling",
+          "reconciled",
+          "conflict"
+        ],
+        "state": [
+          "duplicate-detected",
+          "reconciling",
+          "reconciled",
+          "conflict"
+        ]
+      }
+    },
+    {
+      "name": "Streaming text",
+      "nodeId": "32:403",
+      "page": "10 · AI patterns",
+      "description": "Model output that arrives over time, announced to screen readers once it settles.",
+      "variants": 3,
+      "properties": {
+        "status": [
+          "streaming",
+          "complete",
+          "interrupted"
+        ],
+        "state": [
+          "streaming",
+          "complete",
+          "interrupted"
+        ]
+      }
+    },
+    {
+      "name": "Approval workbench",
+      "nodeId": "32:780",
+      "page": "10 · AI patterns",
+      "description": "Where a person approves or rejects one agent proposal, with the evidence, the trace and the audit entry in view.",
+      "variants": 4,
+      "properties": {
+        "decision": [
+          "pending",
+          "approved",
+          "rejected"
+        ],
+        "permission": [
+          "allowed",
+          "denied"
+        ],
+        "state": [
+          "pending",
+          "permission-denied",
+          "approved",
+          "rejected"
+        ]
+      }
+    }
+  ]
+}

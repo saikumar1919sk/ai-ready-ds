@@ -1,0 +1,118 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "title": "Tabs",
+  "description": "Switches between views of the same subject without leaving the page.",
+  "dependencies": [
+    "@radix-ui/react-tabs",
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/tabs.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport * as RadixTabs from '@radix-ui/react-tabs';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const tabsSchema = z.object({\n  label: z.string().describe('Names the set of tabs for assistive technology.'),\n  tabs: z.array(z.object({ value: z.string(), label: z.string(), disabled: z.boolean().optional() })),\n  value: z.string().optional().describe('Controlled selected tab.'),\n  defaultValue: z.string().optional().describe('Initially selected tab. Defaults to the first.'),\n});\n\nexport type TabsProps = z.input<typeof tabsSchema> & {\n  onValueChange?: (value: string) => void;\n  /** One panel per tab value. */\n  panels: Record<string, React.ReactNode>;\n  className?: string;\n};\n\n/** Switches between views of the same subject. The tab list is a frosted glass capsule. */\nexport function Tabs({ label, tabs, value, defaultValue, onValueChange, panels, className }: TabsProps) {\n  return (\n    <RadixTabs.Root data-ds=\"tabs\" value={value} defaultValue={defaultValue ?? tabs[0]?.value} onValueChange={onValueChange} className={cx('flex flex-col gap-lg', className)}>\n      <RadixTabs.List aria-label={label} className=\"inline-flex w-fit gap-xs rounded-glass border border-border-glass bg-surface-glass p-xs backdrop-blur-glass\">\n        {tabs.map((t) => (\n          <RadixTabs.Trigger\n            key={t.value}\n            value={t.value}\n            disabled={t.disabled}\n            className={cx(\n              'inline-flex h-control-sm items-center rounded-control px-md text-label text-text-secondary transition-colors hover:text-text-primary',\n              'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',\n              'data-[state=active]:bg-surface-raised data-[state=active]:font-medium data-[state=active]:text-text-primary',\n              'data-[disabled]:cursor-not-allowed data-[disabled]:line-through',\n            )}\n          >\n            {t.label}\n          </RadixTabs.Trigger>\n        ))}\n      </RadixTabs.List>\n      {tabs.map((t) => (\n        <RadixTabs.Content key={t.value} value={t.value} className=\"focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus\">\n          {panels[t.value]}\n        </RadixTabs.Content>\n      ))}\n    </RadixTabs.Root>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/tabs.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "Names the set of tabs for assistive technology."
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ]
+          }
+        },
+        "value": {
+          "description": "Controlled selected tab.",
+          "type": "string"
+        },
+        "defaultValue": {
+          "description": "Initially selected tab. Defaults to the first.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "label",
+        "tabs"
+      ]
+    },
+    "slots": {
+      "panels": "An object with one panel per tab value."
+    },
+    "requiredStates": [
+      "default",
+      "selected",
+      "hover",
+      "focus-visible",
+      "disabled"
+    ],
+    "stateSelectors": {
+      "default": "[role=\"tab\"][data-state=\"inactive\"]",
+      "selected": "[role=\"tab\"][data-state=\"active\"]",
+      "disabled": "[role=\"tab\"][data-disabled]"
+    },
+    "tokens": [
+      "blur.glass",
+      "border.focus",
+      "border.glass",
+      "radius.control",
+      "radius.glass",
+      "surface.glass",
+      "surface.raised",
+      "text.primary",
+      "text.secondary"
+    ],
+    "surface": "glass",
+    "a11y": {
+      "role": "tablist",
+      "keyboard": [
+        "Left and Right arrows move between tabs.",
+        "Home and End jump to the first and last tab.",
+        "Tab moves into the selected panel."
+      ],
+      "announcements": [
+        "The selected tab is exposed with aria-selected."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for 2 to 6 peer views of one object."
+      ],
+      "never": [
+        "Never use tabs for steps in a sequence.",
+        "Never use text.muted on the glass tab list; a disabled tab is struck through instead."
+      ]
+    }
+  }
+}

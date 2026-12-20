@@ -1,0 +1,217 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "ai-ready-ds",
+  "version": "0.1.0",
+  "description": "Components and AI patterns with machine-readable contracts. Read tokens.json for the tokens they use.",
+  "tokens": "/r/tokens.json",
+  "items": [
+    {
+      "name": "cx",
+      "type": "registry:lib",
+      "kind": "lib",
+      "title": "cx",
+      "description": "Joins class names. Every component depends on it.",
+      "url": "/r/cx.json"
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Button",
+      "description": "Triggers an action. One primary button per view; everything else is secondary or ghost.",
+      "url": "/r/button.json",
+      "requiredStates": 7,
+      "surface": "none"
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Input",
+      "description": "A single-line text field. Always labelled, normally through FormField.",
+      "url": "/r/input.json",
+      "requiredStates": 6,
+      "surface": "solid"
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Select",
+      "description": "Choose one option from a short list. Built on the native select element.",
+      "url": "/r/select.json",
+      "requiredStates": 5,
+      "surface": "solid"
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Checkbox",
+      "description": "Turns one option on or off, or selects rows in a table.",
+      "url": "/r/checkbox.json",
+      "requiredStates": 7,
+      "surface": "solid"
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Badge",
+      "description": "A short status label with a coloured dot. For system status only; trust, confidence and integrity have their own patterns.",
+      "url": "/r/badge.json",
+      "requiredStates": 1,
+      "surface": "none"
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Tooltip",
+      "description": "A short description of a control, shown on hover and on keyboard focus.",
+      "url": "/r/tooltip.json",
+      "requiredStates": 2,
+      "surface": "glass"
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Toast",
+      "description": "A brief message about something that just happened. It floats above the page and can be dismissed.",
+      "url": "/r/toast.json",
+      "requiredStates": 4,
+      "surface": "glass"
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Dialog",
+      "description": "A modal sheet for one focused task or confirmation.",
+      "url": "/r/dialog.json",
+      "requiredStates": 4,
+      "surface": "glass"
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Tabs",
+      "description": "Switches between views of the same subject without leaving the page.",
+      "url": "/r/tabs.json",
+      "requiredStates": 5,
+      "surface": "glass"
+    },
+    {
+      "name": "form-field",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Form field",
+      "description": "Wraps one control with its label, hint and error message, and links them for assistive technology.",
+      "url": "/r/form-field.json",
+      "requiredStates": 4,
+      "surface": "solid"
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Data table",
+      "description": "A dense, sortable, keyboard-navigable table for records. Density follows the data-density attribute.",
+      "url": "/r/data-table.json",
+      "requiredStates": 8,
+      "surface": "solid"
+    },
+    {
+      "name": "empty-state",
+      "type": "registry:ui",
+      "kind": "component",
+      "title": "Empty state",
+      "description": "Fills the place where content would be. Says what is missing and offers the next step.",
+      "url": "/r/empty-state.json",
+      "requiredStates": 2,
+      "surface": "solid"
+    },
+    {
+      "name": "confidence-badge",
+      "type": "registry:component",
+      "kind": "pattern",
+      "title": "Confidence badge",
+      "description": "Shows how certain the model is about one output, as a word, a three-step meter and the number.",
+      "url": "/r/confidence-badge.json",
+      "requiredStates": 3,
+      "surface": "none"
+    },
+    {
+      "name": "citation-chip",
+      "type": "registry:component",
+      "kind": "pattern",
+      "title": "Citation chip",
+      "description": "Says where a claim came from and how far to trust it: grounded, inferred or unverified.",
+      "url": "/r/citation-chip.json",
+      "requiredStates": 5,
+      "surface": "none"
+    },
+    {
+      "name": "quarantined-content",
+      "type": "registry:component",
+      "kind": "pattern",
+      "title": "Quarantined content",
+      "description": "Shows text the agent retrieved but does not trust, such as a suspected prompt injection. Displayed for review and never executed.",
+      "url": "/r/quarantined-content.json",
+      "requiredStates": 3,
+      "surface": "solid"
+    },
+    {
+      "name": "execution-trace",
+      "type": "registry:component",
+      "kind": "pattern",
+      "title": "Execution trace",
+      "description": "The ordered steps an agent took, with who acted and how each step ended.",
+      "url": "/r/execution-trace.json",
+      "requiredStates": 4,
+      "surface": "solid"
+    },
+    {
+      "name": "approval-workbench",
+      "type": "registry:component",
+      "kind": "pattern",
+      "title": "Approval workbench",
+      "description": "Where a person approves or rejects one agent proposal, with the evidence, the trace and the audit entry in view.",
+      "url": "/r/approval-workbench.json",
+      "requiredStates": 4,
+      "surface": "none"
+    },
+    {
+      "name": "audit-log-row",
+      "type": "registry:component",
+      "kind": "pattern",
+      "title": "Audit log row",
+      "description": "One line of an audit log. Shows who acted and whether the record can still change.",
+      "url": "/r/audit-log-row.json",
+      "requiredStates": 4,
+      "surface": "solid"
+    },
+    {
+      "name": "idempotency-banner",
+      "type": "registry:component",
+      "kind": "pattern",
+      "title": "Idempotency banner",
+      "description": "Tells the reviewer that a retried operation was, or was not, applied exactly once.",
+      "url": "/r/idempotency-banner.json",
+      "requiredStates": 4,
+      "surface": "solid"
+    },
+    {
+      "name": "streaming-text",
+      "type": "registry:component",
+      "kind": "pattern",
+      "title": "Streaming text",
+      "description": "Model output that arrives over time, announced to screen readers once it settles.",
+      "url": "/r/streaming-text.json",
+      "requiredStates": 3,
+      "surface": "none"
+    }
+  ]
+}

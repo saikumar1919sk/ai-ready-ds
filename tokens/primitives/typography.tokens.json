@@ -1,0 +1,12 @@
+{
+  "font-family": {
+    "sans": {
+      "$type": "fontFamily",
+      "$value": "Geist"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": "Geist Mono"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "cx",
+  "type": "registry:lib",
+  "title": "cx",
+  "description": "Joins class names. Every component depends on it.",
+  "files": [
+    {
+      "path": "lib/cx.ts",
+      "type": "registry:lib",
+      "content": "/** Join class names, skipping falsy parts. */\nexport function cx(...parts: Array<string | false | null | undefined>): string {\n  return parts.filter(Boolean).join(' ');\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "surface": {
+    "base": {
+      "$type": "color",
+      "$value": "{color.zinc.950}"
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.zinc.900}"
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.zinc.800}"
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.zinc.800}"
+    },
+    "glass": {
+      "$type": "color",
+      "$value": "{color.alpha.zinc-55}"
+    },
+    "tint": {
+      "$type": "color",
+      "$value": "{color.alpha.white-7}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.alpha.blue-14}"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.zinc.50}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.zinc.300}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.zinc.400}"
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.zinc.950}"
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "{color.zinc.950}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{color.zinc.950}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.blue.400}"
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.zinc.800}"
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.zinc.600}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.blue.400}"
+    },
+    "glass": {
+      "$type": "color",
+      "$value": "{color.alpha.white-14}"
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{color.zinc.500}"
+    }
+  },
+  "interactive": {
+    "accent": {
+      "$type": "color",
+      "$value": "{color.blue.400}"
+    },
+    "accent-hover": {
+      "$type": "color",
+      "$value": "{color.blue.300}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.zinc.50}"
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.zinc.200}"
+    }
+  },
+  "status": {
+    "info": {
+      "$type": "color",
+      "$value": "{color.cyan.400}"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.400}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.yellow.400}"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{color.red.400}"
+    }
+  },
+  "trust": {
+    "grounded": {
+      "$type": "color",
+      "$value": "{color.teal.400}"
+    },
+    "inferred": {
+      "$type": "color",
+      "$value": "{color.indigo.400}"
+    },
+    "unverified": {
+      "$type": "color",
+      "$value": "{color.yellow.400}"
+    },
+    "untrusted": {
+      "$type": "color",
+      "$value": "{color.rose.400}"
+    }
+  },
+  "confidence": {
+    "high": {
+      "$type": "color",
+      "$value": "{color.blue.300}"
+    },
+    "medium": {
+      "$type": "color",
+      "$value": "{color.blue.500}"
+    },
+    "low": {
+      "$type": "color",
+      "$value": "{color.blue.800}"
+    }
+  },
+  "agency": {
+    "human": {
+      "$type": "color",
+      "$value": "{color.teal.400}"
+    },
+    "agent": {
+      "$type": "color",
+      "$value": "{color.violet.400}"
+    },
+    "system": {
+      "$type": "color",
+      "$value": "{color.zinc.400}"
+    }
+  },
+  "integrity": {
+    "mutable": {
+      "$type": "color",
+      "$value": "{color.zinc.400}"
+    },
+    "pending": {
+      "$type": "color",
+      "$value": "{color.yellow.400}"
+    },
+    "sealed": {
+      "$type": "color",
+      "$value": "{color.blue.300}"
+    },
+    "superseded": {
+      "$type": "color",
+      "$value": "{color.zinc.600}"
+    }
+  },
+  "glow": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.blue.700}"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.blue.900}"
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{color.blue.800}"
+    }
+  },
+  "shadow": {
+    "glass": {
+      "$type": "color",
+      "$value": "{color.alpha.black-40}"
+    },
+    "glass-edge": {
+      "$type": "color",
+      "$value": "{color.alpha.black-20}"
+    }
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "$comment": "Declared foreground/background pairings. validate-tokens checks every pair in every theme mode. A translucent background lists the opaque surfaces it may sit over ('over'); the worst case must still pass. A pairing that is not declared here is not allowed in UI: for example text.muted on surface.glass is deliberately absent.",
+  "pairs": [
+    {
+      "id": "text-on-solid-surfaces",
+      "min": 4.5,
+      "fg": [
+        "text.primary",
+        "text.secondary",
+        "text.muted",
+        "text.accent"
+      ],
+      "bg": [
+        "surface.base",
+        "surface.raised",
+        "surface.subtle",
+        "surface.overlay"
+      ]
+    },
+    {
+      "id": "meaning-colours-as-text",
+      "min": 4.5,
+      "fg": [
+        "status.info",
+        "status.success",
+        "status.warning",
+        "status.danger",
+        "trust.grounded",
+        "trust.inferred",
+        "trust.unverified",
+        "trust.untrusted",
+        "confidence.high",
+        "agency.human",
+        "agency.agent",
+        "agency.system",
+        "integrity.mutable",
+        "integrity.pending",
+        "integrity.sealed"
+      ],
+      "bg": [
+        "surface.raised",
+        "surface.subtle"
+      ]
+    },
+    {
+      "id": "text-on-glass",
+      "min": 4.5,
+      "fg": [
+        "text.primary",
+        "text.secondary"
+      ],
+      "bg": [
+        "surface.glass"
+      ],
+      "over": [
+        "surface.base",
+        "surface.raised",
+        "interactive.accent"
+      ]
+    },
+    {
+      "id": "text-over-glow",
+      "min": 4.5,
+      "fg": [
+        "text.primary",
+        "text.secondary"
+      ],
+      "bg": [
+        "glow.primary",
+        "glow.secondary",
+        "glow.tertiary"
+      ]
+    },
+    {
+      "id": "text-on-accent-wash",
+      "min": 4.5,
+      "fg": [
+        "text.primary",
+        "text.secondary",
+        "text.accent"
+      ],
+      "bg": [
+        "surface.accent"
+      ],
+      "over": [
+        "surface.base",
+        "surface.raised"
+      ]
+    },
+    {
+      "id": "text-on-primary-action",
+      "min": 4.5,
+      "fg": [
+        "text.on-primary"
+      ],
+      "bg": [
+        "interactive.primary",
+        "interactive.primary-hover"
+      ]
+    },
+    {
+      "id": "text-on-accent",
+      "min": 4.5,
+      "fg": [
+        "text.on-accent"
+      ],
+      "bg": [
+        "interactive.accent",
+        "interactive.accent-hover"
+      ]
+    },
+    {
+      "id": "focus-ring-and-marks",
+      "min": 3,
+      "fg": [
+        "border.focus",
+        "interactive.accent",
+        "interactive.primary"
+      ],
+      "bg": [
+        "surface.base",
+        "surface.raised",
+        "surface.subtle"
+      ]
+    },
+    {
+      "id": "control-boundaries",
+      "min": 3,
+      "fg": [
+        "border.control"
+      ],
+      "bg": [
+        "surface.base",
+        "surface.raised",
+        "surface.subtle"
+      ]
+    }
+  ]
+}

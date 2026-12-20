@@ -1,0 +1,75 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty-state",
+  "type": "registry:ui",
+  "title": "Empty state",
+  "description": "Fills the place where content would be. Says what is missing and offers the next step.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/empty-state.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const emptyStateSchema = z.object({\n  title: z.string().describe('What is empty, in plain words.'),\n  description: z.string().optional().describe('Why it is empty and what to do next.'),\n});\n\nexport type EmptyStateProps = z.input<typeof emptyStateSchema> & {\n  /** One action that fills the empty space, normally a Button. */\n  action?: React.ReactNode;\n  className?: string;\n};\n\n/** Shown where content would be. Says what is missing and offers the next step. */\nexport function EmptyState({ title, description, action, className }: EmptyStateProps) {\n  return (\n    <div data-ds=\"empty-state\" data-state={action ? 'with-action' : 'default'} className={cx('flex flex-col items-start gap-sm rounded-surface border border-dashed border-border-control bg-surface-raised p-xl', className)}>\n      <p className=\"text-body font-medium text-text-primary\">{title}</p>\n      {description && <p className=\"max-w-prose text-body text-text-secondary\">{description}</p>}\n      {action && <div className=\"pt-sm\">{action}</div>}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/empty-state.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "What is empty, in plain words."
+        },
+        "description": {
+          "description": "Why it is empty and what to do next.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "slots": {
+      "action": "One Button that resolves the empty state."
+    },
+    "requiredStates": [
+      "default",
+      "with-action"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "border.control",
+      "radius.surface",
+      "surface.raised",
+      "text.primary",
+      "text.secondary"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "none",
+      "keyboard": [],
+      "announcements": []
+    },
+    "usage": {
+      "use": [
+        "Use when a list, table or panel has nothing to show yet.",
+        "Name the thing that is empty and the action that fills it."
+      ],
+      "never": [
+        "Never use for errors or missing permission; DataTable has states for those.",
+        "Never leave a blank area with no explanation."
+      ]
+    }
+  }
+}

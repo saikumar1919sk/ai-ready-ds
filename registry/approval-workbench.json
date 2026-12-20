@@ -1,0 +1,309 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "approval-workbench",
+  "type": "registry:component",
+  "title": "Approval workbench",
+  "description": "Where a person approves or rejects one agent proposal, with the evidence, the trace and the audit entry in view.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx",
+    "button",
+    "confidence-badge",
+    "citation-chip",
+    "quarantined-content",
+    "execution-trace",
+    "audit-log-row"
+  ],
+  "files": [
+    {
+      "path": "components/patterns/approval-workbench.tsx",
+      "type": "registry:component",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { Button } from '@/components/ui/button';\nimport { cx } from '@/lib/cx';\nimport { AuditLogRow, auditLogRowSchema } from './audit-log-row';\nimport { CitationChip, citationChipSchema } from './citation-chip';\nimport { ConfidenceBadge } from './confidence-badge';\nimport { ExecutionTrace, traceStepSchema } from './execution-trace';\nimport { QuarantinedContent, quarantinedContentSchema } from './quarantined-content';\n\nexport const approvalWorkbenchSchema = z.object({\n  itemId: z.string().describe('The id of the thing being decided, for example a dispute number.'),\n  title: z.string().describe('What the agent proposes, including the amount.'),\n  subtitle: z.string().optional(),\n  confidence: z.number().min(0).max(1),\n  citations: z.array(citationChipSchema).default([]),\n  quarantined: z.array(quarantinedContentSchema).default([]).describe('Untrusted content the agent set aside while working.'),\n  steps: z.array(traceStepSchema),\n  audit: auditLogRowSchema.optional().describe('The audit entry for this decision, once one exists.'),\n  decision: z.enum(['pending', 'approved', 'rejected']).default('pending'),\n  permission: z.enum(['allowed', 'denied']).default('allowed'),\n  permissionReason: z.string().optional(),\n  approveLabel: z.string().default('Approve'),\n});\n\nexport type ApprovalWorkbenchProps = z.input<typeof approvalWorkbenchSchema> & {\n  onApprove?: () => void;\n  onReject?: () => void;\n  onRequestReview?: () => void;\n  className?: string;\n};\n\nconst OUTCOME = { approved: 'Approved. The decision is recorded in the audit log.', rejected: 'Rejected. The decision is recorded in the audit log.' } as const;\n\n/**\n * Where a person decides on one agent proposal. Evidence sits on a solid card;\n * the decision bar is frosted glass because it floats above the evidence.\n */\nexport function ApprovalWorkbench({ itemId, title, subtitle, confidence, citations = [], quarantined = [], steps, audit, decision = 'pending', permission = 'allowed', permissionReason, approveLabel = 'Approve', onApprove, onReject, onRequestReview, className }: ApprovalWorkbenchProps) {\n  const headingId = React.useId();\n  const state = [decision, permission === 'denied' && 'permission-denied'].filter(Boolean).join(' ');\n  return (\n    <article data-ds=\"approval-workbench\" data-state={state} aria-labelledby={headingId} className={cx('flex flex-col gap-lg', className)}>\n      <div className=\"flex flex-col gap-lg rounded-surface border border-border-subtle bg-surface-raised p-xl\">\n        <header className=\"flex flex-wrap items-start gap-md\">\n          <div className=\"flex min-w-0 flex-1 flex-col gap-xs\">\n            <h2 id={headingId} className=\"text-lg font-medium text-text-primary\">\n              <span className=\"font-mono text-data text-text-secondary\">{itemId}</span> {title}\n            </h2>\n            {subtitle && <p className=\"text-label text-text-secondary\">{subtitle}</p>}\n          </div>\n          <ConfidenceBadge value={confidence} />\n        </header>\n        {citations.length > 0 && (\n          <ul aria-label=\"Sources\" className=\"flex flex-wrap gap-sm\">\n            {citations.map((c) => (\n              <li key={c.index} className=\"max-w-full\">\n                <CitationChip {...c} />\n              </li>\n            ))}\n          </ul>\n        )}\n        {quarantined.map((q) => (\n          <QuarantinedContent key={q.detectedAt + q.source} {...q} />\n        ))}\n        <ExecutionTrace label=\"How the agent reached this proposal\" steps={steps} />\n        {audit && <AuditLogRow {...audit} />}\n      </div>\n      <footer className=\"sticky bottom-lg flex flex-wrap items-center gap-sm rounded-glass border border-border-glass bg-surface-glass px-lg py-md shadow-glass backdrop-blur-glass\">\n        {decision === 'pending' ? (\n          <>\n            <p className=\"min-w-0 flex-1 text-label text-text-secondary\">Your decision is recorded in the audit log.</p>\n            <Button variant=\"ghost\" onClick={onRequestReview}>\n              Request review\n            </Button>\n            <Button permission={permission} permissionReason={permissionReason} onClick={onReject}>\n              Reject\n            </Button>\n            <Button variant=\"primary\" permission={permission} permissionReason={permissionReason} onClick={onApprove}>\n              {approveLabel}\n            </Button>\n          </>\n        ) : (\n          <p role=\"status\" className=\"text-label font-medium text-text-primary\">\n            {OUTCOME[decision]}\n          </p>\n        )}\n      </footer>\n    </article>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "pattern",
+    "source": [
+      "packages/ui/src/patterns/approval-workbench.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "itemId": {
+          "type": "string",
+          "description": "The id of the thing being decided, for example a dispute number."
+        },
+        "title": {
+          "type": "string",
+          "description": "What the agent proposes, including the amount."
+        },
+        "subtitle": {
+          "type": "string"
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "citations": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "index": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991,
+                "description": "The citation number, matching the marker in the text."
+              },
+              "title": {
+                "type": "string",
+                "description": "The source the claim rests on."
+              },
+              "trust": {
+                "type": "string",
+                "enum": [
+                  "grounded",
+                  "inferred",
+                  "unverified"
+                ],
+                "description": "grounded: quoted from a retrieved source. inferred: the model reasoned to it. unverified: a source was named but not checked."
+              },
+              "href": {
+                "description": "Link to the source. Without it the chip is plain text.",
+                "type": "string"
+              }
+            },
+            "required": [
+              "index",
+              "title",
+              "trust"
+            ]
+          }
+        },
+        "quarantined": {
+          "default": [],
+          "description": "Untrusted content the agent set aside while working.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "content": {
+                "type": "string",
+                "description": "The untrusted text, exactly as retrieved. It is rendered as plain text and never interpreted."
+              },
+              "source": {
+                "type": "string",
+                "description": "Where it came from, in words a reviewer understands."
+              },
+              "detectedAt": {
+                "type": "string",
+                "description": "When it was quarantined, as an ISO 8601 timestamp."
+              },
+              "defaultExpanded": {
+                "default": false,
+                "type": "boolean"
+              },
+              "reported": {
+                "default": false,
+                "description": "A reviewer has reported it as safe. It stays quarantined until that is reviewed.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "content",
+              "source",
+              "detectedAt"
+            ]
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "time": {
+                "type": "string",
+                "description": "Clock time of the step, for example 14:02:03."
+              },
+              "name": {
+                "type": "string",
+                "description": "The tool or action name."
+              },
+              "actor": {
+                "type": "string",
+                "enum": [
+                  "human",
+                  "agent",
+                  "system"
+                ]
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "grounded",
+                  "inferred",
+                  "quarantined",
+                  "pending",
+                  "done",
+                  "failed"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              },
+              "retry": {
+                "description": "Which retry this is. Retries are idempotent.",
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "time",
+              "name",
+              "actor",
+              "outcome"
+            ]
+          }
+        },
+        "audit": {
+          "description": "The audit entry for this decision, once one exists.",
+          "type": "object",
+          "properties": {
+            "entryId": {
+              "type": "string",
+              "description": "The audit entry id."
+            },
+            "action": {
+              "type": "string",
+              "description": "What was done, in the past tense."
+            },
+            "actor": {
+              "type": "string",
+              "description": "Who did it."
+            },
+            "agency": {
+              "type": "string",
+              "enum": [
+                "human",
+                "agent",
+                "system"
+              ]
+            },
+            "at": {
+              "type": "string",
+              "description": "When, as an ISO 8601 timestamp."
+            },
+            "integrity": {
+              "type": "string",
+              "enum": [
+                "mutable",
+                "pending",
+                "sealed",
+                "superseded"
+              ],
+              "description": "mutable: can still change. pending: waiting to be sealed. sealed: immutable. superseded: replaced by a later entry, kept for the record."
+            },
+            "hash": {
+              "description": "Content hash of a sealed entry.",
+              "type": "string"
+            }
+          },
+          "required": [
+            "entryId",
+            "action",
+            "actor",
+            "agency",
+            "at",
+            "integrity"
+          ]
+        },
+        "decision": {
+          "default": "pending",
+          "type": "string",
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "permission": {
+          "default": "allowed",
+          "type": "string",
+          "enum": [
+            "allowed",
+            "denied"
+          ]
+        },
+        "permissionReason": {
+          "type": "string"
+        },
+        "approveLabel": {
+          "default": "Approve",
+          "type": "string"
+        }
+      },
+      "required": [
+        "itemId",
+        "title",
+        "confidence",
+        "steps"
+      ]
+    },
+    "slots": {},
+    "requiredStates": [
+      "pending",
+      "approved",
+      "rejected",
+      "permission-denied"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "blur.glass",
+      "border.glass",
+      "border.subtle",
+      "radius.glass",
+      "radius.surface",
+      "shadow.glass",
+      "shadow.glass-edge",
+      "surface.glass",
+      "surface.raised",
+      "text.primary",
+      "text.secondary"
+    ],
+    "surface": "none",
+    "a11y": {
+      "role": "article",
+      "keyboard": [
+        "Tab order follows reading order: evidence first, then Request review, Reject, Approve."
+      ],
+      "announcements": [
+        "The proposal title labels the region.",
+        "The outcome is announced through role=\"status\".",
+        "Without permission, the buttons explain why."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for every agent action that needs human sign-off.",
+        "Put the amount in the approve button label.",
+        "Show quarantined content and the full trace before the decision."
+      ],
+      "never": [
+        "Never auto-approve, whatever the confidence.",
+        "Never hide the trace or quarantined content behind a tab.",
+        "Never put evidence on the glass bar; glass holds only the decision controls."
+      ]
+    }
+  }
+}

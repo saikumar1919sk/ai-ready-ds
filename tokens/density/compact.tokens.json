@@ -1,0 +1,60 @@
+{
+  "space": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "{space.2}"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "{space.6}"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "{space.8}"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "{space.12}"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "{space.16}"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "{space.24}"
+    }
+  },
+  "size": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{size.28}"
+    },
+    "row": {
+      "$type": "dimension",
+      "$value": "{size.32}"
+    },
+    "control-sm": {
+      "$type": "dimension",
+      "$value": "{size.24}"
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.14}"
+    }
+  },
+  "font-size": {
+    "body": {
+      "$type": "dimension",
+      "$value": "{font-size.13}"
+    },
+    "label": {
+      "$type": "dimension",
+      "$value": "{font-size.12}"
+    },
+    "data": {
+      "$type": "dimension",
+      "$value": "{font-size.12}"
+    }
+  }
+}

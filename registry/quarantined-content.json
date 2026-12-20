@@ -1,0 +1,99 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "quarantined-content",
+  "type": "registry:component",
+  "title": "Quarantined content",
+  "description": "Shows text the agent retrieved but does not trust, such as a suspected prompt injection. Displayed for review and never executed.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx",
+    "button"
+  ],
+  "files": [
+    {
+      "path": "components/patterns/quarantined-content.tsx",
+      "type": "registry:component",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { Button } from '@/components/ui/button';\nimport { cx } from '@/lib/cx';\n\nexport const quarantinedContentSchema = z.object({\n  content: z.string().describe('The untrusted text, exactly as retrieved. It is rendered as plain text and never interpreted.'),\n  source: z.string().describe('Where it came from, in words a reviewer understands.'),\n  detectedAt: z.string().describe('When it was quarantined, as an ISO 8601 timestamp.'),\n  defaultExpanded: z.boolean().default(false),\n  reported: z.boolean().default(false).describe('A reviewer has reported it as safe. It stays quarantined until that is reviewed.'),\n});\n\nexport type QuarantinedContentProps = z.input<typeof quarantinedContentSchema> & {\n  onReport?: () => void;\n  className?: string;\n};\n\n/**\n * Text the agent retrieved but does not trust, such as a suspected prompt injection.\n * Shown for review, never executed. The dashed border, monospace type and written label are fixed.\n */\nexport function QuarantinedContent({ content, source, detectedAt, defaultExpanded = false, reported = false, onReport, className }: QuarantinedContentProps) {\n  const [expanded, setExpanded] = React.useState(defaultExpanded);\n  const [isReported, setReported] = React.useState(reported);\n  const textId = React.useId();\n  const state = [isReported ? 'reported' : 'default', expanded && 'expanded'].filter(Boolean).join(' ');\n  return (\n    <section\n      data-ds=\"quarantined-content\"\n      data-state={state}\n      role=\"note\"\n      aria-label=\"Quarantined untrusted content\"\n      className={cx('flex flex-col gap-sm rounded-inset border-2 border-dashed border-trust-untrusted bg-surface-raised p-md', className)}\n    >\n      <p className=\"font-mono text-data text-trust-untrusted\">Untrusted. Quarantined. Shown for review, never executed.</p>\n      {/* Plain text only: React escapes it, and nothing here turns it into markup or a link. */}\n      <p id={textId} className={cx('whitespace-pre-wrap break-words font-mono text-data text-text-secondary', !expanded && 'line-clamp-2')}>\n        {content}\n      </p>\n      <p className=\"text-label text-text-muted\">\n        From {source}. Detected <time dateTime={detectedAt}>{detectedAt}</time>.\n      </p>\n      <div className=\"flex flex-wrap items-center gap-sm\">\n        <Button size=\"sm\" aria-expanded={expanded} aria-controls={textId} onClick={() => setExpanded((e) => !e)}>\n          {expanded ? 'Show less' : 'Show full text'}\n        </Button>\n        {isReported ? (\n          <p role=\"status\" className=\"text-label text-text-secondary\">\n            Reported as safe. It stays quarantined until a reviewer confirms.\n          </p>\n        ) : (\n          <Button\n            size=\"sm\"\n            variant=\"ghost\"\n            onClick={() => {\n              setReported(true);\n              onReport?.();\n            }}\n          >\n            Report as safe\n          </Button>\n        )}\n      </div>\n    </section>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "pattern",
+    "source": [
+      "packages/ui/src/patterns/quarantined-content.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "The untrusted text, exactly as retrieved. It is rendered as plain text and never interpreted."
+        },
+        "source": {
+          "type": "string",
+          "description": "Where it came from, in words a reviewer understands."
+        },
+        "detectedAt": {
+          "type": "string",
+          "description": "When it was quarantined, as an ISO 8601 timestamp."
+        },
+        "defaultExpanded": {
+          "default": false,
+          "type": "boolean"
+        },
+        "reported": {
+          "default": false,
+          "description": "A reviewer has reported it as safe. It stays quarantined until that is reviewed.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "content",
+        "source",
+        "detectedAt"
+      ]
+    },
+    "slots": {},
+    "requiredStates": [
+      "default",
+      "expanded",
+      "reported"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "radius.inset",
+      "surface.raised",
+      "text.muted",
+      "text.secondary",
+      "trust.untrusted"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "note",
+      "keyboard": [
+        "Show full text and Report as safe are buttons reachable by Tab."
+      ],
+      "announcements": [
+        "The region is labelled \"Quarantined untrusted content\".",
+        "The written label is read before the content.",
+        "Reporting is confirmed through role=\"status\".",
+        "It never takes focus by itself."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use whenever retrieved or pasted text might contain instructions.",
+        "Use when a reviewer needs to see exactly what was blocked."
+      ],
+      "never": [
+        "Never render untrusted text as ordinary body copy.",
+        "Never colour it with status.danger: this is containment, not an error.",
+        "Never turn anything inside it into a link or a button.",
+        "Never place it on a glass surface."
+      ]
+    }
+  }
+}

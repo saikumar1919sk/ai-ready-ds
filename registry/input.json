@@ -1,0 +1,96 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input",
+  "type": "registry:ui",
+  "title": "Input",
+  "description": "A single-line text field. Always labelled, normally through FormField.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/input.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const inputSchema = z.object({\n  size: z.enum(['sm', 'md']).default('md'),\n  invalid: z.boolean().default(false).describe('Sets aria-invalid and the danger border. Pair with an error message through FormField.'),\n  disabled: z.boolean().default(false),\n  readOnly: z.boolean().default(false).describe('The value can be read and copied but not changed.'),\n});\n\nexport type InputProps = z.input<typeof inputSchema> &\n  Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size' | 'disabled' | 'readOnly'>;\n\nconst SIZE = { sm: 'h-control-sm px-sm text-label', md: 'h-control px-md text-body' } as const;\n\nexport const Input = React.forwardRef<HTMLInputElement, InputProps>(function Input(\n  { size = 'md', invalid = false, disabled = false, readOnly = false, className, ...rest },\n  ref,\n) {\n  const state = disabled ? 'disabled' : readOnly ? 'read-only' : invalid ? 'invalid' : 'default';\n  return (\n    <input\n      ref={ref}\n      data-ds=\"input\"\n      data-state={state}\n      disabled={disabled}\n      readOnly={readOnly}\n      aria-invalid={invalid || undefined}\n      className={cx(\n        'w-full rounded-control border text-text-primary placeholder:text-text-muted transition-colors',\n        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',\n        SIZE[size],\n        disabled || readOnly ? 'bg-surface-subtle' : 'bg-surface-raised hover:border-border-strong',\n        disabled && 'cursor-not-allowed text-text-muted',\n        invalid ? 'border-status-danger' : 'border-border-control',\n        className,\n      )}\n      {...rest}\n    />\n  );\n});\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/input.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "size": {
+          "default": "md",
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ]
+        },
+        "invalid": {
+          "default": false,
+          "description": "Sets aria-invalid and the danger border. Pair with an error message through FormField.",
+          "type": "boolean"
+        },
+        "disabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "readOnly": {
+          "default": false,
+          "description": "The value can be read and copied but not changed.",
+          "type": "boolean"
+        }
+      }
+    },
+    "slots": {},
+    "requiredStates": [
+      "default",
+      "hover",
+      "focus-visible",
+      "disabled",
+      "read-only",
+      "invalid"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "border.control",
+      "border.focus",
+      "border.strong",
+      "radius.control",
+      "status.danger",
+      "surface.raised",
+      "surface.subtle",
+      "text.muted",
+      "text.primary"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "textbox",
+      "keyboard": [
+        "Standard text editing keys."
+      ],
+      "announcements": [
+        "Invalid sets aria-invalid. The error text is linked by FormField through aria-describedby."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Wrap in FormField so it has a label, hint and error.",
+        "Use readOnly when the value matters but the user may not change it."
+      ],
+      "never": [
+        "Never use placeholder text as the label.",
+        "Never mark a field invalid by colour alone; give an error message."
+      ]
+    }
+  }
+}

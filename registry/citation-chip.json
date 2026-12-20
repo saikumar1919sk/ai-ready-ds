@@ -1,0 +1,103 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "citation-chip",
+  "type": "registry:component",
+  "title": "Citation chip",
+  "description": "Says where a claim came from and how far to trust it: grounded, inferred or unverified.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/patterns/citation-chip.tsx",
+      "type": "registry:component",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const citationChipSchema = z.object({\n  index: z.number().int().min(1).describe('The citation number, matching the marker in the text.'),\n  title: z.string().describe('The source the claim rests on.'),\n  trust: z.enum(['grounded', 'inferred', 'unverified']).describe('grounded: quoted from a retrieved source. inferred: the model reasoned to it. unverified: a source was named but not checked.'),\n  href: z.string().optional().describe('Link to the source. Without it the chip is plain text.'),\n});\n\nexport type CitationChipProps = z.input<typeof citationChipSchema> & { className?: string };\n\nconst WORD = { grounded: 'Grounded', inferred: 'Inferred', unverified: 'Unverified' } as const;\nconst MARK = { grounded: 'bg-trust-grounded', inferred: 'bg-trust-inferred', unverified: 'bg-trust-unverified' } as const;\n\n/** Says where a claim came from and how far to trust it. Untrusted content has its own pattern. */\nexport function CitationChip({ index, title, trust, href, className }: CitationChipProps) {\n  const classes = cx(\n    'inline-flex h-control-sm max-w-full items-center gap-sm rounded-pill border border-border-subtle bg-surface-subtle px-md text-label text-text-primary',\n    href && 'hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',\n    className,\n  );\n  const body = (\n    <>\n      <span aria-hidden=\"true\" className={cx('size-sm shrink-0 rounded-pill', MARK[trust])} />\n      <span className=\"font-mono text-data text-text-secondary\">{index}</span>\n      <span className=\"truncate\">{title}</span>\n      <span className=\"text-text-secondary\">{WORD[trust]}</span>\n    </>\n  );\n  return href ? (\n    <a data-ds=\"citation-chip\" data-state={trust} href={href} className={classes}>\n      {body}\n    </a>\n  ) : (\n    <span data-ds=\"citation-chip\" data-state={trust} className={classes}>\n      {body}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "pattern",
+    "source": [
+      "packages/ui/src/patterns/citation-chip.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991,
+          "description": "The citation number, matching the marker in the text."
+        },
+        "title": {
+          "type": "string",
+          "description": "The source the claim rests on."
+        },
+        "trust": {
+          "type": "string",
+          "enum": [
+            "grounded",
+            "inferred",
+            "unverified"
+          ],
+          "description": "grounded: quoted from a retrieved source. inferred: the model reasoned to it. unverified: a source was named but not checked."
+        },
+        "href": {
+          "description": "Link to the source. Without it the chip is plain text.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "index",
+        "title",
+        "trust"
+      ]
+    },
+    "slots": {},
+    "requiredStates": [
+      "grounded",
+      "inferred",
+      "unverified",
+      "hover",
+      "focus-visible"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "border.focus",
+      "border.subtle",
+      "radius.pill",
+      "surface.raised",
+      "surface.subtle",
+      "text.primary",
+      "text.secondary",
+      "trust.grounded",
+      "trust.inferred",
+      "trust.unverified"
+    ],
+    "surface": "none",
+    "a11y": {
+      "role": "link",
+      "keyboard": [
+        "With a link, Tab reaches it and Enter opens the source."
+      ],
+      "announcements": [
+        "The trust level is written in words after the title."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use one chip per source behind a model claim.",
+        "Use inferred when the model reasoned to a conclusion without a quote."
+      ],
+      "never": [
+        "Never use for untrusted content; that is QuarantinedContent.",
+        "Never use status colours for trust.",
+        "Never drop the trust word and rely on the dot."
+      ]
+    }
+  }
+}

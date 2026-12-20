@@ -1,0 +1,96 @@
+{
+  "radius": {
+    "control": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "surface": {
+      "$type": "dimension",
+      "$value": "{radius.14}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "inset": {
+      "$type": "dimension",
+      "$value": "{radius.8}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "glass": {
+      "$type": "dimension",
+      "$value": "{radius.14}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "pill": {
+      "$type": "dimension",
+      "$value": "{radius.full}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    },
+    "mark": {
+      "$type": "dimension",
+      "$value": "{radius.4}",
+      "$description": "Small marks such as the checkbox box.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "CORNER_RADIUS"
+          ]
+        }
+      }
+    }
+  },
+  "blur": {
+    "glass": {
+      "$type": "dimension",
+      "$value": "{blur.28}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "EFFECT_FLOAT"
+          ]
+        }
+      }
+    }
+  },
+  "confidence": {
+    "threshold-high": {
+      "$type": "number",
+      "$value": "{threshold.85}",
+      "$description": "A score at or above this is shown as high confidence."
+    },
+    "threshold-medium": {
+      "$type": "number",
+      "$value": "{threshold.60}",
+      "$description": "A score at or above this, and below high, is medium. Anything lower is low."
+    }
+  }
+}

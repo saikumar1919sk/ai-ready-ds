@@ -1,0 +1,87 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "streaming-text",
+  "type": "registry:component",
+  "title": "Streaming text",
+  "description": "Model output that arrives over time, announced to screen readers once it settles.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/patterns/streaming-text.tsx",
+      "type": "registry:component",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const streamingTextSchema = z.object({\n  text: z.string().describe('The text received so far.'),\n  status: z.enum(['streaming', 'complete', 'interrupted']).default('complete'),\n  label: z.string().default('Agent response').describe('Names the region for assistive technology.'),\n});\n\nexport type StreamingTextProps = z.input<typeof streamingTextSchema> & { className?: string };\n\n/**\n * Model output that arrives over time. Screen readers hear it once it settles, not token by token,\n * and the caret stops moving when the user prefers reduced motion.\n */\nexport function StreamingText({ text, status = 'complete', label = 'Agent response', className }: StreamingTextProps) {\n  return (\n    <div data-ds=\"streaming-text\" data-state={status} role=\"group\" aria-label={label} className={cx('flex flex-col gap-xs', className)}>\n      {/* aria-busy holds announcements until the stream ends, then the full text is read once. */}\n      <p aria-live=\"polite\" aria-busy={status === 'streaming' || undefined} className=\"whitespace-pre-wrap text-body text-text-primary\">\n        {text}\n        {status === 'streaming' && <span aria-hidden=\"true\" className=\"ml-xs inline-block h-md w-xs animate-pulse rounded-pill bg-interactive-accent align-middle motion-reduce:animate-none\" />}\n      </p>\n      {status === 'streaming' && <p className=\"sr-only\">The agent is still writing.</p>}\n      {status === 'interrupted' && (\n        <p role=\"status\" className=\"text-label text-status-warning\">\n          Stopped before finishing. What you see is incomplete.\n        </p>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "pattern",
+    "source": [
+      "packages/ui/src/patterns/streaming-text.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The text received so far."
+        },
+        "status": {
+          "default": "complete",
+          "type": "string",
+          "enum": [
+            "streaming",
+            "complete",
+            "interrupted"
+          ]
+        },
+        "label": {
+          "default": "Agent response",
+          "description": "Names the region for assistive technology.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "text"
+      ]
+    },
+    "slots": {},
+    "requiredStates": [
+      "streaming",
+      "complete",
+      "interrupted"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "interactive.accent",
+      "radius.pill",
+      "status.warning",
+      "text.primary"
+    ],
+    "surface": "none",
+    "a11y": {
+      "role": "group",
+      "keyboard": [],
+      "announcements": [
+        "While streaming, aria-busy holds announcements; the full text is read once at the end.",
+        "An interrupted stream is announced as incomplete."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for any model text that appears progressively.",
+        "Mark an interrupted response as incomplete."
+      ],
+      "never": [
+        "Never announce each token.",
+        "Never let a person act on streaming text before it completes.",
+        "Never animate the caret when reduced motion is requested."
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "title": "Tooltip",
+  "description": "A short description of a control, shown on hover and on keyboard focus.",
+  "dependencies": [
+    "@radix-ui/react-tooltip",
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/tooltip.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport * as RadixTooltip from '@radix-ui/react-tooltip';\nimport { z } from 'zod';\n\nexport const tooltipSchema = z.object({\n  content: z.string().describe('One short sentence. Extra help only; never the only place a fact appears.'),\n  side: z.enum(['top', 'right', 'bottom', 'left']).default('top'),\n  defaultOpen: z.boolean().default(false),\n  delayMs: z.number().default(300).describe('Hover delay before it opens. Keyboard focus opens it immediately.'),\n});\n\nexport type TooltipProps = z.input<typeof tooltipSchema> & {\n  /** The element the tooltip describes. It must be focusable. */\n  children: React.ReactElement;\n};\n\n/** A short description that appears on hover and on keyboard focus. Frosted glass, because it floats. */\nexport function Tooltip({ content, side = 'top', defaultOpen = false, delayMs = 300, children }: TooltipProps) {\n  return (\n    <RadixTooltip.Provider delayDuration={delayMs}>\n      <RadixTooltip.Root defaultOpen={defaultOpen}>\n        <RadixTooltip.Trigger asChild data-ds=\"tooltip-trigger\">\n          {children}\n        </RadixTooltip.Trigger>\n        <RadixTooltip.Portal>\n          <RadixTooltip.Content\n            side={side}\n            sideOffset={6}\n            data-ds=\"tooltip\"\n            className=\"max-w-prose rounded-control border border-border-glass bg-surface-glass px-md py-xs text-label text-text-primary shadow-glass backdrop-blur-glass\"\n          >\n            {content}\n          </RadixTooltip.Content>\n        </RadixTooltip.Portal>\n      </RadixTooltip.Root>\n    </RadixTooltip.Provider>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/tooltip.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "content": {
+          "type": "string",
+          "description": "One short sentence. Extra help only; never the only place a fact appears."
+        },
+        "side": {
+          "default": "top",
+          "type": "string",
+          "enum": [
+            "top",
+            "right",
+            "bottom",
+            "left"
+          ]
+        },
+        "defaultOpen": {
+          "default": false,
+          "type": "boolean"
+        },
+        "delayMs": {
+          "default": 300,
+          "description": "Hover delay before it opens. Keyboard focus opens it immediately.",
+          "type": "number"
+        }
+      },
+      "required": [
+        "content"
+      ]
+    },
+    "slots": {
+      "children": "One focusable element that the tooltip describes."
+    },
+    "requiredStates": [
+      "closed",
+      "open"
+    ],
+    "stateSelectors": {
+      "closed": "[data-ds=\"tooltip-trigger\"][data-state=\"closed\"]",
+      "open": "[role=\"tooltip\"]"
+    },
+    "tokens": [
+      "blur.glass",
+      "border.glass",
+      "radius.control",
+      "shadow.glass",
+      "shadow.glass-edge",
+      "surface.glass",
+      "text.primary"
+    ],
+    "surface": "glass",
+    "a11y": {
+      "role": "tooltip",
+      "keyboard": [
+        "Opens when its trigger receives keyboard focus.",
+        "Escape closes it."
+      ],
+      "announcements": [
+        "The trigger is described by the tooltip text."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use to name an icon-only control or add a short clarification."
+      ],
+      "never": [
+        "Never put required information, links or buttons in a tooltip.",
+        "Never attach one to an element that cannot take focus."
+      ]
+    }
+  }
+}

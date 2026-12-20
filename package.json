@@ -1,0 +1,31 @@
+{
+  "name": "ai-ready-ds",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AI-ready design system and live token registry",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "tokens:seed": "node packages/tokens/scripts/seed-from-figma.mjs",
+    "tokens:validate": "node packages/tokens/scripts/validate.mjs",
+    "tokens:build": "node packages/tokens/scripts/build.mjs",
+    "tokens:diff": "node packages/tokens/scripts/figma-diff.mjs",
+    "tokens:check": "pnpm tokens:validate && pnpm tokens:build && pnpm tokens:diff",
+    "ui:typecheck": "pnpm --filter @ai-ready-ds/ui typecheck",
+    "ui:test": "pnpm --filter @ai-ready-ds/ui test",
+    "ui:registry": "pnpm --filter @ai-ready-ds/ui registry",
+    "ui:lint": "pnpm --filter @ai-ready-ds/ui lint",
+    "check": "pnpm tokens:check && pnpm ui:typecheck && pnpm ui:registry && pnpm ui:lint && pnpm ui:figma && pnpm ui:test && pnpm demo:typecheck && pnpm demo:build",
+    "demo:typecheck": "pnpm --filter @ai-ready-ds/demo typecheck",
+    "demo:build": "pnpm --filter @ai-ready-ds/demo build",
+    "demo:dev": "pnpm --filter @ai-ready-ds/demo dev",
+    "ui:figma": "pnpm --filter @ai-ready-ds/ui figma"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "form-field",
+  "type": "registry:ui",
+  "title": "Form field",
+  "description": "Wraps one control with its label, hint and error message, and links them for assistive technology.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx",
+    "input"
+  ],
+  "files": [
+    {
+      "path": "components/ui/form-field.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const formFieldSchema = z.object({\n  label: z.string().describe('The visible label. Always required.'),\n  hint: z.string().optional().describe('Help text shown under the label.'),\n  error: z.string().optional().describe('When set, the field is invalid and this message is announced.'),\n  required: z.boolean().default(false),\n  disabled: z.boolean().default(false),\n});\n\n/** Props to spread onto the control so it is wired to the label, hint and error. */\nexport interface FieldControlProps {\n  id: string;\n  'aria-describedby': string | undefined;\n  invalid: boolean;\n  required: boolean;\n  disabled: boolean;\n}\n\nexport type FormFieldProps = z.input<typeof formFieldSchema> & {\n  className?: string;\n  children: (control: FieldControlProps) => React.ReactNode;\n};\n\n/** Gives one control its label, hint and error, and links them for assistive technology. */\nexport function FormField({ label, hint, error, required = false, disabled = false, className, children }: FormFieldProps) {\n  const id = React.useId();\n  const hintId = hint ? `${id}-hint` : undefined;\n  const errorId = error ? `${id}-error` : undefined;\n  const state = [error ? 'invalid' : 'default', required && 'required', disabled && 'disabled'].filter(Boolean).join(' ');\n  return (\n    <div data-ds=\"form-field\" data-state={state} className={cx('flex flex-col gap-xs', className)}>\n      <label htmlFor={id} className={cx('text-label font-medium', disabled ? 'text-text-muted' : 'text-text-primary')}>\n        {label}\n        {required && <span className=\"text-text-secondary\"> (required)</span>}\n      </label>\n      {hint && (\n        <p id={hintId} className=\"text-label text-text-secondary\">\n          {hint}\n        </p>\n      )}\n      {children({ id, 'aria-describedby': [hintId, errorId].filter(Boolean).join(' ') || undefined, invalid: Boolean(error), required, disabled })}\n      {error && (\n        <p id={errorId} role=\"alert\" className=\"text-label text-status-danger\">\n          {error}\n        </p>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/form-field.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string",
+          "description": "The visible label. Always required."
+        },
+        "hint": {
+          "description": "Help text shown under the label.",
+          "type": "string"
+        },
+        "error": {
+          "description": "When set, the field is invalid and this message is announced.",
+          "type": "string"
+        },
+        "required": {
+          "default": false,
+          "type": "boolean"
+        },
+        "disabled": {
+          "default": false,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "label"
+      ]
+    },
+    "slots": {
+      "children": "A function that receives the control props (id, aria-describedby, invalid, required, disabled) and returns the control."
+    },
+    "requiredStates": [
+      "default",
+      "required",
+      "invalid",
+      "disabled"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "status.danger",
+      "text.muted",
+      "text.primary",
+      "text.secondary"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "group",
+      "keyboard": [],
+      "announcements": [
+        "The label names the control.",
+        "Hint and error are linked with aria-describedby.",
+        "A new error is announced through role=\"alert\"."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use around every Input, Select and standalone Checkbox.",
+        "Say how to fix the problem in the error message."
+      ],
+      "never": [
+        "Never mark required with an asterisk alone; the word is written out.",
+        "Never show an error without text."
+      ]
+    }
+  }
+}

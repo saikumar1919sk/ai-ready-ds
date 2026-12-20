@@ -1,0 +1,585 @@
+{
+  "surface": {
+    "base": {
+      "$type": "color",
+      "$value": "{color.zinc.0}",
+      "$description": "App background. Pure white in light; light comes from the glow tokens, never from grey.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "raised": {
+      "$type": "color",
+      "$value": "{color.zinc.0}",
+      "$description": "Cards, tables, data surfaces. Always solid.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.glacier.50}",
+      "$description": "Insets inside a raised surface: chips, trace blocks.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "overlay": {
+      "$type": "color",
+      "$value": "{color.zinc.0}",
+      "$description": "Solid fallback for glass when transparency is reduced.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "glass": {
+      "$type": "color",
+      "$value": "{color.alpha.white-62}",
+      "$description": "Frosted layer for chrome and panels that sit above the page: navigation, sidebars, toolbars, inspectors, sheets, toasts. Never behind tables, forms, audit rows or quarantined content. Pair with blur/glass, border/glass and the Glass shadow.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "tint": {
+      "$type": "color",
+      "$value": "{color.alpha.blue-6}",
+      "$description": "Quiet fill for secondary controls on glass.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.blue.50}",
+      "$description": "Quiet cobalt wash for selected or highlighted areas.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.zinc.950}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.zinc.700}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{color.zinc.600}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "{color.zinc.0}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "on-accent": {
+      "$type": "color",
+      "$value": "{color.zinc.0}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{color.zinc.0}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{color.blue.700}",
+      "$description": "Links and accent-coloured text.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "TEXT_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "border": {
+    "subtle": {
+      "$type": "color",
+      "$value": "{color.glacier.200}",
+      "$description": "Hairlines. Blue-tinted, never grey.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "strong": {
+      "$type": "color",
+      "$value": "{color.glacier.300}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.blue.600}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "glass": {
+      "$type": "color",
+      "$value": "{color.alpha.white-85}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "control": {
+      "$type": "color",
+      "$value": "{color.slate.500}",
+      "$description": "Boundary of inputs, selects and checkboxes. Meets 3 to 1 against every solid surface.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "interactive": {
+    "accent": {
+      "$type": "color",
+      "$value": "{color.blue.600}",
+      "$description": "Brand highlight: active indicators, selection, focus, small marks. Cobalt.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "accent-hover": {
+      "$type": "color",
+      "$value": "{color.blue.700}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{color.zinc.950}",
+      "$description": "Fill of the one primary action in a view. Neutral on purpose; the accent is a highlight, not a button colour.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "{color.zinc.800}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "status": {
+    "info": {
+      "$type": "color",
+      "$value": "{color.cyan.700}",
+      "$description": "Deterministic outcome: the system knows the result. Cyan, so it is never mistaken for the cobalt accent.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{color.green.700}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{color.yellow.800}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{color.red.700}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "trust": {
+    "grounded": {
+      "$type": "color",
+      "$value": "{color.teal.700}",
+      "$description": "Provenance of content. Never use status tokens for trust.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "inferred": {
+      "$type": "color",
+      "$value": "{color.indigo.600}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "unverified": {
+      "$type": "color",
+      "$value": "{color.yellow.800}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "untrusted": {
+      "$type": "color",
+      "$value": "{color.rose.700}",
+      "$description": "Quarantined content. Containment, not failure. Always with a text label and dashed border.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "confidence": {
+    "high": {
+      "$type": "color",
+      "$value": "{color.blue.700}",
+      "$description": "Ordinal certainty: one hue, lightness ramp. Always with text.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "medium": {
+      "$type": "color",
+      "$value": "{color.blue.400}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "low": {
+      "$type": "color",
+      "$value": "{color.blue.200}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "agency": {
+    "human": {
+      "$type": "color",
+      "$value": "{color.teal.700}",
+      "$description": "Who acted.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "agent": {
+      "$type": "color",
+      "$value": "{color.violet.600}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "system": {
+      "$type": "color",
+      "$value": "{color.zinc.600}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "integrity": {
+    "mutable": {
+      "$type": "color",
+      "$value": "{color.zinc.600}",
+      "$description": "Mutability state of a record.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "pending": {
+      "$type": "color",
+      "$value": "{color.yellow.800}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "sealed": {
+      "$type": "color",
+      "$value": "{color.blue.900}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    },
+    "superseded": {
+      "$type": "color",
+      "$value": "{color.zinc.400}",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "ALL_FILLS",
+            "STROKE_COLOR"
+          ]
+        }
+      }
+    }
+  },
+  "glow": {
+    "primary": {
+      "$type": "color",
+      "$value": "{color.blue.200}",
+      "$description": "Decorative light at the top right of the page. Use at 50 to 60% opacity on an aria-hidden layer. Text over it still passes AA at full strength.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "{color.sky.100}",
+      "$description": "Decorative light at the lower left of the page. Use at 70 to 80% opacity on an aria-hidden layer.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    },
+    "tertiary": {
+      "$type": "color",
+      "$value": "{color.indigo.200}",
+      "$description": "Small decorative accent light at the lower right. Use at 20 to 30% opacity on an aria-hidden layer.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      }
+    }
+  },
+  "shadow": {
+    "glass": {
+      "$type": "color",
+      "$value": "{color.alpha.cobalt-8}",
+      "$description": "Soft lift under glass layers. Cobalt-tinted in light, never grey.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    },
+    "glass-edge": {
+      "$type": "color",
+      "$value": "{color.alpha.cobalt-4}",
+      "$description": "Crisp edge under glass layers.",
+      "$extensions": {
+        "com.figma": {
+          "scopes": [
+            "EFFECT_COLOR"
+          ]
+        }
+      }
+    }
+  }
+}

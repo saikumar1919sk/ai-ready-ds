@@ -1,0 +1,125 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "audit-log-row",
+  "type": "registry:component",
+  "title": "Audit log row",
+  "description": "One line of an audit log. Shows who acted and whether the record can still change.",
+  "dependencies": [
+    "lucide-react",
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/patterns/audit-log-row.tsx",
+      "type": "registry:component",
+      "content": "import * as React from 'react';\nimport { Clock, History, Lock, Pencil } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const auditLogRowSchema = z.object({\n  entryId: z.string().describe('The audit entry id.'),\n  action: z.string().describe('What was done, in the past tense.'),\n  actor: z.string().describe('Who did it.'),\n  agency: z.enum(['human', 'agent', 'system']),\n  at: z.string().describe('When, as an ISO 8601 timestamp.'),\n  integrity: z.enum(['mutable', 'pending', 'sealed', 'superseded']).describe('mutable: can still change. pending: waiting to be sealed. sealed: immutable. superseded: replaced by a later entry, kept for the record.'),\n  hash: z.string().optional().describe('Content hash of a sealed entry.'),\n});\n\nexport type AuditLogRowProps = z.input<typeof auditLogRowSchema> & { className?: string };\n\nconst ICON = { mutable: Pencil, pending: Clock, sealed: Lock, superseded: History } as const;\nconst TONE = { mutable: 'text-integrity-mutable', pending: 'text-integrity-pending', sealed: 'text-integrity-sealed', superseded: 'text-integrity-superseded' } as const;\nconst WORD = { mutable: 'Editable', pending: 'Sealing', sealed: 'Sealed', superseded: 'Superseded' } as const;\nconst AGENCY = { human: 'bg-agency-human', agent: 'bg-agency-agent', system: 'bg-agency-system' } as const;\nconst AGENCY_WORD = { human: 'Human', agent: 'Agent', system: 'System' } as const;\n\n/** One line of an audit log. Whether the record can still change is always stated in words. */\nexport function AuditLogRow({ entryId, action, actor, agency, at, integrity, hash, className }: AuditLogRowProps) {\n  const Icon = ICON[integrity];\n  const superseded = integrity === 'superseded';\n  return (\n    <div\n      data-ds=\"audit-log-row\"\n      data-state={integrity}\n      className={cx('flex min-h-row flex-wrap items-center gap-x-md gap-y-xs rounded-inset border border-border-subtle px-md py-xs', integrity === 'sealed' ? 'bg-surface-subtle' : 'bg-surface-raised', className)}\n    >\n      <span className=\"inline-flex items-center gap-xs text-label font-medium text-text-primary\">\n        <Icon aria-hidden=\"true\" className={cx('size-icon', TONE[integrity])} />\n        {WORD[integrity]}\n      </span>\n      <span className=\"font-mono text-data text-text-secondary\">{entryId}</span>\n      <span className={cx('text-body', superseded ? 'text-text-muted line-through' : 'text-text-primary')}>{action}</span>\n      <span className=\"inline-flex items-center gap-xs text-label text-text-secondary\">\n        <span aria-hidden=\"true\" className={cx('size-sm rounded-pill', AGENCY[agency])} />\n        {AGENCY_WORD[agency]}: {actor}\n      </span>\n      <time dateTime={at} className=\"font-mono text-data text-text-secondary\">\n        {at}\n      </time>\n      {hash && <span className=\"font-mono text-data text-text-muted\">hash {hash}</span>}\n      {integrity === 'sealed' && <span className=\"sr-only\">This entry cannot be edited.</span>}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "pattern",
+    "source": [
+      "packages/ui/src/patterns/audit-log-row.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "entryId": {
+          "type": "string",
+          "description": "The audit entry id."
+        },
+        "action": {
+          "type": "string",
+          "description": "What was done, in the past tense."
+        },
+        "actor": {
+          "type": "string",
+          "description": "Who did it."
+        },
+        "agency": {
+          "type": "string",
+          "enum": [
+            "human",
+            "agent",
+            "system"
+          ]
+        },
+        "at": {
+          "type": "string",
+          "description": "When, as an ISO 8601 timestamp."
+        },
+        "integrity": {
+          "type": "string",
+          "enum": [
+            "mutable",
+            "pending",
+            "sealed",
+            "superseded"
+          ],
+          "description": "mutable: can still change. pending: waiting to be sealed. sealed: immutable. superseded: replaced by a later entry, kept for the record."
+        },
+        "hash": {
+          "description": "Content hash of a sealed entry.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "entryId",
+        "action",
+        "actor",
+        "agency",
+        "at",
+        "integrity"
+      ]
+    },
+    "slots": {},
+    "requiredStates": [
+      "mutable",
+      "pending",
+      "sealed",
+      "superseded"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "agency.agent",
+      "agency.human",
+      "agency.system",
+      "border.subtle",
+      "integrity.mutable",
+      "integrity.pending",
+      "integrity.sealed",
+      "integrity.superseded",
+      "radius.inset",
+      "radius.pill",
+      "surface.raised",
+      "surface.subtle",
+      "text.muted",
+      "text.primary",
+      "text.secondary"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "none",
+      "keyboard": [],
+      "announcements": [
+        "The integrity state is read first, as a word.",
+        "A sealed entry adds \"This entry cannot be edited.\""
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for every recorded decision by a human, an agent or the system.",
+        "Keep superseded entries visible, struck through."
+      ],
+      "never": [
+        "Never offer edit controls on a sealed or superseded row.",
+        "Never show integrity with an icon alone.",
+        "Never place audit rows on glass."
+      ]
+    }
+  }
+}

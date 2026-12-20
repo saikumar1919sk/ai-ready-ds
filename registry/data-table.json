@@ -1,0 +1,189 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "data-table",
+  "type": "registry:ui",
+  "title": "Data table",
+  "description": "A dense, sortable, keyboard-navigable table for records. Density follows the data-density attribute.",
+  "dependencies": [
+    "lucide-react",
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/data-table.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { ArrowDown, ArrowUp, ChevronsUpDown } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nconst cell = z.union([z.string(), z.number()]);\n\nexport const dataTableSchema = z.object({\n  caption: z.string().describe('Names the table for assistive technology. Always required.'),\n  columns: z.array(\n    z.object({\n      key: z.string(),\n      header: z.string(),\n      align: z.enum(['left', 'right']).optional(),\n      sortable: z.boolean().optional(),\n      mono: z.boolean().optional().describe('Identifiers, amounts and timestamps use the monospace data style.'),\n    }),\n  ),\n  rows: z.array(z.record(z.string(), cell)),\n  rowKey: z.string().describe('The column key that uniquely identifies a row.'),\n  status: z.enum(['ready', 'loading', 'error', 'permission-denied']).default('ready'),\n  errorMessage: z.string().optional().describe('What went wrong and what the user can do. Shown when status is error.'),\n  emptyTitle: z.string().default('Nothing to show'),\n  emptyDescription: z.string().optional(),\n  defaultSort: z.object({ key: z.string(), direction: z.enum(['ascending', 'descending']) }).optional(),\n});\n\nexport type DataTableProps = z.input<typeof dataTableSchema> & {\n  /** Optional custom cell content. Return undefined to fall back to the raw value. */\n  renderCell?: (row: Record<string, string | number>, columnKey: string) => React.ReactNode;\n  className?: string;\n};\n\ntype Sort = { key: string; direction: 'ascending' | 'descending' } | undefined;\n\n/**\n * A dense, keyboard-navigable table. Rows use a roving tab stop: Tab enters the table once,\n * then the arrow keys, Home, End, Page Up and Page Down move between rows.\n */\nexport function DataTable({ caption, columns, rows, rowKey, status = 'ready', errorMessage, emptyTitle = 'Nothing to show', emptyDescription, defaultSort, renderCell, className }: DataTableProps) {\n  const [sort, setSort] = React.useState<Sort>(defaultSort);\n  const [focused, setFocused] = React.useState(0);\n  const body = React.useRef<HTMLTableSectionElement>(null);\n\n  const sorted = React.useMemo(() => {\n    if (!sort) return rows;\n    const dir = sort.direction === 'ascending' ? 1 : -1;\n    return [...rows].sort((a, b) => {\n      const x = a[sort.key];\n      const y = b[sort.key];\n      if (typeof x === 'number' && typeof y === 'number') return (x - y) * dir;\n      return String(x ?? '').localeCompare(String(y ?? ''), undefined, { numeric: true }) * dir;\n    });\n  }, [rows, sort]);\n\n  const move = (to: number) => {\n    const next = Math.max(0, Math.min(sorted.length - 1, to));\n    setFocused(next);\n    body.current?.querySelector<HTMLTableRowElement>(`tr[data-index=\"${next}\"]`)?.focus();\n  };\n  const onKeyDown = (e: React.KeyboardEvent) => {\n    const keys: Record<string, number> = { ArrowDown: focused + 1, ArrowUp: focused - 1, Home: 0, End: sorted.length - 1, PageDown: focused + 10, PageUp: focused - 10 };\n    const target = keys[e.key];\n    if (target === undefined) return;\n    e.preventDefault();\n    move(target);\n  };\n  const toggleSort = (key: string) =>\n    setSort((s) => (s?.key !== key ? { key, direction: 'ascending' } : s.direction === 'ascending' ? { key, direction: 'descending' } : undefined));\n\n  const empty = status === 'ready' && sorted.length === 0;\n  const state = [status === 'ready' ? (empty ? 'empty' : 'default') : status, sort && 'sorted'].filter(Boolean).join(' ');\n  const message = (title: string, description?: string, alert = false) => (\n    <tr>\n      <td colSpan={columns.length} className=\"p-xl\">\n        <div role={alert ? 'alert' : undefined} className=\"flex flex-col gap-xs\">\n          <p className=\"text-body font-medium text-text-primary\">{title}</p>\n          {description && <p className=\"text-body text-text-secondary\">{description}</p>}\n        </div>\n      </td>\n    </tr>\n  );\n\n  return (\n    <div data-ds=\"data-table\" data-state={state} className={cx('overflow-auto rounded-surface border border-border-subtle bg-surface-raised', className)}>\n      <table aria-busy={status === 'loading' || undefined} className=\"w-full border-collapse text-left\">\n        <caption className=\"sr-only\">{caption}</caption>\n        <thead className=\"sticky top-0 bg-surface-subtle\">\n          <tr>\n            {columns.map((c) => {\n              const active = sort?.key === c.key;\n              const Icon = !active ? ChevronsUpDown : sort?.direction === 'ascending' ? ArrowUp : ArrowDown;\n              return (\n                <th key={c.key} scope=\"col\" aria-sort={c.sortable ? (active ? sort?.direction : 'none') : undefined} className={cx('h-row px-lg text-label font-medium text-text-secondary', c.align === 'right' && 'text-right')}>\n                  {c.sortable ? (\n                    <button\n                      type=\"button\"\n                      onClick={() => toggleSort(c.key)}\n                      className=\"inline-flex items-center gap-xs rounded-control hover:text-text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus\"\n                    >\n                      {c.header}\n                      <Icon aria-hidden=\"true\" className=\"size-icon\" />\n                    </button>\n                  ) : (\n                    c.header\n                  )}\n                </th>\n              );\n            })}\n          </tr>\n        </thead>\n        <tbody ref={body} onKeyDown={status === 'ready' ? onKeyDown : undefined}>\n          {status === 'loading' &&\n            Array.from({ length: 5 }, (_, r) => (\n              <tr key={r} className=\"border-t border-border-subtle\">\n                {columns.map((c) => (\n                  <td key={c.key} className=\"h-row px-lg\">\n                    <span className=\"block h-sm w-2/3 animate-pulse rounded-pill bg-surface-subtle motion-reduce:animate-none\" />\n                  </td>\n                ))}\n              </tr>\n            ))}\n          {status === 'error' && message('The table could not be loaded', errorMessage ?? 'Try again. If it keeps failing, contact your administrator.', true)}\n          {status === 'permission-denied' && message('You do not have access to these records', 'Ask an administrator for the role that grants it.')}\n          {empty && message(emptyTitle, emptyDescription)}\n          {status === 'ready' &&\n            sorted.map((row, i) => (\n              <tr\n                key={String(row[rowKey])}\n                data-index={i}\n                tabIndex={i === focused ? 0 : -1}\n                onFocus={() => setFocused(i)}\n                className=\"h-row border-t border-border-subtle hover:bg-surface-subtle focus-visible:bg-surface-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-border-focus\"\n              >\n                {columns.map((c) => (\n                  <td key={c.key} className={cx('px-lg text-text-primary', c.mono ? 'font-mono text-data' : 'text-body', c.align === 'right' && 'text-right')}>\n                    {renderCell?.(row, c.key) ?? row[c.key]}\n                  </td>\n                ))}\n              </tr>\n            ))}\n        </tbody>\n      </table>\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/data-table.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "caption": {
+          "type": "string",
+          "description": "Names the table for assistive technology. Always required."
+        },
+        "columns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "header": {
+                "type": "string"
+              },
+              "align": {
+                "type": "string",
+                "enum": [
+                  "left",
+                  "right"
+                ]
+              },
+              "sortable": {
+                "type": "boolean"
+              },
+              "mono": {
+                "description": "Identifiers, amounts and timestamps use the monospace data style.",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "key",
+              "header"
+            ]
+          }
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": [
+                "string",
+                "number"
+              ]
+            }
+          }
+        },
+        "rowKey": {
+          "type": "string",
+          "description": "The column key that uniquely identifies a row."
+        },
+        "status": {
+          "default": "ready",
+          "type": "string",
+          "enum": [
+            "ready",
+            "loading",
+            "error",
+            "permission-denied"
+          ]
+        },
+        "errorMessage": {
+          "description": "What went wrong and what the user can do. Shown when status is error.",
+          "type": "string"
+        },
+        "emptyTitle": {
+          "default": "Nothing to show",
+          "type": "string"
+        },
+        "emptyDescription": {
+          "type": "string"
+        },
+        "defaultSort": {
+          "type": "object",
+          "properties": {
+            "key": {
+              "type": "string"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "ascending",
+                "descending"
+              ]
+            }
+          },
+          "required": [
+            "key",
+            "direction"
+          ]
+        }
+      },
+      "required": [
+        "caption",
+        "columns",
+        "rows",
+        "rowKey"
+      ]
+    },
+    "slots": {
+      "renderCell": "A function (row, columnKey) that returns custom cell content, for example a Badge."
+    },
+    "requiredStates": [
+      "default",
+      "hover",
+      "focus-visible",
+      "sorted",
+      "loading",
+      "empty",
+      "error",
+      "permission-denied"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "border.focus",
+      "border.subtle",
+      "radius.control",
+      "radius.pill",
+      "radius.surface",
+      "surface.accent",
+      "surface.raised",
+      "surface.subtle",
+      "text.primary",
+      "text.secondary"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "table",
+      "keyboard": [
+        "Tab enters the rows once.",
+        "Up and Down arrows move one row.",
+        "Page Up and Page Down move ten rows.",
+        "Home and End jump to the first and last row.",
+        "Sort buttons in the header are reachable by Tab."
+      ],
+      "announcements": [
+        "The caption names the table.",
+        "Sorted columns expose aria-sort.",
+        "Loading sets aria-busy.",
+        "An error is announced through role=\"alert\"."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for records the user scans, sorts and compares.",
+        "Use mono columns for identifiers, amounts and timestamps.",
+        "Use status=\"permission-denied\" when the user may not see the rows."
+      ],
+      "never": [
+        "Never place a table on a glass surface.",
+        "Never show a blank table: loading, empty, error and permission-denied each have a state."
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge",
+  "type": "registry:ui",
+  "title": "Badge",
+  "description": "A short status label with a coloured dot. For system status only; trust, confidence and integrity have their own patterns.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/badge.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const badgeSchema = z.object({\n  tone: z.enum(['neutral', 'accent', 'info', 'success', 'warning', 'danger']).default('neutral').describe('The meaning of the dot. The label carries the same meaning in words.'),\n});\n\nexport type BadgeProps = z.input<typeof badgeSchema> & React.HTMLAttributes<HTMLSpanElement>;\n\nconst DOT = {\n  neutral: 'bg-border-control',\n  accent: 'bg-interactive-accent',\n  info: 'bg-status-info',\n  success: 'bg-status-success',\n  warning: 'bg-status-warning',\n  danger: 'bg-status-danger',\n} as const;\n\n/** A short status label. The dot is decoration; the text is the meaning. */\nexport function Badge({ tone = 'neutral', className, children, ...rest }: BadgeProps) {\n  return (\n    <span\n      data-ds=\"badge\"\n      data-state=\"default\"\n      data-tone={tone}\n      className={cx('inline-flex h-control-sm items-center gap-sm whitespace-nowrap rounded-pill border border-border-subtle bg-surface-subtle px-md text-label text-text-primary', className)}\n      {...rest}\n    >\n      <span aria-hidden=\"true\" className={cx('size-sm rounded-pill', DOT[tone])} />\n      {children}\n    </span>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/badge.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "tone": {
+          "default": "neutral",
+          "description": "The meaning of the dot. The label carries the same meaning in words.",
+          "type": "string",
+          "enum": [
+            "neutral",
+            "accent",
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ]
+        }
+      }
+    },
+    "slots": {
+      "children": "The status in words. Required."
+    },
+    "requiredStates": [
+      "default"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "border.control",
+      "border.subtle",
+      "interactive.accent",
+      "radius.pill",
+      "status.danger",
+      "status.info",
+      "status.success",
+      "status.warning",
+      "surface.subtle",
+      "text.primary"
+    ],
+    "surface": "none",
+    "a11y": {
+      "role": "none",
+      "keyboard": [],
+      "announcements": [
+        "The dot is hidden from assistive technology; the label text is read."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for deterministic system status: active, pending, failed."
+      ],
+      "never": [
+        "Never use without text.",
+        "Never use a status tone for AI confidence or content trust; use ConfidenceBadge or CitationChip."
+      ]
+    }
+  }
+}

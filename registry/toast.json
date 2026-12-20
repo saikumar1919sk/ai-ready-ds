@@ -1,0 +1,106 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "title": "Toast",
+  "description": "A brief message about something that just happened. It floats above the page and can be dismissed.",
+  "dependencies": [
+    "lucide-react",
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/toast.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { AlertTriangle, CheckCircle2, Info, X, XCircle } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const toastSchema = z.object({\n  tone: z.enum(['info', 'success', 'warning', 'danger']).default('info'),\n  title: z.string().describe('What happened, using the same verb as the action that caused it.'),\n  description: z.string().optional(),\n  dismissible: z.boolean().default(true),\n});\n\nexport type ToastProps = z.input<typeof toastSchema> & {\n  onDismiss?: () => void;\n  /** One follow-up action, such as Undo. */\n  action?: React.ReactNode;\n  className?: string;\n};\n\nconst ICON = { info: Info, success: CheckCircle2, warning: AlertTriangle, danger: XCircle } as const;\nconst TONE = { info: 'text-status-info', success: 'text-status-success', warning: 'text-status-warning', danger: 'text-status-danger' } as const;\n\n/** A brief message about something that just happened. Frosted glass, because it floats above the page. */\nexport function Toast({ tone = 'info', title, description, dismissible = true, onDismiss, action, className }: ToastProps) {\n  const Icon = ICON[tone];\n  const urgent = tone === 'warning' || tone === 'danger';\n  return (\n    <div\n      data-ds=\"toast\"\n      data-state={dismissible ? 'default dismissible' : 'default'}\n      data-tone={tone}\n      role={urgent ? 'alert' : 'status'}\n      className={cx('flex w-full max-w-prose items-start gap-md rounded-glass border border-border-glass bg-surface-glass p-lg shadow-glass backdrop-blur-glass', className)}\n    >\n      <Icon aria-hidden=\"true\" className={cx('size-icon shrink-0', TONE[tone])} />\n      <div className=\"flex min-w-0 flex-1 flex-col gap-xs\">\n        <p className=\"text-body font-medium text-text-primary\">{title}</p>\n        {description && <p className=\"text-label text-text-secondary\">{description}</p>}\n        {action && <div className=\"pt-xs\">{action}</div>}\n      </div>\n      {dismissible && (\n        <button\n          type=\"button\"\n          aria-label=\"Dismiss\"\n          onClick={onDismiss}\n          className=\"inline-flex size-control-sm shrink-0 items-center justify-center rounded-control text-text-secondary hover:bg-surface-tint focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus\"\n        >\n          <X aria-hidden=\"true\" className=\"size-icon\" />\n        </button>\n      )}\n    </div>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/toast.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "tone": {
+          "default": "info",
+          "type": "string",
+          "enum": [
+            "info",
+            "success",
+            "warning",
+            "danger"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "description": "What happened, using the same verb as the action that caused it."
+        },
+        "description": {
+          "type": "string"
+        },
+        "dismissible": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "title"
+      ]
+    },
+    "slots": {
+      "action": "One follow-up action, such as Undo."
+    },
+    "requiredStates": [
+      "default",
+      "dismissible",
+      "hover",
+      "focus-visible"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "blur.glass",
+      "border.focus",
+      "border.glass",
+      "radius.control",
+      "radius.glass",
+      "shadow.glass",
+      "shadow.glass-edge",
+      "status.danger",
+      "status.info",
+      "status.success",
+      "status.warning",
+      "surface.glass",
+      "surface.tint",
+      "text.primary",
+      "text.secondary"
+    ],
+    "surface": "glass",
+    "a11y": {
+      "role": "status",
+      "keyboard": [
+        "The dismiss button is reachable by Tab and activated with Enter or Space."
+      ],
+      "announcements": [
+        "Info and success are announced politely (role=\"status\").",
+        "Warning and danger interrupt (role=\"alert\")."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use to confirm an action or report a background result.",
+        "Use the same verb as the action: Approve becomes Approved."
+      ],
+      "never": [
+        "Never use for errors the user must fix in place; show those next to the field.",
+        "Never put the only copy of important information in a toast."
+      ]
+    }
+  }
+}

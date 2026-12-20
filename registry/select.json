@@ -1,0 +1,121 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "select",
+  "type": "registry:ui",
+  "title": "Select",
+  "description": "Choose one option from a short list. Built on the native select element.",
+  "dependencies": [
+    "lucide-react",
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/select.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { ChevronDown } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const selectSchema = z.object({\n  size: z.enum(['sm', 'md']).default('md'),\n  invalid: z.boolean().default(false),\n  disabled: z.boolean().default(false),\n  placeholder: z.string().optional().describe('Shown as a disabled first option when nothing is chosen.'),\n  options: z.array(z.object({ value: z.string(), label: z.string(), disabled: z.boolean().optional() })).describe('The choices, in display order.'),\n});\n\nexport type SelectProps = z.input<typeof selectSchema> &\n  Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size' | 'disabled' | 'children'>;\n\nconst SIZE = { sm: 'h-control-sm pl-sm pr-xl text-label', md: 'h-control pl-md pr-2xl text-body' } as const;\n\n/** A native select, so it works with every keyboard, screen reader and mobile picker. */\nexport const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(\n  { size = 'md', invalid = false, disabled = false, placeholder, options, className, ...rest },\n  ref,\n) {\n  const state = disabled ? 'disabled' : invalid ? 'invalid' : 'default';\n  return (\n    <span className=\"relative inline-flex w-full items-center\">\n      <select\n        ref={ref}\n        data-ds=\"select\"\n        data-state={state}\n        disabled={disabled}\n        aria-invalid={invalid || undefined}\n        className={cx(\n          'w-full appearance-none rounded-control border text-text-primary transition-colors',\n          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',\n          SIZE[size],\n          disabled ? 'cursor-not-allowed bg-surface-subtle text-text-muted' : 'bg-surface-raised hover:border-border-strong',\n          invalid ? 'border-status-danger' : 'border-border-control',\n          className,\n        )}\n        {...rest}\n      >\n        {placeholder !== undefined && (\n          <option value=\"\" disabled>\n            {placeholder}\n          </option>\n        )}\n        {options.map((o) => (\n          <option key={o.value} value={o.value} disabled={o.disabled}>\n            {o.label}\n          </option>\n        ))}\n      </select>\n      <ChevronDown aria-hidden=\"true\" className=\"pointer-events-none absolute right-sm size-icon text-text-secondary\" />\n    </span>\n  );\n});\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/select.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "size": {
+          "default": "md",
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ]
+        },
+        "invalid": {
+          "default": false,
+          "type": "boolean"
+        },
+        "disabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "placeholder": {
+          "description": "Shown as a disabled first option when nothing is chosen.",
+          "type": "string"
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": "string"
+              },
+              "label": {
+                "type": "string"
+              },
+              "disabled": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ]
+          },
+          "description": "The choices, in display order."
+        }
+      },
+      "required": [
+        "options"
+      ]
+    },
+    "slots": {},
+    "requiredStates": [
+      "default",
+      "hover",
+      "focus-visible",
+      "disabled",
+      "invalid"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "border.control",
+      "border.focus",
+      "border.strong",
+      "radius.control",
+      "status.danger",
+      "surface.raised",
+      "surface.subtle",
+      "text.muted",
+      "text.primary",
+      "text.secondary"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "combobox",
+      "keyboard": [
+        "Arrow keys change the value.",
+        "Typing jumps to a matching option."
+      ],
+      "announcements": [
+        "Invalid sets aria-invalid."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for 3 to 15 mutually exclusive options.",
+        "Wrap in FormField for the label and error."
+      ],
+      "never": [
+        "Never use for two options; use a checkbox or two buttons.",
+        "Never use for long searchable lists."
+      ]
+    }
+  }
+}

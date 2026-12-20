@@ -1,0 +1,2702 @@
+{
+  "source": "Figma file 8BCc7nIbYEDqgwKxZRaNnb, local variables",
+  "collections": [
+    {
+      "name": "Primitives",
+      "modes": [
+        "Value"
+      ]
+    },
+    {
+      "name": "Semantic",
+      "modes": [
+        "Light",
+        "Dark"
+      ]
+    },
+    {
+      "name": "Density",
+      "modes": [
+        "Comfortable",
+        "Compact"
+      ]
+    }
+  ],
+  "variables": [
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/0",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-0)",
+      "values": {
+        "Value": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/50",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-50)",
+      "values": {
+        "Value": {
+          "r": 0.9804,
+          "g": 0.9804,
+          "b": 0.9804,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/100",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-100)",
+      "values": {
+        "Value": {
+          "r": 0.9569,
+          "g": 0.9569,
+          "b": 0.9608,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/200",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-200)",
+      "values": {
+        "Value": {
+          "r": 0.8941,
+          "g": 0.8941,
+          "b": 0.9059,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/300",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-300)",
+      "values": {
+        "Value": {
+          "r": 0.8314,
+          "g": 0.8314,
+          "b": 0.8471,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-400)",
+      "values": {
+        "Value": {
+          "r": 0.6314,
+          "g": 0.6314,
+          "b": 0.6667,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/500",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-500)",
+      "values": {
+        "Value": {
+          "r": 0.4431,
+          "g": 0.4431,
+          "b": 0.4784,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/600",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-600)",
+      "values": {
+        "Value": {
+          "r": 0.3216,
+          "g": 0.3216,
+          "b": 0.3569,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/700",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-700)",
+      "values": {
+        "Value": {
+          "r": 0.2471,
+          "g": 0.2471,
+          "b": 0.2745,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/800",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-800)",
+      "values": {
+        "Value": {
+          "r": 0.1529,
+          "g": 0.1529,
+          "b": 0.1647,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/900",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-900)",
+      "values": {
+        "Value": {
+          "r": 0.0941,
+          "g": 0.0941,
+          "b": 0.1059,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/zinc/950",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-zinc-950)",
+      "values": {
+        "Value": {
+          "r": 0.0353,
+          "g": 0.0353,
+          "b": 0.0431,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/100",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-100)",
+      "values": {
+        "Value": {
+          "r": 0.8588,
+          "g": 0.9176,
+          "b": 0.9961,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/200",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-200)",
+      "values": {
+        "Value": {
+          "r": 0.749,
+          "g": 0.8588,
+          "b": 0.9961,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/300",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-300)",
+      "values": {
+        "Value": {
+          "r": 0.5765,
+          "g": 0.7725,
+          "b": 0.9922,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-400)",
+      "values": {
+        "Value": {
+          "r": 0.3765,
+          "g": 0.6471,
+          "b": 0.9804,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/500",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-500)",
+      "values": {
+        "Value": {
+          "r": 0.2314,
+          "g": 0.5098,
+          "b": 0.9647,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/600",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-600)",
+      "values": {
+        "Value": {
+          "r": 0.1451,
+          "g": 0.3882,
+          "b": 0.9216,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/700",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-700)",
+      "values": {
+        "Value": {
+          "r": 0.1137,
+          "g": 0.3059,
+          "b": 0.8471,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/800",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-800)",
+      "values": {
+        "Value": {
+          "r": 0.1176,
+          "g": 0.251,
+          "b": 0.6863,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/900",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-900)",
+      "values": {
+        "Value": {
+          "r": 0.1176,
+          "g": 0.2275,
+          "b": 0.5412,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/green/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-green-400)",
+      "values": {
+        "Value": {
+          "r": 0.2902,
+          "g": 0.8706,
+          "b": 0.502,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/green/600",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-green-600)",
+      "values": {
+        "Value": {
+          "r": 0.0863,
+          "g": 0.6392,
+          "b": 0.2902,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/red/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-red-400)",
+      "values": {
+        "Value": {
+          "r": 0.9725,
+          "g": 0.4431,
+          "b": 0.4431,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/red/600",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-red-600)",
+      "values": {
+        "Value": {
+          "r": 0.8627,
+          "g": 0.149,
+          "b": 0.149,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/teal/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-teal-400)",
+      "values": {
+        "Value": {
+          "r": 0.1765,
+          "g": 0.8314,
+          "b": 0.749,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/teal/700",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-teal-700)",
+      "values": {
+        "Value": {
+          "r": 0.0588,
+          "g": 0.4627,
+          "b": 0.4314,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/indigo/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-indigo-400)",
+      "values": {
+        "Value": {
+          "r": 0.5059,
+          "g": 0.549,
+          "b": 0.9725,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/indigo/600",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-indigo-600)",
+      "values": {
+        "Value": {
+          "r": 0.3098,
+          "g": 0.2745,
+          "b": 0.898,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/violet/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-violet-400)",
+      "values": {
+        "Value": {
+          "r": 0.6549,
+          "g": 0.5451,
+          "b": 0.9804,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/violet/600",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-violet-600)",
+      "values": {
+        "Value": {
+          "r": 0.4863,
+          "g": 0.2275,
+          "b": 0.9294,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/rose/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-rose-400)",
+      "values": {
+        "Value": {
+          "r": 0.9843,
+          "g": 0.4431,
+          "b": 0.5216,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/rose/700",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-rose-700)",
+      "values": {
+        "Value": {
+          "r": 0.7451,
+          "g": 0.0706,
+          "b": 0.2353,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/white-62",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-white-62)",
+      "values": {
+        "Value": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.62
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/zinc-55",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-zinc-55)",
+      "values": {
+        "Value": {
+          "r": 0.1098,
+          "g": 0.1098,
+          "b": 0.1255,
+          "a": 0.55
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/white-85",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-white-85)",
+      "values": {
+        "Value": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.85
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/white-14",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-white-14)",
+      "values": {
+        "Value": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.14
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/black-7",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-black-7)",
+      "values": {
+        "Value": {
+          "r": 0.0353,
+          "g": 0.0353,
+          "b": 0.0431,
+          "a": 0.07
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/white-7",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-white-7)",
+      "values": {
+        "Value": {
+          "r": 1,
+          "g": 1,
+          "b": 1,
+          "a": 0.07
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/2",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-2)",
+      "values": {
+        "Value": 2
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/4",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-4)",
+      "values": {
+        "Value": 4
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/6",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-6)",
+      "values": {
+        "Value": 6
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/8",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-8)",
+      "values": {
+        "Value": 8
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/12",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-12)",
+      "values": {
+        "Value": 12
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/16",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-16)",
+      "values": {
+        "Value": 16
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/20",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-20)",
+      "values": {
+        "Value": 20
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/24",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-24)",
+      "values": {
+        "Value": 24
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/32",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-32)",
+      "values": {
+        "Value": 32
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/40",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-40)",
+      "values": {
+        "Value": 40
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/48",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-48)",
+      "values": {
+        "Value": 48
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "space/64",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-space-64)",
+      "values": {
+        "Value": 64
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "radius/2",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-radius-2)",
+      "values": {
+        "Value": 2
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "radius/4",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-radius-4)",
+      "values": {
+        "Value": 4
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "radius/6",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-radius-6)",
+      "values": {
+        "Value": 6
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "radius/8",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-radius-8)",
+      "values": {
+        "Value": 8
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "radius/10",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-radius-10)",
+      "values": {
+        "Value": 10
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "radius/14",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-radius-14)",
+      "values": {
+        "Value": 14
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "radius/20",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-radius-20)",
+      "values": {
+        "Value": 20
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "radius/full",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-radius-full)",
+      "values": {
+        "Value": 999
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/11",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-11)",
+      "values": {
+        "Value": 11
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/12",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-12)",
+      "values": {
+        "Value": 12
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/13",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-13)",
+      "values": {
+        "Value": 13
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/14",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-14)",
+      "values": {
+        "Value": 14
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/15",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-15)",
+      "values": {
+        "Value": 15
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/16",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-16)",
+      "values": {
+        "Value": 16
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/18",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-18)",
+      "values": {
+        "Value": 18
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/20",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-20)",
+      "values": {
+        "Value": 20
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/22",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-22)",
+      "values": {
+        "Value": 22
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/24",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-24)",
+      "values": {
+        "Value": 24
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/32",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-32)",
+      "values": {
+        "Value": 32
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/40",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-40)",
+      "values": {
+        "Value": 40
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-size/52",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-size-52)",
+      "values": {
+        "Value": 52
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "size/28",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-size-28)",
+      "values": {
+        "Value": 28
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "size/32",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-size-32)",
+      "values": {
+        "Value": 32
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "size/36",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-size-36)",
+      "values": {
+        "Value": 36
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "size/44",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-size-44)",
+      "values": {
+        "Value": 44
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "blur/28",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-blur-28)",
+      "values": {
+        "Value": 28
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "surface/base",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "App background. Pure white in light; light comes from the glow tokens, never from grey.",
+      "web": "var(--ds-surface-base)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/0"
+        },
+        "Dark": {
+          "alias": "color/zinc/950"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "surface/raised",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Cards, tables, data surfaces. Always solid.",
+      "web": "var(--ds-surface-raised)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/0"
+        },
+        "Dark": {
+          "alias": "color/zinc/900"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "surface/subtle",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Insets inside a raised surface: chips, trace blocks.",
+      "web": "var(--ds-surface-subtle)",
+      "values": {
+        "Light": {
+          "alias": "color/glacier/50"
+        },
+        "Dark": {
+          "alias": "color/zinc/800"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "surface/overlay",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Solid fallback for glass when transparency is reduced.",
+      "web": "var(--ds-surface-overlay)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/0"
+        },
+        "Dark": {
+          "alias": "color/zinc/800"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "surface/glass",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Frosted layer for chrome and panels that sit above the page: navigation, sidebars, toolbars, inspectors, sheets, toasts. Never behind tables, forms, audit rows or quarantined content. Pair with blur/glass, border/glass and the Glass shadow.",
+      "web": "var(--ds-surface-glass)",
+      "values": {
+        "Light": {
+          "alias": "color/alpha/white-62"
+        },
+        "Dark": {
+          "alias": "color/alpha/zinc-55"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "surface/tint",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Quiet fill for secondary controls on glass.",
+      "web": "var(--ds-surface-tint)",
+      "values": {
+        "Light": {
+          "alias": "color/alpha/blue-6"
+        },
+        "Dark": {
+          "alias": "color/alpha/white-7"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "text/primary",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": "",
+      "web": "var(--ds-text-primary)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/950"
+        },
+        "Dark": {
+          "alias": "color/zinc/50"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "text/secondary",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": "",
+      "web": "var(--ds-text-secondary)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/700"
+        },
+        "Dark": {
+          "alias": "color/zinc/300"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "text/muted",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": "",
+      "web": "var(--ds-text-muted)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/600"
+        },
+        "Dark": {
+          "alias": "color/zinc/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "text/inverse",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": "",
+      "web": "var(--ds-text-inverse)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/0"
+        },
+        "Dark": {
+          "alias": "color/zinc/950"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "text/on-accent",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": "",
+      "web": "var(--ds-text-on-accent)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/0"
+        },
+        "Dark": {
+          "alias": "color/zinc/950"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "border/subtle",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": "Hairlines. Blue-tinted, never grey.",
+      "web": "var(--ds-border-subtle)",
+      "values": {
+        "Light": {
+          "alias": "color/glacier/200"
+        },
+        "Dark": {
+          "alias": "color/zinc/800"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "border/strong",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-border-strong)",
+      "values": {
+        "Light": {
+          "alias": "color/glacier/300"
+        },
+        "Dark": {
+          "alias": "color/zinc/600"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "border/focus",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-border-focus)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/600"
+        },
+        "Dark": {
+          "alias": "color/blue/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "border/glass",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-border-glass)",
+      "values": {
+        "Light": {
+          "alias": "color/alpha/white-85"
+        },
+        "Dark": {
+          "alias": "color/alpha/white-14"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "interactive/accent",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "Brand highlight: active indicators, selection, focus, small marks. Cobalt.",
+      "web": "var(--ds-interactive-accent)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/600"
+        },
+        "Dark": {
+          "alias": "color/blue/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "interactive/accent-hover",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-interactive-accent-hover)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/700"
+        },
+        "Dark": {
+          "alias": "color/blue/300"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "status/info",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "Deterministic outcome: the system knows the result. Cyan, so it is never mistaken for the cobalt accent.",
+      "web": "var(--ds-status-info)",
+      "values": {
+        "Light": {
+          "alias": "color/cyan/700"
+        },
+        "Dark": {
+          "alias": "color/cyan/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "status/success",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-status-success)",
+      "values": {
+        "Light": {
+          "alias": "color/green/700"
+        },
+        "Dark": {
+          "alias": "color/green/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "status/warning",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-status-warning)",
+      "values": {
+        "Light": {
+          "alias": "color/yellow/800"
+        },
+        "Dark": {
+          "alias": "color/yellow/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "status/danger",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-status-danger)",
+      "values": {
+        "Light": {
+          "alias": "color/red/700"
+        },
+        "Dark": {
+          "alias": "color/red/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "trust/grounded",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "Provenance of content. Never use status tokens for trust.",
+      "web": "var(--ds-trust-grounded)",
+      "values": {
+        "Light": {
+          "alias": "color/teal/700"
+        },
+        "Dark": {
+          "alias": "color/teal/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "trust/inferred",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-trust-inferred)",
+      "values": {
+        "Light": {
+          "alias": "color/indigo/600"
+        },
+        "Dark": {
+          "alias": "color/indigo/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "trust/unverified",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-trust-unverified)",
+      "values": {
+        "Light": {
+          "alias": "color/yellow/800"
+        },
+        "Dark": {
+          "alias": "color/yellow/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "trust/untrusted",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "Quarantined content. Containment, not failure. Always with a text label and dashed border.",
+      "web": "var(--ds-trust-untrusted)",
+      "values": {
+        "Light": {
+          "alias": "color/rose/700"
+        },
+        "Dark": {
+          "alias": "color/rose/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "confidence/high",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "Ordinal certainty: one hue, lightness ramp. Always with text.",
+      "web": "var(--ds-confidence-high)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/700"
+        },
+        "Dark": {
+          "alias": "color/blue/300"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "confidence/medium",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-confidence-medium)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/400"
+        },
+        "Dark": {
+          "alias": "color/blue/500"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "confidence/low",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-confidence-low)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/200"
+        },
+        "Dark": {
+          "alias": "color/blue/800"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "agency/human",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "Who acted.",
+      "web": "var(--ds-agency-human)",
+      "values": {
+        "Light": {
+          "alias": "color/teal/700"
+        },
+        "Dark": {
+          "alias": "color/teal/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "agency/agent",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-agency-agent)",
+      "values": {
+        "Light": {
+          "alias": "color/violet/600"
+        },
+        "Dark": {
+          "alias": "color/violet/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "agency/system",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-agency-system)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/600"
+        },
+        "Dark": {
+          "alias": "color/zinc/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "integrity/mutable",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "Mutability state of a record.",
+      "web": "var(--ds-integrity-mutable)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/600"
+        },
+        "Dark": {
+          "alias": "color/zinc/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "integrity/pending",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-integrity-pending)",
+      "values": {
+        "Light": {
+          "alias": "color/yellow/800"
+        },
+        "Dark": {
+          "alias": "color/yellow/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "integrity/sealed",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-integrity-sealed)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/900"
+        },
+        "Dark": {
+          "alias": "color/blue/300"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "integrity/superseded",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-integrity-superseded)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/400"
+        },
+        "Dark": {
+          "alias": "color/zinc/600"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "radius/control",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": "",
+      "web": "var(--ds-radius-control)",
+      "values": {
+        "Light": {
+          "alias": "radius/8"
+        },
+        "Dark": {
+          "alias": "radius/8"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "radius/surface",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": "",
+      "web": "var(--ds-radius-surface)",
+      "values": {
+        "Light": {
+          "alias": "radius/14"
+        },
+        "Dark": {
+          "alias": "radius/14"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "radius/inset",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": "",
+      "web": "var(--ds-radius-inset)",
+      "values": {
+        "Light": {
+          "alias": "radius/8"
+        },
+        "Dark": {
+          "alias": "radius/8"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "radius/glass",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": "",
+      "web": "var(--ds-radius-glass)",
+      "values": {
+        "Light": {
+          "alias": "radius/14"
+        },
+        "Dark": {
+          "alias": "radius/14"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "radius/pill",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": "",
+      "web": "var(--ds-radius-pill)",
+      "values": {
+        "Light": {
+          "alias": "radius/full"
+        },
+        "Dark": {
+          "alias": "radius/full"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "blur/glass",
+      "type": "FLOAT",
+      "scopes": [
+        "EFFECT_FLOAT"
+      ],
+      "description": "",
+      "web": "var(--ds-blur-glass)",
+      "values": {
+        "Light": {
+          "alias": "blur/28"
+        },
+        "Dark": {
+          "alias": "blur/28"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "space/xs",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "description": "",
+      "web": "var(--ds-space-xs)",
+      "values": {
+        "Comfortable": {
+          "alias": "space/4"
+        },
+        "Compact": {
+          "alias": "space/2"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "space/sm",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "description": "",
+      "web": "var(--ds-space-sm)",
+      "values": {
+        "Comfortable": {
+          "alias": "space/8"
+        },
+        "Compact": {
+          "alias": "space/6"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "space/md",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "description": "",
+      "web": "var(--ds-space-md)",
+      "values": {
+        "Comfortable": {
+          "alias": "space/12"
+        },
+        "Compact": {
+          "alias": "space/8"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "space/lg",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "description": "",
+      "web": "var(--ds-space-lg)",
+      "values": {
+        "Comfortable": {
+          "alias": "space/16"
+        },
+        "Compact": {
+          "alias": "space/12"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "space/xl",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "description": "",
+      "web": "var(--ds-space-xl)",
+      "values": {
+        "Comfortable": {
+          "alias": "space/24"
+        },
+        "Compact": {
+          "alias": "space/16"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "space/2xl",
+      "type": "FLOAT",
+      "scopes": [
+        "GAP"
+      ],
+      "description": "",
+      "web": "var(--ds-space-2xl)",
+      "values": {
+        "Comfortable": {
+          "alias": "space/32"
+        },
+        "Compact": {
+          "alias": "space/24"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "size/control",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "description": "",
+      "web": "var(--ds-size-control)",
+      "values": {
+        "Comfortable": {
+          "alias": "size/36"
+        },
+        "Compact": {
+          "alias": "size/28"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "size/row",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "description": "",
+      "web": "var(--ds-size-row)",
+      "values": {
+        "Comfortable": {
+          "alias": "size/44"
+        },
+        "Compact": {
+          "alias": "size/32"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "font-size/body",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": "",
+      "web": "var(--ds-font-size-body)",
+      "values": {
+        "Comfortable": {
+          "alias": "font-size/14"
+        },
+        "Compact": {
+          "alias": "font-size/13"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "font-size/label",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": "",
+      "web": "var(--ds-font-size-label)",
+      "values": {
+        "Comfortable": {
+          "alias": "font-size/13"
+        },
+        "Compact": {
+          "alias": "font-size/12"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "font-size/data",
+      "type": "FLOAT",
+      "scopes": [
+        "FONT_SIZE"
+      ],
+      "description": "",
+      "web": "var(--ds-font-size-data)",
+      "values": {
+        "Comfortable": {
+          "alias": "font-size/13"
+        },
+        "Compact": {
+          "alias": "font-size/12"
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/green/700",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-green-700)",
+      "values": {
+        "Value": {
+          "r": 0.0824,
+          "g": 0.502,
+          "b": 0.2392,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/red/700",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-red-700)",
+      "values": {
+        "Value": {
+          "r": 0.7255,
+          "g": 0.1098,
+          "b": 0.1098,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-family/sans",
+      "type": "STRING",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-family-sans)",
+      "values": {
+        "Value": "Geist"
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "font-family/mono",
+      "type": "STRING",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-font-family-mono)",
+      "values": {
+        "Value": "Geist Mono"
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/yellow/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-yellow-400)",
+      "values": {
+        "Value": {
+          "r": 0.9804,
+          "g": 0.8,
+          "b": 0.0824,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/yellow/800",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-yellow-800)",
+      "values": {
+        "Value": {
+          "r": 0.5216,
+          "g": 0.302,
+          "b": 0.0549,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "interactive/primary",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "Fill of the one primary action in a view. Neutral on purpose; the accent is a highlight, not a button colour.",
+      "web": "var(--ds-interactive-primary)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/950"
+        },
+        "Dark": {
+          "alias": "color/zinc/50"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "interactive/primary-hover",
+      "type": "COLOR",
+      "scopes": [
+        "ALL_FILLS",
+        "STROKE_COLOR"
+      ],
+      "description": "",
+      "web": "var(--ds-interactive-primary-hover)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/800"
+        },
+        "Dark": {
+          "alias": "color/zinc/200"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "text/on-primary",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": "",
+      "web": "var(--ds-text-on-primary)",
+      "values": {
+        "Light": {
+          "alias": "color/zinc/0"
+        },
+        "Dark": {
+          "alias": "color/zinc/950"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "text/accent",
+      "type": "COLOR",
+      "scopes": [
+        "TEXT_FILL"
+      ],
+      "description": "Links and accent-coloured text.",
+      "web": "var(--ds-text-accent)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/700"
+        },
+        "Dark": {
+          "alias": "color/blue/400"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "surface/accent",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Quiet cobalt wash for selected or highlighted areas.",
+      "web": "var(--ds-surface-accent)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/50"
+        },
+        "Dark": {
+          "alias": "color/alpha/blue-14"
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "size/14",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-size-14)",
+      "values": {
+        "Value": 14
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "size/16",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-size-16)",
+      "values": {
+        "Value": 16
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "size/24",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-size-24)",
+      "values": {
+        "Value": 24
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "threshold/60",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-threshold-60)",
+      "values": {
+        "Value": 0.6
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "threshold/85",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-threshold-85)",
+      "values": {
+        "Value": 0.85
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "size/control-sm",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "description": "",
+      "web": "var(--ds-size-control-sm)",
+      "values": {
+        "Comfortable": {
+          "alias": "size/28"
+        },
+        "Compact": {
+          "alias": "size/24"
+        }
+      }
+    },
+    {
+      "collection": "Density",
+      "name": "size/icon",
+      "type": "FLOAT",
+      "scopes": [
+        "WIDTH_HEIGHT"
+      ],
+      "description": "",
+      "web": "var(--ds-size-icon)",
+      "values": {
+        "Comfortable": {
+          "alias": "size/16"
+        },
+        "Compact": {
+          "alias": "size/14"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "confidence/threshold-high",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "A score at or above this is shown as high confidence.",
+      "web": "var(--ds-confidence-threshold-high)",
+      "values": {
+        "Light": {
+          "alias": "threshold/85"
+        },
+        "Dark": {
+          "alias": "threshold/85"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "confidence/threshold-medium",
+      "type": "FLOAT",
+      "scopes": [],
+      "description": "A score at or above this, and below high, is medium. Anything lower is low.",
+      "web": "var(--ds-confidence-threshold-medium)",
+      "values": {
+        "Light": {
+          "alias": "threshold/60"
+        },
+        "Dark": {
+          "alias": "threshold/60"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "border/control",
+      "type": "COLOR",
+      "scopes": [
+        "STROKE_COLOR"
+      ],
+      "description": "Boundary of inputs, selects and checkboxes. Meets 3 to 1 against every solid surface.",
+      "web": "var(--ds-border-control)",
+      "values": {
+        "Light": {
+          "alias": "color/slate/500"
+        },
+        "Dark": {
+          "alias": "color/zinc/500"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "radius/mark",
+      "type": "FLOAT",
+      "scopes": [
+        "CORNER_RADIUS"
+      ],
+      "description": "Small marks such as the checkbox box.",
+      "web": "var(--ds-radius-mark)",
+      "values": {
+        "Light": {
+          "alias": "radius/4"
+        },
+        "Dark": {
+          "alias": "radius/4"
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/blue/50",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-blue-50)",
+      "values": {
+        "Value": {
+          "r": 0.9373,
+          "g": 0.9647,
+          "b": 1,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/glacier/50",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-glacier-50)",
+      "values": {
+        "Value": {
+          "r": 0.9725,
+          "g": 0.9804,
+          "b": 0.9961,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/glacier/200",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-glacier-200)",
+      "values": {
+        "Value": {
+          "r": 0.8902,
+          "g": 0.9176,
+          "b": 0.9608,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/glacier/300",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-glacier-300)",
+      "values": {
+        "Value": {
+          "r": 0.7961,
+          "g": 0.8431,
+          "b": 0.9176,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/sky/100",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-sky-100)",
+      "values": {
+        "Value": {
+          "r": 0.8784,
+          "g": 0.949,
+          "b": 0.9961,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/indigo/200",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-indigo-200)",
+      "values": {
+        "Value": {
+          "r": 0.7804,
+          "g": 0.8235,
+          "b": 0.9961,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/cyan/700",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-cyan-700)",
+      "values": {
+        "Value": {
+          "r": 0.0549,
+          "g": 0.4549,
+          "b": 0.5647,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/cyan/400",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-cyan-400)",
+      "values": {
+        "Value": {
+          "r": 0.1333,
+          "g": 0.8275,
+          "b": 0.9333,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/slate/500",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-slate-500)",
+      "values": {
+        "Value": {
+          "r": 0.3922,
+          "g": 0.4549,
+          "b": 0.5451,
+          "a": 1
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/blue-6",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-blue-6)",
+      "values": {
+        "Value": {
+          "r": 0.1451,
+          "g": 0.3882,
+          "b": 0.9216,
+          "a": 0.06
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/blue-14",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-blue-14)",
+      "values": {
+        "Value": {
+          "r": 0.2314,
+          "g": 0.5098,
+          "b": 0.9647,
+          "a": 0.14
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/cobalt-8",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-cobalt-8)",
+      "values": {
+        "Value": {
+          "r": 0.1176,
+          "g": 0.251,
+          "b": 0.6863,
+          "a": 0.08
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/cobalt-4",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-cobalt-4)",
+      "values": {
+        "Value": {
+          "r": 0.1137,
+          "g": 0.3059,
+          "b": 0.8471,
+          "a": 0.04
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/black-40",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-black-40)",
+      "values": {
+        "Value": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.4
+        }
+      }
+    },
+    {
+      "collection": "Primitives",
+      "name": "color/alpha/black-20",
+      "type": "COLOR",
+      "scopes": [],
+      "description": "",
+      "web": "var(--ds-color-alpha-black-20)",
+      "values": {
+        "Value": {
+          "r": 0,
+          "g": 0,
+          "b": 0,
+          "a": 0.2
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "glow/primary",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Decorative light at the top right of the page. Use at 50 to 60% opacity on an aria-hidden layer. Text over it still passes AA at full strength.",
+      "web": "var(--ds-glow-primary)",
+      "values": {
+        "Light": {
+          "alias": "color/blue/200"
+        },
+        "Dark": {
+          "alias": "color/blue/700"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "glow/secondary",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Decorative light at the lower left of the page. Use at 70 to 80% opacity on an aria-hidden layer.",
+      "web": "var(--ds-glow-secondary)",
+      "values": {
+        "Light": {
+          "alias": "color/sky/100"
+        },
+        "Dark": {
+          "alias": "color/blue/900"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "glow/tertiary",
+      "type": "COLOR",
+      "scopes": [
+        "FRAME_FILL",
+        "SHAPE_FILL"
+      ],
+      "description": "Small decorative accent light at the lower right. Use at 20 to 30% opacity on an aria-hidden layer.",
+      "web": "var(--ds-glow-tertiary)",
+      "values": {
+        "Light": {
+          "alias": "color/indigo/200"
+        },
+        "Dark": {
+          "alias": "color/blue/800"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "shadow/glass",
+      "type": "COLOR",
+      "scopes": [
+        "EFFECT_COLOR"
+      ],
+      "description": "Soft lift under glass layers. Cobalt-tinted in light, never grey.",
+      "web": "var(--ds-shadow-glass)",
+      "values": {
+        "Light": {
+          "alias": "color/alpha/cobalt-8"
+        },
+        "Dark": {
+          "alias": "color/alpha/black-40"
+        }
+      }
+    },
+    {
+      "collection": "Semantic",
+      "name": "shadow/glass-edge",
+      "type": "COLOR",
+      "scopes": [
+        "EFFECT_COLOR"
+      ],
+      "description": "Crisp edge under glass layers.",
+      "web": "var(--ds-shadow-glass-edge)",
+      "values": {
+        "Light": {
+          "alias": "color/alpha/cobalt-4"
+        },
+        "Dark": {
+          "alias": "color/alpha/black-20"
+        }
+      }
+    }
+  ]
+}

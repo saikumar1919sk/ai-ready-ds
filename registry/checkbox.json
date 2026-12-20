@@ -1,0 +1,99 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "checkbox",
+  "type": "registry:ui",
+  "title": "Checkbox",
+  "description": "Turns one option on or off, or selects rows in a table.",
+  "dependencies": [
+    "lucide-react",
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/checkbox.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { Check, Minus } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const checkboxSchema = z.object({\n  checked: z.boolean().optional().describe('Controlled value. Omit to let the checkbox manage itself.'),\n  defaultChecked: z.boolean().optional(),\n  indeterminate: z.boolean().default(false).describe('Some, but not all, of the items it controls are selected.'),\n  disabled: z.boolean().default(false),\n  invalid: z.boolean().default(false),\n});\n\nexport type CheckboxProps = z.input<typeof checkboxSchema> &\n  Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type' | 'checked' | 'defaultChecked' | 'disabled'>;\n\nexport const Checkbox = React.forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(\n  { checked, defaultChecked, indeterminate = false, disabled = false, invalid = false, className, onChange, ...rest },\n  ref,\n) {\n  const inner = React.useRef<HTMLInputElement>(null);\n  React.useImperativeHandle(ref, () => inner.current as HTMLInputElement);\n  const [on, setOn] = React.useState(checked ?? defaultChecked ?? false);\n  React.useEffect(() => {\n    if (checked !== undefined) setOn(checked);\n  }, [checked]);\n  React.useEffect(() => {\n    if (inner.current) inner.current.indeterminate = indeterminate;\n  }, [indeterminate]);\n\n  const state = [indeterminate ? 'indeterminate' : on ? 'checked' : 'unchecked', disabled && 'disabled', invalid && 'invalid'].filter(Boolean).join(' ');\n  const filled = on || indeterminate;\n  return (\n    <span data-ds=\"checkbox\" data-state={state} className=\"relative inline-flex size-icon shrink-0 items-center justify-center\">\n      <input\n        ref={inner}\n        type=\"checkbox\"\n        checked={checked}\n        defaultChecked={checked === undefined ? defaultChecked : undefined}\n        disabled={disabled}\n        aria-invalid={invalid || undefined}\n        onChange={(e) => {\n          setOn(e.target.checked);\n          onChange?.(e);\n        }}\n        className={cx(\n          'peer size-icon appearance-none rounded-mark border transition-colors',\n          'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',\n          disabled ? 'cursor-not-allowed bg-surface-subtle' : 'hover:border-border-strong',\n          filled && !disabled ? 'border-interactive-primary bg-interactive-primary' : invalid ? 'border-status-danger' : 'border-border-control',\n          !filled && !disabled && 'bg-surface-raised',\n          className,\n        )}\n        {...rest}\n      />\n      {indeterminate ? (\n        <Minus aria-hidden=\"true\" strokeWidth={3} className={cx('pointer-events-none absolute size-sm', disabled ? 'text-text-muted' : 'text-text-on-primary')} />\n      ) : on ? (\n        <Check aria-hidden=\"true\" strokeWidth={3} className={cx('pointer-events-none absolute size-sm', disabled ? 'text-text-muted' : 'text-text-on-primary')} />\n      ) : null}\n    </span>\n  );\n});\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/checkbox.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "checked": {
+          "description": "Controlled value. Omit to let the checkbox manage itself.",
+          "type": "boolean"
+        },
+        "defaultChecked": {
+          "type": "boolean"
+        },
+        "indeterminate": {
+          "default": false,
+          "description": "Some, but not all, of the items it controls are selected.",
+          "type": "boolean"
+        },
+        "disabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "invalid": {
+          "default": false,
+          "type": "boolean"
+        }
+      }
+    },
+    "slots": {},
+    "requiredStates": [
+      "default",
+      "checked",
+      "indeterminate",
+      "hover",
+      "focus-visible",
+      "disabled",
+      "invalid"
+    ],
+    "stateSelectors": {
+      "default": "[data-state~=\"unchecked\"]"
+    },
+    "tokens": [
+      "border.control",
+      "border.focus",
+      "border.strong",
+      "interactive.primary",
+      "radius.mark",
+      "status.danger",
+      "surface.raised",
+      "surface.subtle",
+      "text.muted",
+      "text.on-primary"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "checkbox",
+      "keyboard": [
+        "Space toggles it."
+      ],
+      "announcements": [
+        "Indeterminate is exposed as the mixed state."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for independent on or off choices.",
+        "Use indeterminate on a parent when only some children are selected."
+      ],
+      "never": [
+        "Never use without a visible label or aria-label.",
+        "Never use for mutually exclusive choices."
+      ]
+    }
+  }
+}

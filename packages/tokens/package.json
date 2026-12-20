@@ -1,0 +1,24 @@
+{
+  "name": "@ai-ready-ds/tokens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./types": {
+      "types": "./dist/tokens.d.ts"
+    },
+    "./values": {
+      "types": "./dist/values.d.ts",
+      "default": "./dist/values.js"
+    },
+    "./registry": "../../registry/tokens.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "devDependencies": {
+    "style-dictionary": "^5.8.1"
+  }
+}
