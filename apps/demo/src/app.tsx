@@ -2,6 +2,7 @@
 // lint rule P1 fails the build if a raw <button>, <input>, <select> or <table> appears.
 import { useEffect, useState } from 'react';
 import { Button, Tabs, Tooltip } from '@ai-ready-ds/ui';
+import { FinopsAgentTestScreen } from './screens/finops-agent-test';
 import { FinopsApproval } from './screens/finops-approval';
 import { IamUsers } from './screens/iam-users';
 
@@ -44,8 +45,9 @@ export function App() {
             tabs={[
               { value: 'finops', label: 'FinOps approval' },
               { value: 'iam', label: 'IAM users' },
+              { value: 'finops-agent-test', label: 'FinOps fresh-agent test' },
             ]}
-            panels={{ finops: <FinopsApproval />, iam: <IamUsers /> }}
+            panels={{ finops: <FinopsApproval />, iam: <IamUsers />, 'finops-agent-test': <FinopsAgentTestScreen /> }}
           />
         </main>
       </div>
