@@ -116,7 +116,7 @@ New in round 2: almost all are about behaviour over time, which round 1's static
 
 ## Remaining suggestions
 
-Not applied.
+Not applied in round 2. All eleven are applied in round 3; see "Applied in round 3", below.
 
 1. **Say what `ApprovalWorkbench` renders.** In its `meta`, list the parts it draws from each prop: the confidence badge, the citation chips, the quarantined content, the trace, the note, and an `AuditLogRow` from `audit`. Add: do not repeat the `audit` entry in a list on the same screen. This closes guesses 1, 7 and 8 and problem N1.
 2. **Say what happens to a `pending` step after the decision.** One line in the "ExecutionTrace outcomes" table: when the decision is made, the screen changes the waiting step to `done` or `failed`. Closes N2.
@@ -129,3 +129,52 @@ Not applied.
 9. **Move the existing headings to the heading tokens** and add a lint rule for them. The `<h2>` inside `ApprovalWorkbench` still uses `text-lg font-medium`, next to screen headings that use `text-heading-section font-semibold`. This was already open after round 2.
 10. **Extend the screen test to a decided state.** It renders each screen as loaded. N1 and N2 only appear after Approve is clicked.
 11. **Write the brief out in full in `a3-fresh-agent.md`,** so the next run does not depend on a saved transcript.
+
+## Applied in round 3
+
+Branch `fix/a3-round-3`. All eleven suggestions above are applied. `pnpm check` exits 0: `lint-ui` OK on 33 files and 21 contracts, 306 component tests, 15 screen tests, and the docs app type-checks and builds. This is the result after rebasing onto `main` at #4, which added `apps/docs`. No Figma change was needed: the drift check compares names, descriptions, variant props and states, and none of those changed. The Figma file itself does not yet show the note line on Audit log row or the "Review requested" message on Approval workbench.
+
+| # | What changed |
+|---|---|
+| 1 | `ApprovalWorkbench` `meta` says what each prop renders: the `<h2>` from `itemId` and `title`, a `ConfidenceBadge` from `confidence`, `CitationChip`s from `citations`, a `QuarantinedContent` block per item in `quarantined`, an `ExecutionTrace` from `steps`, the reviewer note, and an `AuditLogRow` from `audit`. Each is on the prop's description and in `usage.use`. New rule in `usage.never`, `CLAUDE.md` and `ai-patterns.md`: never repeat the `audit` entry in another list on the same screen. `decision` now says what the workbench shows once decided. Closes guesses 1, 7 and 8. |
+| 2 | The `pending` row of the "ExecutionTrace outcomes" table says: when the decision is made, the screen changes the waiting step to `done` or `failed`. The same sentence is on the `outcome` prop and in both contracts' usage. |
+| 3 | `AuditLogRow` has an optional `note` prop, a string, shown on a second line after the word "Note". The docs and `meta` say the reviewer note goes there and never into `action`. `at` is now formatted for reading, in UTC ("20 Dec 2026, 14:06:41 UTC"), inside `<time dateTime>`, which keeps the raw value; text that is not a date is shown as given. The `pending` fixture carries a note. Three new behaviour tests: the note line, the time format with an offset and with values that are not a full timestamp, and the workbench rendering its `audit` entry once with the note. The row also sets `data-entry-id`, which the screen test uses. |
+| 4 | `CLAUDE.md` has a "Permissions and scenarios" section: a screen takes permissions and scenario state as props, with defaults from a `fixture` object at the top of the file, and never adds a control that switches them. The shell's top bar has one "Scenario" select, outside the screens. Each entry in the new `screens` array in `app.tsx` lists its scenarios and the props for each; choosing one remounts the current screen. `components.md` and `ai-patterns.md` point to the section. |
+| 5 | After `onRequestReview`, `ApprovalWorkbench` shows a `role="status"` message in the decision bar, "Review requested. Change the note to request another.", and disables Request review until the reviewer edits the note. The live region is in the DOM from the start, empty, so that the message is announced. Behaviour tests cover it; see "Review fixes", below, for how it changed after review. |
+| 6 | `CLAUDE.md`, `ai-patterns.md` and the `AuditLogRow` contract say: a "recent" list keeps the newest N entries, whatever their integrity, plus a link to the full log; the full log never hides sealed or superseded entries. |
+| 7 | `QuarantinedContent`: the `source` description, the contract's usage and `ai-patterns.md` say the component writes "From" before `source` and a full stop after it, so `source` is a noun phrase. |
+| 8 | The shell's root in `app.tsx` uses `overflow-clip` in place of `overflow-hidden`. Checked in the browser pane at 1,024 pixels wide. With `overflow: hidden` the root is a scroll container 1,280 pixels wide: scrolling a glow layer into view moved it 256 pixels sideways, and setting `scrollLeft` to 300 left it at 256. With `overflow: clip` both leave it at 0, and the document's scroll width is 1,024. |
+| 9 | Every heading uses the documented tokens: the shell's `<h1>`, the `<h2>` in `finops-approval.tsx`, the `<h2>` in `ApprovalWorkbench` and the `Dialog` title. New lint rule **H1**: an `<h1>`, `<h2>` or `<h3>` must have the size and weight utilities of its level and no other text size or font weight. It runs on design-system source and app code. One level changed: `Dialog` rendered its title as an `<h2>` (the Radix default); it is now an `<h3>`, as `tokens.md` already said dialog headings are. The `ApprovalWorkbench` `<h2>` fits the outline and stayed. |
+| 10 | The screen test takes both FinOps screens to a decided state. It clicks Approve, then asserts that the decision's audit entry is on the page once, that no step says "Waiting for approval", that exactly one new status message appeared, and that axe still passes. With the round-2 faults put back, it fails on both screens. Three more tests cover the Scenario select. |
+| 11 | `a3-fresh-agent.md` has a "Brief (verbatim)" section: the whole message sent to the round-1 subagent, with its reading rules and its reporting instructions, and the one line round 2 added. It was copied from the two saved transcripts, which agree apart from that line. |
+
+Changes to `finops-agent-test.tsx`:
+
+- Asked for: the "Reviewer holds billing.credit.approve" checkbox and the "Send the credit request again" section are removed, with the `Button`, `Checkbox` and `FormField` imports. The screen takes `canApprove` and `creditAttempts` as props, with defaults in a `fixture` object (`false` and `1`). The banner shows after approval when `creditAttempts` is above 1. The shell has three scenarios for it: "Reviewer may not approve", "Reviewer may approve", and "Reviewer may approve, credit request sent twice". Closes N3.
+- Also changed, because test 10 fails without the first two and the last two are rules written in this round: the decision's entry goes only to the workbench's `audit` and no longer into the list as well (N1); the "Drafted credit" step becomes `done` on approval and `failed` on rejection (N2); the note is passed as `note`, not appended to `action` (N6); and the quarantine `source` starts with "the customer's", so the line reads "From the customer's original email…".
+- Not changed: the list still shows the three newest entries with no link to a full log, because the demo has no full log to link to. N5 is closed in the rules, not on this screen.
+
+Changes to the other screens, needed by the same rules:
+
+- `finops-approval.tsx`: its waiting step changes to `done` or `failed` with the decision. Its `Toast` is removed: after Approve it announced the decision a second time, next to the workbench's own status message, and test 10 allows one. The toast's Undo action went with it.
+- `iam-users.tsx`: its four buttons that switched between Data, Loading, Error and No access are removed. The screen takes `view` as a prop, and the shell's Scenario select offers the four states.
+
+N4 is closed by the workbench itself (suggestion 5); the screen needed no change for it.
+
+Review fixes, made on the same branch after a code review of the change:
+
+- `AuditLogRow` formats `at` only when it is a full ISO 8601 timestamp ending in `Z` or an offset. Before, a time without an offset was read in the viewer's zone and labelled UTC (14:06:41 showed as 08:36:41 on a machine in India), a date alone gained 00:00:00, and text such as "Entry 12" was shown as a date in 2001. These are now shown as given.
+- Request review is rendered only when `onRequestReview` is passed. Before, the workbench said "Review requested" on a screen that passed no handler, as `finops-approval.tsx` does; that screen now has no Request review button.
+- `onRequestReview` may return a promise. The button shows loading until it settles, and the confirmation appears only if it resolves.
+- The confirmation is cleared by the reviewer editing the note, not by comparing note text, so a screen that empties a controlled note after saving no longer erases it. It is held per `itemId`, so the next item shown in the same workbench starts clean.
+- When Request review disables itself while it has focus, focus moves to the reviewer note.
+- `overflow-clip` has a second effect, measured in the browser pane at 1,024 by 768: the workbench's `sticky` decision bar now stays at the bottom of the viewport (its bottom edge at 752 pixels) while the evidence scrolls under it. With `overflow-hidden` it sat at the end of the workbench (1,152 pixels), because the root was its scroll container. This is what the component was written to do, so it is kept.
+
+Limits:
+
+- The decided-state test covers Approve only. Reject and Request review are covered by the component tests, not on the composed screens.
+- H1 checks elements written as `<h1>`, `<h2>` and `<h3>`. A heading rendered by a library component without one of those elements in the source is not seen.
+- Request review becomes a natively disabled button after it is used, so it leaves the tab order until the note is edited. Focus moves to the note if the button had it. The confirmation is announced through the status message.
+- `overflow: clip` needs Safari 16 or later. In an older Safari the root is not clipped and the page is wider than the viewport.
+- The sideways scroll was measured with script in the browser pane. It was not tried by hand, and not in Safari or Firefox.
+- Times in audit rows are always UTC. There is no prop for a local time zone.

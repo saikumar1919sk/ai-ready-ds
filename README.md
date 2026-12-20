@@ -34,7 +34,7 @@ packages/ui/
   src/contracts.test.tsx        state-matrix + axe test, generated from the contracts
   src/behaviour.test.tsx        keyboard, focus, announcements, inert untrusted text
   scripts/build-registry.ts     contracts -> registry/*.json
-  scripts/lint-ui.mjs           token and rule lint (T1-T3, G1-G2, A1-A4, P1)
+  scripts/lint-ui.mjs           token and rule lint (T1-T3, G1-G3, A1-A4, P1, H1)
   scripts/figma-components-diff.ts   fails if Figma variants and code props disagree
 registry/                       generated: tokens.json, registry.json, one file per component
 apps/demo/                      FinOps approval and IAM users screens, built only from the registry
@@ -53,11 +53,11 @@ docs/adr/                       decisions and their reasons
 | `tokens:diff` | A Figma variable and a token differ in value, mode, type, CSS name or description |
 | `ui:typecheck` | A prop or enum value is used that the schema does not define; or a contract's props, slots, callbacks and native attributes differ from the component's real props (M1) |
 | `ui:registry` | A contract cannot be serialised |
-| `ui:lint` | Raw values, non-token utilities (including any shadow other than `shadow-glass`), undeclared tokens, glass on data, glow outside a decorative layer, trust or confidence colours outside their pattern, raw HTML controls in app code |
+| `ui:lint` | Raw values, non-token utilities (including any shadow other than `shadow-glass`), undeclared tokens, glass on data, glow outside a decorative layer, trust or confidence colours outside their pattern, raw HTML controls in app code, a heading without the size and weight of its level |
 | `ui:figma` | A Figma component set and its contract differ in name, description, variant props or states |
 | `ui:test` | A required state has no fixture, cannot be found in the DOM, or has an axe violation; or a behaviour test fails |
 | `demo:typecheck`, `demo:build` | The reference app does not compile |
-| `demo:test` | A screen, in light or dark, has an axe violation, a second `<main>` or `<h1>`, its own page background, padding or glow, or is missing from the navigation |
+| `demo:test` | A screen, in light or dark, has an axe violation, a second `<main>` or `<h1>`, its own page background, padding or glow, or is missing from the navigation; a FinOps screen, once approved, shows the audit entry twice, leaves a step waiting, or does not announce the decision exactly once |
 
 ## Using it
 

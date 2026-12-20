@@ -6,7 +6,7 @@ Each contract has an `a11y` block: the role, the keyboard behaviour and what is 
 
 - axe runs on every required state of every component and pattern. Any violation fails the build.
 - Colour contrast is checked on the tokens (`pnpm tokens:validate`), for every declared pairing in light and dark, including text on glass over its worst-case backdrop.
-- Behaviour tests cover focus movement in `Dialog`, arrow keys in `Tabs` and `DataTable`, `aria-busy` while loading or streaming, and the permission reason on a denied `Button`.
+- Behaviour tests cover focus movement in `Dialog`, arrow keys in `Tabs` and `DataTable`, `aria-busy` while loading or streaming, the permission reason on a denied `Button`, and the "Review requested" status message in `ApprovalWorkbench`.
 
 ## Rules
 

@@ -28,7 +28,7 @@ export const approvalWorkbenchContract = defineContract({
   callbacks: {
     onApprove: '(note: string) => void. Called with the reviewer note when the reviewer activates the approve button. Not called while permission is denied. Record the decision and the note, then pass decision="approved" and the audit entry.',
     onReject: '(note: string) => void. Called with the reviewer note when the reviewer activates Reject. Available while permission is denied: denial covers approval only. Confirm first if needed, then pass decision="rejected".',
-    onRequestReview: '(note: string) => void. Called with the reviewer note when the reviewer activates Request review. Always available, including while permission is denied.',
+    onRequestReview: '(note: string) => void | Promise<void>. Called with the reviewer note when the reviewer activates Request review. Available while permission is denied. Request review is shown only when this is passed. Record the request. If saving can fail, return the promise: the button shows loading until it settles, and the workbench confirms only if it resolves; on rejection it confirms nothing, so show the error yourself. The confirmation is a role="status" message, "Review requested", and Request review is then disabled until the reviewer edits the note, so the same request is not sent twice. Do not add a confirmation of your own.',
     onNoteChange: '(note: string) => void. Called with the new text each time the reviewer edits the note. Needed only when the screen controls the note through the note prop.',
   },
   className: true,
@@ -38,18 +38,18 @@ export const approvalWorkbenchContract = defineContract({
   a11y: {
     role: 'article',
     keyboard: ['Tab order follows reading order: evidence first, then the reviewer note, then Request review, Reject, Approve.'],
-    announcements: ['The proposal title labels the region.', 'The outcome is announced through role="status".', 'Without permission, the approve button is aria-disabled and described by the reason shown in the decision bar. Reject and Request review are unaffected.', 'The reviewer note is labelled "Reviewer note" and described by its hint.'],
+    announcements: ['The proposal title labels the region.', 'The outcome is announced through role="status".', 'A review request is confirmed through role="status": "Review requested". Request review is then disabled until the reviewer edits the note; if it had focus, focus moves to the reviewer note.', 'Without permission, the approve button is aria-disabled and described by the reason shown in the decision bar. Reject and Request review are unaffected.', 'The reviewer note is labelled "Reviewer note" and described by its hint.'],
   },
   usage: {
-    use: ['Use for every agent action that needs human sign-off.', 'Put the amount in the approve button label.', 'Show quarantined content and the full trace before the decision.', 'Use the built-in reviewer note. Each decision callback receives its text; save it with the audit entry.', 'Pass permission="denied" with permissionReason when the reviewer may reject or ask for review but not approve. The workbench shows the reason itself.'],
-    never: ['Never add a second reviewer note field next to the workbench.', 'Never repeat permissionReason elsewhere on the screen; the decision bar already shows it.', 'Never auto-approve, whatever the confidence.', 'Never hide the trace or quarantined content behind a tab.', 'Never put evidence on the glass bar; glass holds only the decision controls.'],
+    use: ['Use for every agent action that needs human sign-off.', 'Pass the data and let the workbench render it: the <h2> from itemId and title, a ConfidenceBadge from confidence, CitationChips from citations, a QuarantinedContent block for each item in quarantined, an ExecutionTrace from steps, the reviewer note, and an AuditLogRow from audit.', 'When the decision is made, pass the new decision, pass its audit entry as audit, and change the step that was waiting for approval to done or failed.', 'Put the amount in the approve button label.', 'Show quarantined content and the full trace before the decision.', 'Use the built-in reviewer note. Each decision callback receives its text; save it with the audit entry.', 'Pass permission="denied" with permissionReason when the reviewer may reject or ask for review but not approve. The workbench shows the reason itself.'],
+    never: ['Never add a second reviewer note field next to the workbench.', 'Never repeat the audit entry in another list on the same screen; the workbench already shows it.', 'Never render a second confidence badge, citation list, quarantine block or trace for the same proposal beside the workbench.', 'Never add your own confirmation after Request review; the workbench shows one.', 'Never repeat permissionReason elsewhere on the screen; the decision bar already shows it.', 'Never auto-approve, whatever the confidence.', 'Never hide the trace or quarantined content behind a tab.', 'Never put evidence on the glass bar; glass holds only the decision controls.'],
   },
   dependencies: ['zod'],
   registryDependencies: ['button', 'form-field', 'textarea', 'confidence-badge', 'citation-chip', 'quarantined-content', 'execution-trace', 'audit-log-row'],
   fixtures: {
-    pending: () => <ApprovalWorkbench {...sampleProposal} />,
-    approved: () => <ApprovalWorkbench {...sampleProposal} decision="approved" audit={{ entryId: 'A-991203', action: 'Approved partial credit of $1,240.00', actor: 'a.khan@acme.io', agency: 'human', at: '2026-12-20T14:06:41Z', integrity: 'sealed', hash: '9c2e…b4f1' }} />,
+    pending: () => <ApprovalWorkbench {...sampleProposal} onRequestReview={() => undefined} />,
+    approved: () => <ApprovalWorkbench {...sampleProposal} decision="approved" audit={{ entryId: 'A-991203', action: 'Approved partial credit of $1,240.00', actor: 'a.khan@acme.io', agency: 'human', at: '2026-12-20T14:06:41Z', integrity: 'sealed', hash: '9c2e…b4f1', note: 'Clause 7.2 applies.' }} />,
     rejected: () => <ApprovalWorkbench {...sampleProposal} decision="rejected" />,
-    'permission-denied': () => <ApprovalWorkbench {...sampleProposal} permission="denied" permissionReason="Only billing admins can approve credits." />,
+    'permission-denied': () => <ApprovalWorkbench {...sampleProposal} permission="denied" permissionReason="Only billing admins can approve credits." onRequestReview={() => undefined} />,
   },
 });

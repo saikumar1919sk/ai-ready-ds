@@ -26,8 +26,8 @@ export const quarantinedContentContract = defineContract({
     announcements: ['The region is labelled "Quarantined untrusted content".', 'The written label is read before the content.', 'Reporting is confirmed through role="status".', 'It never takes focus by itself.'],
   },
   usage: {
-    use: ['Use whenever retrieved or pasted text might contain instructions.', 'Use when a reviewer needs to see exactly what was blocked.'],
-    never: ['Never render untrusted text as ordinary body copy.', 'Never colour it with status.danger: this is containment, not an error.', 'Never turn anything inside it into a link or a button.', 'Never place it on a glass surface.'],
+    use: ['Use whenever retrieved or pasted text might contain instructions.', 'Write source as a noun phrase that reads well after "From": "support thread 8841".', 'Use when a reviewer needs to see exactly what was blocked.'],
+    never: ['Never render untrusted text as ordinary body copy.', 'Never start source with "From" or write it as a sentence; the component adds "From" itself.', 'Never colour it with status.danger: this is containment, not an error.', 'Never turn anything inside it into a link or a button.', 'Never place it on a glass surface.'],
   },
   dependencies: ['zod'],
   registryDependencies: ['button'],

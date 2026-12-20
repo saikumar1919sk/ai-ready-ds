@@ -15,7 +15,7 @@
     {
       "path": "components/patterns/audit-log-row.tsx",
       "type": "registry:component",
-      "content": "import * as React from 'react';\nimport { Clock, History, Lock, Pencil } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const auditLogRowSchema = z.object({\n  entryId: z.string().describe('The audit entry id.'),\n  action: z.string().describe('What was done, in the past tense.'),\n  actor: z.string().describe('Who did it.'),\n  agency: z.enum(['human', 'agent', 'system']),\n  at: z.string().describe('When, as an ISO 8601 timestamp.'),\n  integrity: z.enum(['mutable', 'pending', 'sealed', 'superseded']).describe('mutable: can still change. pending: waiting to be sealed. sealed: immutable. superseded: replaced by a later entry, kept for the record.'),\n  hash: z.string().optional().describe('Content hash of a sealed entry.'),\n});\n\nexport type AuditLogRowProps = z.input<typeof auditLogRowSchema> & { className?: string };\n\nconst ICON = { mutable: Pencil, pending: Clock, sealed: Lock, superseded: History } as const;\nconst TONE = { mutable: 'text-integrity-mutable', pending: 'text-integrity-pending', sealed: 'text-integrity-sealed', superseded: 'text-integrity-superseded' } as const;\nconst WORD = { mutable: 'Editable', pending: 'Sealing', sealed: 'Sealed', superseded: 'Superseded' } as const;\nconst AGENCY = { human: 'bg-agency-human', agent: 'bg-agency-agent', system: 'bg-agency-system' } as const;\nconst AGENCY_WORD = { human: 'Human', agent: 'Agent', system: 'System' } as const;\n\n/** One line of an audit log. Whether the record can still change is always stated in words. */\nexport function AuditLogRow({ entryId, action, actor, agency, at, integrity, hash, className }: AuditLogRowProps) {\n  const Icon = ICON[integrity];\n  const superseded = integrity === 'superseded';\n  return (\n    <div\n      data-ds=\"audit-log-row\"\n      data-state={integrity}\n      className={cx('flex min-h-row flex-wrap items-center gap-x-md gap-y-xs rounded-inset border border-border-subtle px-md py-xs', integrity === 'sealed' ? 'bg-surface-subtle' : 'bg-surface-raised', className)}\n    >\n      <span className=\"inline-flex items-center gap-xs text-label font-medium text-text-primary\">\n        <Icon aria-hidden=\"true\" className={cx('size-icon', TONE[integrity])} />\n        {WORD[integrity]}\n      </span>\n      <span className=\"font-mono text-data text-text-secondary\">{entryId}</span>\n      <span className={cx('text-body', superseded ? 'text-text-muted line-through' : 'text-text-primary')}>{action}</span>\n      <span className=\"inline-flex items-center gap-xs text-label text-text-secondary\">\n        <span aria-hidden=\"true\" className={cx('size-sm rounded-pill', AGENCY[agency])} />\n        {AGENCY_WORD[agency]}: {actor}\n      </span>\n      <time dateTime={at} className=\"font-mono text-data text-text-secondary\">\n        {at}\n      </time>\n      {hash && <span className=\"font-mono text-data text-text-muted\">hash {hash}</span>}\n      {integrity === 'sealed' && <span className=\"sr-only\">This entry cannot be edited.</span>}\n    </div>\n  );\n}\n"
+      "content": "import * as React from 'react';\nimport { Clock, History, Lock, Pencil } from 'lucide-react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const auditLogRowSchema = z.object({\n  entryId: z.string().describe('The audit entry id.'),\n  action: z.string().describe('What was done, in the past tense. Only the action: a reviewer note goes in note.'),\n  actor: z.string().describe('Who did it.'),\n  agency: z.enum(['human', 'agent', 'system']),\n  at: z.string().describe('When, as an ISO 8601 timestamp. It must end in Z or an offset, or it is shown exactly as given. Pass the raw value: the row formats it for display (\"20 Dec 2026, 14:06:41 UTC\") inside a <time> element whose dateTime keeps the value as given.'),\n  integrity: z.enum(['mutable', 'pending', 'sealed', 'superseded']).describe('mutable: can still change. pending: waiting to be sealed. sealed: immutable. superseded: replaced by a later entry, kept for the record.'),\n  hash: z.string().optional().describe('Content hash of a sealed entry.'),\n  note: z.string().optional().describe('The reviewer note saved with this entry, as plain text. Shown on a second line, after the word \"Note\". Put the note here, never in action.'),\n});\n\nexport type AuditLogRowProps = z.input<typeof auditLogRowSchema> & { className?: string };\n\nconst ICON = { mutable: Pencil, pending: Clock, sealed: Lock, superseded: History } as const;\nconst TONE = { mutable: 'text-integrity-mutable', pending: 'text-integrity-pending', sealed: 'text-integrity-sealed', superseded: 'text-integrity-superseded' } as const;\nconst WORD = { mutable: 'Editable', pending: 'Sealing', sealed: 'Sealed', superseded: 'Superseded' } as const;\nconst AGENCY = { human: 'bg-agency-human', agent: 'bg-agency-agent', system: 'bg-agency-system' } as const;\nconst AGENCY_WORD = { human: 'Human', agent: 'Agent', system: 'System' } as const;\n\nconst DISPLAY = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'UTC' });\n\n// A full ISO 8601 timestamp: date, time, and Z or an offset. Only this names one instant for every reader.\nconst INSTANT = /^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}(:\\d{2}(\\.\\d+)?)?(Z|[+-]\\d{2}:?\\d{2})$/;\n\n/**\n * An ISO 8601 timestamp as \"20 Dec 2026, 14:06:41 UTC\". Always UTC, so every reviewer reads the same time.\n * Anything else is returned as given: a time without Z or an offset would be read in the viewer's own zone,\n * a date alone would gain a time it never had, and loose text (\"Entry 12\") can parse as a date.\n */\nexport function formatAuditTime(at: string): string {\n  if (!INSTANT.test(at)) return at;\n  const date = new Date(at);\n  return Number.isNaN(date.getTime()) ? at : `${DISPLAY.format(date)} UTC`;\n}\n\n/** One line of an audit log. Whether the record can still change is always stated in words. */\nexport function AuditLogRow({ entryId, action, actor, agency, at, integrity, hash, note, className }: AuditLogRowProps) {\n  const Icon = ICON[integrity];\n  const superseded = integrity === 'superseded';\n  return (\n    <div\n      data-ds=\"audit-log-row\"\n      data-state={integrity}\n      data-entry-id={entryId}\n      className={cx('flex min-h-row flex-wrap items-center gap-x-md gap-y-xs rounded-inset border border-border-subtle px-md py-xs', integrity === 'sealed' ? 'bg-surface-subtle' : 'bg-surface-raised', className)}\n    >\n      <span className=\"inline-flex items-center gap-xs text-label font-medium text-text-primary\">\n        <Icon aria-hidden=\"true\" className={cx('size-icon', TONE[integrity])} />\n        {WORD[integrity]}\n      </span>\n      <span className=\"font-mono text-data text-text-secondary\">{entryId}</span>\n      <span className={cx('text-body', superseded ? 'text-text-muted line-through' : 'text-text-primary')}>{action}</span>\n      <span className=\"inline-flex items-center gap-xs text-label text-text-secondary\">\n        <span aria-hidden=\"true\" className={cx('size-sm rounded-pill', AGENCY[agency])} />\n        {AGENCY_WORD[agency]}: {actor}\n      </span>\n      <time dateTime={at} className=\"font-mono text-data text-text-secondary\">\n        {formatAuditTime(at)}\n      </time>\n      {hash && <span className=\"font-mono text-data text-text-muted\">hash {hash}</span>}\n      {note && <p className=\"basis-full whitespace-pre-wrap text-label text-text-secondary\">Note: {note}</p>}\n      {integrity === 'sealed' && <span className=\"sr-only\">This entry cannot be edited.</span>}\n    </div>\n  );\n}\n"
     }
   ],
   "meta": {
@@ -34,7 +34,7 @@
         },
         "action": {
           "type": "string",
-          "description": "What was done, in the past tense."
+          "description": "What was done, in the past tense. Only the action: a reviewer note goes in note."
         },
         "actor": {
           "type": "string",
@@ -50,7 +50,7 @@
         },
         "at": {
           "type": "string",
-          "description": "When, as an ISO 8601 timestamp."
+          "description": "When, as an ISO 8601 timestamp. It must end in Z or an offset, or it is shown exactly as given. Pass the raw value: the row formats it for display (\"20 Dec 2026, 14:06:41 UTC\") inside a <time> element whose dateTime keeps the value as given."
         },
         "integrity": {
           "type": "string",
@@ -64,6 +64,10 @@
         },
         "hash": {
           "description": "Content hash of a sealed entry.",
+          "type": "string"
+        },
+        "note": {
+          "description": "The reviewer note saved with this entry, as plain text. Shown on a second line, after the word \"Note\". Put the note here, never in action.",
           "type": "string"
         }
       },
@@ -110,16 +114,24 @@
       "keyboard": [],
       "announcements": [
         "The integrity state is read first, as a word.",
+        "The time is read as formatted, in UTC; the <time> element keeps the raw timestamp in dateTime.",
+        "A note is read after the entry, introduced by the word \"Note\".",
         "A sealed entry adds \"This entry cannot be edited.\""
       ]
     },
     "usage": {
       "use": [
         "Use for every recorded decision by a human, an agent or the system.",
-        "Keep superseded entries visible, struck through."
+        "Keep superseded entries visible, struck through.",
+        "Pass the reviewer note from the decision callback as note.",
+        "Pass at as the raw ISO 8601 timestamp; the row formats it.",
+        "In a \"recent\" list, show the newest entries and link to the full log."
       ],
       "never": [
         "Never offer edit controls on a sealed or superseded row.",
+        "Never append the reviewer note to action.",
+        "Never format at yourself before passing it.",
+        "Never leave sealed or superseded entries out of the full log.",
         "Never show integrity with an icon alone.",
         "Never place audit rows on glass."
       ]

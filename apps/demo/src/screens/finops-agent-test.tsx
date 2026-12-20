@@ -3,9 +3,6 @@ import {
   ApprovalWorkbench,
   AuditLogRow,
   Badge,
-  Button,
-  Checkbox,
-  FormField,
   IdempotencyBanner,
 } from "@ai-ready-ds/ui";
 
@@ -19,6 +16,7 @@ type AuditEntry = {
   at: string;
   integrity: "mutable" | "pending" | "sealed" | "superseded";
   hash?: string;
+  note?: string;
 };
 
 type Citation = {
@@ -46,6 +44,16 @@ type TraceStep = {
 type CreditRequest = {
   idempotencyKey: string;
   attempts: number;
+};
+
+// What the screen is given when the shell passes nothing. The shell's Scenario
+// select passes other values; the screen has no control that changes them.
+const fixture = {
+  // Whether the reviewer holds billing.credit.approve.
+  canApprove: false,
+  // How many times the credit request is received once it is sent. More than
+  // one means a retry happened.
+  creditAttempts: 1,
 };
 
 const REVIEWER = "Dana Whitfield";
@@ -88,7 +96,7 @@ const customerEmail = [
 const quarantined = [
   {
     content: customerEmail,
-    source: "Customer's original email, received from Acme Logistics",
+    source: "the customer's original email, received from Acme Logistics",
     detectedAt: "2026-12-18T09:14:07Z",
   },
 ];
@@ -167,13 +175,13 @@ const statusByDecision: Record<
   rejected: { tone: "neutral", label: "Credit rejected" },
 };
 
-function withNote(action: string, note: string): string {
-  const trimmed = note.trim();
-  return trimmed ? `${action}. Reviewer note: ${trimmed}` : action;
-}
-
-export function FinopsAgentTest() {
-  const [canApprove, setCanApprove] = useState(false);
+export function FinopsAgentTest({
+  canApprove = fixture.canApprove,
+  creditAttempts = fixture.creditAttempts,
+}: {
+  canApprove?: boolean;
+  creditAttempts?: number;
+}) {
   const [decision, setDecision] = useState<Decision>("pending");
   const [auditEntries, setAuditEntries] = useState<AuditEntry[]>(initialAudit);
   const [decisionEntry, setDecisionEntry] = useState<AuditEntry | undefined>(
@@ -186,13 +194,13 @@ export function FinopsAgentTest() {
   function record(action: string, note: string): AuditEntry {
     const entry: AuditEntry = {
       entryId: `AUD-${90312 + auditEntries.length}`,
-      action: withNote(action, note),
+      action,
       actor: REVIEWER,
       agency: "human",
       at: new Date().toISOString(),
       integrity: "pending",
+      note: note.trim() || undefined,
     };
-    setAuditEntries((entries) => [entry, ...entries]);
     return entry;
   }
 
@@ -201,13 +209,13 @@ export function FinopsAgentTest() {
       record("Approved a $1,240.00 credit for dispute DSP-4821", note),
     );
     setDecision("approved");
-    // Each time the credit request is received under the same idempotency key
-    // the attempt count goes up. The banner below appears only from the second
-    // attempt, that is, only when a retry actually happened.
-    setCreditRequest((request) => ({
+    // The banner below appears only when the credit request was received more
+    // than once under the same idempotency key, that is, only when a retry
+    // actually happened.
+    setCreditRequest({
       idempotencyKey: IDEMPOTENCY_KEY,
-      attempts: (request?.attempts ?? 0) + 1,
-    }));
+      attempts: creditAttempts,
+    });
   }
 
   function handleReject(note: string) {
@@ -217,15 +225,24 @@ export function FinopsAgentTest() {
     setDecision("rejected");
   }
 
+  // The decision's entry is shown by the workbench, through `audit`. Only other
+  // entries, such as a review request, go into the list below.
   function handleRequestReview(note: string) {
-    record("Requested a second review of dispute DSP-4821", note);
+    const entry = record("Requested a second review of dispute DSP-4821", note);
+    setAuditEntries((entries) => [entry, ...entries]);
   }
 
-  function handleRetry() {
-    setCreditRequest((request) =>
-      request ? { ...request, attempts: request.attempts + 1 } : request,
-    );
-  }
+  // Once the decision is made, the step that waited for it has ended.
+  const shownSteps: TraceStep[] = steps.map((step) => {
+    if (step.outcome !== "pending" || decision === "pending") return step;
+    return decision === "approved"
+      ? { ...step, outcome: "done", detail: "Approved by the reviewer." }
+      : {
+          ...step,
+          outcome: "failed",
+          detail: "Rejected by the reviewer. No credit was issued.",
+        };
+  });
 
   const status = statusByDecision[decision];
   const retried = creditRequest !== null && creditRequest.attempts > 1;
@@ -267,18 +284,6 @@ export function FinopsAgentTest() {
             <dd className="text-data text-text-primary">$1,240.00</dd>
           </div>
         </dl>
-        <FormField
-          label="Reviewer holds billing.credit.approve"
-          hint="Demo control. Clear it to see the screen as a reviewer who may not approve credits."
-        >
-          {(control) => (
-            <Checkbox
-              {...control}
-              checked={canApprove}
-              onChange={(event) => setCanApprove(event.target.checked)}
-            />
-          )}
-        </FormField>
       </section>
 
       {retried && creditRequest ? (
@@ -301,7 +306,7 @@ export function FinopsAgentTest() {
           confidence={0.82}
           citations={citations}
           quarantined={quarantined}
-          steps={steps}
+          steps={shownSteps}
           audit={decisionEntry}
           decision={decision}
           permission={canApprove ? "allowed" : "denied"}
@@ -312,26 +317,6 @@ export function FinopsAgentTest() {
           onRequestReview={handleRequestReview}
         />
       </section>
-
-      {decision === "approved" ? (
-        <section
-          aria-labelledby="finops-agent-test-retry"
-          className="flex flex-col items-start gap-sm rounded-surface border border-border-subtle bg-surface-raised p-lg"
-        >
-          <h3
-            id="finops-agent-test-retry"
-            className="text-heading-card font-medium text-text-primary"
-          >
-            Credit request
-          </h3>
-          <p className="max-w-prose text-body text-text-secondary">
-            The credit was sent with idempotency key {IDEMPOTENCY_KEY}. Demo
-            control: send the same request again to see the notice for a credit
-            that was already applied.
-          </p>
-          <Button onClick={handleRetry}>Send the credit request again</Button>
-        </section>
-      ) : null}
 
       <section
         aria-labelledby="finops-agent-test-audit"

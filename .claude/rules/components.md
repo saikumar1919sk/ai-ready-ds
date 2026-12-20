@@ -50,6 +50,7 @@ Enterprise states to handle in every screen you build:
 | A request failed | The component's error state, saying what happened and what to do. |
 | The user may not see it | `DataTable status="permission-denied"`. |
 | The user may see but not do it | `Button permission="denied"` with `permissionReason`. Do not hide the action. If the reason is already visible beside the button, pass its id as `aria-describedby` and leave `permissionReason` out. |
+| The screen must show one of these states | Take the state as a prop, with its default in the `fixture` object at the top of the file. Never add a control to the screen that switches between states; the shell's Scenario select does that. See "Permissions and scenarios" in `CLAUDE.md`. |
 | The text runs to several lines | `Textarea` in a `FormField`. Use `Input` for a single-line value. |
 | The value is fixed | `Input readOnly` or `Textarea readOnly`. |
 
