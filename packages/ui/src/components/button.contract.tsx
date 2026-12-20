@@ -21,10 +21,10 @@ export const buttonContract = defineContract({
   a11y: {
     role: 'button',
     keyboard: ['Enter and Space activate it.', 'Loading and permission-denied buttons stay focusable so their state can be read.'],
-    announcements: ['Loading sets aria-busy.', 'Permission denied sets aria-disabled and describes the reason.'],
+    announcements: ['Loading sets aria-busy.', 'Permission denied sets aria-disabled and describes the reason: its own permissionReason, or the element aria-describedby points at when one is passed.'],
   },
   usage: {
-    use: ['Use primary for the single most important action in a view.', 'Use permission="denied" when the user can see an action but may not perform it.'],
+    use: ['Use primary for the single most important action in a view.', 'Use permission="denied" when the user can see an action but may not perform it.', 'When the reason is already visible next to a denied button, pass its id as aria-describedby and leave permissionReason out, so the reason is said once.'],
     never: ['Never place two primary buttons in one view.', 'Never hide an action the user lacks permission for; show it as denied with a reason.', 'Never use the accent colour as a button fill.'],
   },
   dependencies: ['lucide-react', 'zod'],

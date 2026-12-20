@@ -121,6 +121,9 @@
   --ds-font-size-body: var(--ds-font-size-14);
   --ds-font-size-label: var(--ds-font-size-13);
   --ds-font-size-data: var(--ds-font-size-13);
+  --ds-font-size-heading-page: var(--ds-font-size-24); /** Page title (h1). One per screen. */
+  --ds-font-size-heading-section: var(--ds-font-size-18); /** Section heading (h2) inside a screen. */
+  --ds-font-size-heading-card: var(--ds-font-size-15); /** Heading for a card, panel or dialog (h3). */
   --ds-size-control: var(--ds-size-36);
   --ds-size-row: var(--ds-size-44);
   --ds-size-control-sm: var(--ds-size-28);
@@ -247,6 +250,9 @@
   --ds-font-size-body: var(--ds-font-size-13);
   --ds-font-size-label: var(--ds-font-size-12);
   --ds-font-size-data: var(--ds-font-size-12);
+  --ds-font-size-heading-page: var(--ds-font-size-20);
+  --ds-font-size-heading-section: var(--ds-font-size-16);
+  --ds-font-size-heading-card: var(--ds-font-size-14);
   --ds-size-control: var(--ds-size-28);
   --ds-size-row: var(--ds-size-32);
   --ds-size-control-sm: var(--ds-size-24);

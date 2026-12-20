@@ -10,7 +10,8 @@
 //   A2  confidence colours only appear inside ConfidenceBadge (never colour alone)
 //   A3  quarantine code never uses status colours (containment is not failure)
 //   A4  the accent colour never appears next to a warning meaning
-//   P1  app code builds from registry components: no raw interactive HTML elements
+//   P1  app code builds from registry components: no raw interactive HTML elements.
+//       A raw <textarea> is banned everywhere, design-system source included, except in the Textarea component.
 //
 // Run `pnpm ui:registry` first: the allowed tokens come from registry/*.json.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -58,6 +59,8 @@ const SPACING_PLAIN = new Set(['0', 'px', 'auto', 'full', 'screen', 'fit', 'min'
 const CONTAINER = new Set(['3xs', '2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl', '7xl']);
 const WIDTH_PREFIX = new Set(['w', 'min-w', 'max-w', 'basis']);
 const RAW_HTML = new Set(['button', 'input', 'select', 'textarea', 'table', 'dialog']);
+// Elements with exactly one home: outside that file they fail P1 in design-system source as well as in app code.
+const SOLE_OWNER = { textarea: 'packages/ui/src/components/textarea.tsx' };
 
 const errors = [];
 const report = (file, rule, msg) => errors.push(`${file}: [${rule}] ${msg}`);
@@ -138,6 +141,10 @@ function lintFile(path) {
     if (isApp && (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))) {
       const tag = node.tagName.getText();
       if (RAW_HTML.has(tag)) report(file, 'P1', `raw <${tag}>: use the registry component instead`);
+    }
+    if (!isApp && (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node))) {
+      const tag = node.tagName.getText();
+      if (SOLE_OWNER[tag] && file !== SOLE_OWNER[tag]) report(file, 'P1', `raw <${tag}>: only ${SOLE_OWNER[tag]} may render it. Use the registry component instead`);
     }
     if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
       const value = node.text;

@@ -7,7 +7,9 @@ export const traceStepSchema = z.object({
   time: z.string().describe('Clock time of the step, for example 14:02:03.'),
   name: z.string().describe('The tool or action name.'),
   actor: z.enum(['human', 'agent', 'system']),
-  outcome: z.enum(['grounded', 'inferred', 'quarantined', 'pending', 'done', 'failed']),
+  outcome: z
+    .enum(['grounded', 'inferred', 'quarantined', 'pending', 'done', 'warning', 'failed'])
+    .describe('grounded and inferred: the evidence the step relied on. done, warning and failed: how the step ended. pending: waiting. quarantined: the step set untrusted content aside. With warning, say what the concern is in detail.'),
   detail: z.string().optional(),
   retry: z.number().int().min(1).optional().describe('Which retry this is. Retries are idempotent.'),
 });
@@ -30,13 +32,14 @@ const OUTCOME = {
   quarantined: 'border border-dashed border-border-control',
   pending: 'bg-integrity-pending',
   done: 'bg-status-success',
+  warning: 'bg-status-warning',
   failed: 'bg-status-danger',
 } as const;
-const OUTCOME_WORD = { grounded: 'Grounded', inferred: 'Inferred', quarantined: 'Quarantined', pending: 'Waiting for approval', done: 'Done', failed: 'Failed' } as const;
+const OUTCOME_WORD = { grounded: 'Grounded', inferred: 'Inferred', quarantined: 'Quarantined', pending: 'Waiting for approval', done: 'Done', warning: 'Warning', failed: 'Failed' } as const;
 
 /** The ordered steps an agent took, with who acted and how each step ended. */
 export function ExecutionTrace({ label, status = 'complete', steps, className }: ExecutionTraceProps) {
-  const state = [status, steps.some((s) => s.retry) && 'with-retry', steps.some((s) => s.outcome === 'failed') && 'failed'].filter(Boolean).join(' ');
+  const state = [status, steps.some((s) => s.retry) && 'with-retry', steps.some((s) => s.outcome === 'failed') && 'failed', steps.some((s) => s.outcome === 'warning') && 'with-warning'].filter(Boolean).join(' ');
   return (
     <ol data-ds="execution-trace" data-state={state} aria-label={label} aria-busy={status === 'running' || undefined} className={cx('flex flex-col gap-sm rounded-inset bg-surface-subtle p-md', className)}>
       {steps.map((s) => (

@@ -1,6 +1,8 @@
 import * as React from 'react';
 import { z } from 'zod';
 import { Button } from '../components/button';
+import { FormField } from '../components/form-field';
+import { Textarea } from '../components/textarea';
 import { cx } from '../lib/cx';
 import { AuditLogRow, auditLogRowSchema } from './audit-log-row';
 import { CitationChip, citationChipSchema } from './citation-chip';
@@ -18,27 +20,36 @@ export const approvalWorkbenchSchema = z.object({
   steps: z.array(traceStepSchema),
   audit: auditLogRowSchema.optional().describe('The audit entry for this decision, once one exists.'),
   decision: z.enum(['pending', 'approved', 'rejected']).default('pending'),
-  permission: z.enum(['allowed', 'denied']).default('allowed'),
-  permissionReason: z.string().optional(),
+  permission: z.enum(['allowed', 'denied']).default('allowed').describe('denied: the reviewer may not approve. Only the approve button is disabled; Reject and Request review stay available.'),
+  permissionReason: z.string().optional().describe('Why the reviewer may not approve. Shown once, in the decision bar, and linked to the approve button. Do not repeat it on the screen.'),
   approveLabel: z.string().default('Approve'),
+  note: z.string().optional().describe('The reviewer note, when the screen controls it. Pass it together with onNoteChange. Leave it out and the workbench keeps the note itself.'),
+  defaultNote: z.string().default('').describe('The starting text of the reviewer note when the workbench keeps it itself. Ignored when note is passed.'),
 });
 
 export type ApprovalWorkbenchProps = z.input<typeof approvalWorkbenchSchema> & {
-  onApprove?: () => void;
-  onReject?: () => void;
-  onRequestReview?: () => void;
+  onApprove?: (note: string) => void;
+  onReject?: (note: string) => void;
+  onRequestReview?: (note: string) => void;
+  onNoteChange?: (note: string) => void;
   className?: string;
 };
 
 const OUTCOME = { approved: 'Approved. The decision is recorded in the audit log.', rejected: 'Rejected. The decision is recorded in the audit log.' } as const;
+const NO_REASON = 'You do not have permission to approve this.';
 
 /**
- * Where a person decides on one agent proposal. Evidence sits on a solid card;
+ * Where a person decides on one agent proposal. Evidence and the reviewer note sit on a solid card;
  * the decision bar is frosted glass because it floats above the evidence.
  */
-export function ApprovalWorkbench({ itemId, title, subtitle, confidence, citations = [], quarantined = [], steps, audit, decision = 'pending', permission = 'allowed', permissionReason, approveLabel = 'Approve', onApprove, onReject, onRequestReview, className }: ApprovalWorkbenchProps) {
+export function ApprovalWorkbench({ itemId, title, subtitle, confidence, citations = [], quarantined = [], steps, audit, decision = 'pending', permission = 'allowed', permissionReason, approveLabel = 'Approve', note, defaultNote = '', onApprove, onReject, onRequestReview, onNoteChange, className }: ApprovalWorkbenchProps) {
   const headingId = React.useId();
-  const state = [decision, permission === 'denied' && 'permission-denied'].filter(Boolean).join(' ');
+  const reasonId = React.useId();
+  const [ownNote, setOwnNote] = React.useState(defaultNote);
+  const noteText = note ?? ownNote;
+  const pending = decision === 'pending';
+  const denied = permission === 'denied';
+  const state = [decision, denied && 'permission-denied'].filter(Boolean).join(' ');
   return (
     <article data-ds="approval-workbench" data-state={state} aria-labelledby={headingId} className={cx('flex flex-col gap-lg', className)}>
       <div className="flex flex-col gap-lg rounded-surface border border-border-subtle bg-surface-raised p-xl">
@@ -64,19 +75,39 @@ export function ApprovalWorkbench({ itemId, title, subtitle, confidence, citatio
           <QuarantinedContent key={q.detectedAt + q.source} {...q} />
         ))}
         <ExecutionTrace label="How the agent reached this proposal" steps={steps} />
+        {/* Once decided, the note is part of the record: it stays readable but can no longer change. An empty one is not shown. */}
+        {(pending || noteText !== '') && (
+          <FormField label="Reviewer note" hint="Saved with your decision in the audit log.">
+            {(control) => (
+              <Textarea
+                {...control}
+                readOnly={!pending}
+                value={noteText}
+                onChange={(e) => {
+                  if (note === undefined) setOwnNote(e.target.value);
+                  onNoteChange?.(e.target.value);
+                }}
+              />
+            )}
+          </FormField>
+        )}
         {audit && <AuditLogRow {...audit} />}
       </div>
       <footer className="sticky bottom-lg flex flex-wrap items-center gap-sm rounded-glass border border-border-glass bg-surface-glass px-lg py-md shadow-glass backdrop-blur-glass">
-        {decision === 'pending' ? (
+        {pending ? (
           <>
-            <p className="min-w-0 flex-1 text-label text-text-secondary">Your decision is recorded in the audit log.</p>
-            <Button variant="ghost" onClick={onRequestReview}>
+            {denied ? (
+              <p id={reasonId} className="min-w-0 flex-1 text-label text-text-primary">
+                {permissionReason ?? NO_REASON}
+              </p>
+            ) : (
+              <p className="min-w-0 flex-1 text-label text-text-secondary">Your decision is recorded in the audit log.</p>
+            )}
+            <Button variant="ghost" onClick={() => onRequestReview?.(noteText)}>
               Request review
             </Button>
-            <Button permission={permission} permissionReason={permissionReason} onClick={onReject}>
-              Reject
-            </Button>
-            <Button variant="primary" permission={permission} permissionReason={permissionReason} onClick={onApprove}>
+            <Button onClick={() => onReject?.(noteText)}>Reject</Button>
+            <Button variant="primary" permission={permission} aria-describedby={denied ? reasonId : undefined} onClick={() => onApprove?.(noteText)}>
               {approveLabel}
             </Button>
           </>

@@ -55,6 +55,18 @@
     "data": {
       "$type": "dimension",
       "$value": "{font-size.12}"
+    },
+    "heading-page": {
+      "$type": "dimension",
+      "$value": "{font-size.20}"
+    },
+    "heading-section": {
+      "$type": "dimension",
+      "$value": "{font-size.16}"
+    },
+    "heading-card": {
+      "$type": "dimension",
+      "$value": "{font-size.14}"
     }
   }
 }

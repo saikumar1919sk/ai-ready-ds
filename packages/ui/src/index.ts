@@ -9,6 +9,7 @@ export { FormField, type FormFieldProps, type FieldControlProps } from './compon
 export { Input, type InputProps } from './components/input';
 export { Select, type SelectProps } from './components/select';
 export { Tabs, type TabsProps } from './components/tabs';
+export { Textarea, type TextareaProps } from './components/textarea';
 export { Toast, type ToastProps } from './components/toast';
 export { Tooltip, type TooltipProps } from './components/tooltip';
 export { ConfidenceBadge, type ConfidenceBadgeProps } from './patterns/confidence-badge';

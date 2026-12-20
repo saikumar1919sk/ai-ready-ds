@@ -45,11 +45,13 @@ A screen is one file in `apps/demo/src/screens/`. The shell, `apps/demo/src/app.
 - **No page background, no page padding, no full-height root.** Nothing like `bg-surface-base`, `p-xl` or `min-h-screen` on the root. Cards inside the screen still use `bg-surface-raised` and their own padding.
 - **No glow layers.** The shell has them. A second set covers the first.
 - **No theme or density code.** The shell sets `data-theme` and `data-density`.
-- **Headings start at `<h2>`.** The shell owns the one `<h1>`. `ApprovalWorkbench` renders its own `<h2>` from `itemId` and `title`, so do not repeat that title above it. There is no heading size token yet; follow the existing screens.
+- **Headings start at `<h2>`.** The shell owns the one `<h1>`, the page title, which uses `text-heading-page font-semibold`. In a screen, section headings (`<h2>`) use `text-heading-section font-semibold`, and card, panel and dialog headings (`<h3>`) use `text-heading-card font-medium`. `ApprovalWorkbench` renders its own `<h2>` from `itemId` and `title`, so do not repeat that title above it.
 - **Export.** One named export per file, a PascalCase component (`export function IamUsers()`), in a kebab-case file (`iam-users.tsx`). No default export.
 - **Navigation.** In `app.tsx`: import the component, add `{ value, label }` to the `tabs` array of `<Tabs>`, and add the same `value` as a key in `panels`. A file in `screens/` that is not in the navigation fails the screen test.
 
-`ApprovalWorkbench` does **not** show `permissionReason` on screen. It passes the reason to its Reject and approve buttons, which expose it to assistive technology only, as the button's description. So when permission is denied, write the reason once in visible text next to the workbench, and pass the same string as `permissionReason`. Do not write it more than once.
+`ApprovalWorkbench permission="denied"` disables only the approve button. Reject and Request review stay enabled. The workbench shows `permissionReason` itself, once, in its decision bar, and the approve button points to it. So pass the reason as `permissionReason` and do not write it anywhere else on the screen.
+
+`ApprovalWorkbench` also has the reviewer note built in: a `Textarea` labelled "Reviewer note". Do not add a note field of your own. `onApprove`, `onReject` and `onRequestReview` each receive the note text; save it with the audit entry. To control the note from the screen, pass `note` and `onNoteChange`.
 
 The screen test (`apps/demo/src/screens.test.tsx`) renders the shell with each screen, in light and in dark, runs axe on the whole page, and fails on a second `<main>`, a second or missing `<h1>`, page background or padding on a screen root, or a glow layer inside a screen. It runs in jsdom, so it does not check colour contrast or layout.
 

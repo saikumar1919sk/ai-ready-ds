@@ -1,0 +1,105 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea",
+  "type": "registry:ui",
+  "title": "Textarea",
+  "description": "A multi-line text field for notes and comments. Always labelled, normally through FormField.",
+  "dependencies": [
+    "zod"
+  ],
+  "registryDependencies": [
+    "cx"
+  ],
+  "files": [
+    {
+      "path": "components/ui/textarea.tsx",
+      "type": "registry:ui",
+      "content": "import * as React from 'react';\nimport { z } from 'zod';\nimport { cx } from '@/lib/cx';\n\nexport const textareaSchema = z.object({\n  size: z.enum(['sm', 'md']).default('md'),\n  invalid: z.boolean().default(false).describe('Sets aria-invalid and the danger border. Pair with an error message through FormField.'),\n  disabled: z.boolean().default(false),\n  readOnly: z.boolean().default(false).describe('The value can be read and copied but not changed.'),\n});\n\nexport type TextareaProps = z.input<typeof textareaSchema> &\n  Omit<React.TextareaHTMLAttributes<HTMLTextAreaElement>, 'disabled' | 'readOnly'>;\n\nconst SIZE = { sm: 'min-h-control-sm px-sm py-xs text-label', md: 'min-h-control px-md py-sm text-body' } as const;\n\n/** A multi-line text field for notes and comments. Three rows tall unless `rows` says otherwise. */\nexport const Textarea = React.forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(\n  { size = 'md', invalid = false, disabled = false, readOnly = false, className, rows = 3, ...rest },\n  ref,\n) {\n  const state = disabled ? 'disabled' : readOnly ? 'read-only' : invalid ? 'invalid' : 'default';\n  return (\n    <textarea\n      ref={ref}\n      rows={rows}\n      data-ds=\"textarea\"\n      data-state={state}\n      disabled={disabled}\n      readOnly={readOnly}\n      aria-invalid={invalid || undefined}\n      className={cx(\n        'block w-full resize-y rounded-control border text-text-primary placeholder:text-text-muted transition-colors',\n        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus',\n        SIZE[size],\n        disabled || readOnly ? 'bg-surface-subtle' : 'bg-surface-raised hover:border-border-strong',\n        disabled && 'cursor-not-allowed text-text-muted',\n        invalid ? 'border-status-danger' : 'border-border-control',\n        className,\n      )}\n      {...rest}\n    />\n  );\n});\n"
+    }
+  ],
+  "meta": {
+    "version": "0.1.0",
+    "kind": "component",
+    "source": [
+      "packages/ui/src/components/textarea.tsx"
+    ],
+    "props": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "type": "object",
+      "properties": {
+        "size": {
+          "default": "md",
+          "type": "string",
+          "enum": [
+            "sm",
+            "md"
+          ]
+        },
+        "invalid": {
+          "default": false,
+          "description": "Sets aria-invalid and the danger border. Pair with an error message through FormField.",
+          "type": "boolean"
+        },
+        "disabled": {
+          "default": false,
+          "type": "boolean"
+        },
+        "readOnly": {
+          "default": false,
+          "description": "The value can be read and copied but not changed.",
+          "type": "boolean"
+        }
+      }
+    },
+    "slots": {},
+    "callbacks": {},
+    "native": {
+      "element": "textarea",
+      "omitted": []
+    },
+    "className": true,
+    "requiredStates": [
+      "default",
+      "hover",
+      "focus-visible",
+      "disabled",
+      "read-only",
+      "invalid"
+    ],
+    "stateSelectors": {},
+    "tokens": [
+      "border.control",
+      "border.focus",
+      "border.strong",
+      "radius.control",
+      "status.danger",
+      "surface.raised",
+      "surface.subtle",
+      "text.muted",
+      "text.primary"
+    ],
+    "surface": "solid",
+    "a11y": {
+      "role": "textbox (multi-line)",
+      "keyboard": [
+        "Standard text editing keys. Enter adds a line; it does not submit."
+      ],
+      "announcements": [
+        "Invalid sets aria-invalid. The error text is linked by FormField through aria-describedby."
+      ]
+    },
+    "usage": {
+      "use": [
+        "Use for free text that can run to several lines: a reviewer note, a comment, a reason.",
+        "Wrap in FormField so it has a label, hint and error.",
+        "Set the height with rows (default 3). The user can resize it vertically.",
+        "Use readOnly when the text matters but the user may not change it."
+      ],
+      "never": [
+        "Never use placeholder text as the label.",
+        "Never mark a field invalid by colour alone; give an error message.",
+        "Never use it for a single-line value; use Input."
+      ]
+    }
+  }
+}

@@ -93,4 +93,4 @@ Both snapshots are refreshed through the Figma MCP connection. Figma's Variables
 - No real screen-reader testing. Roles, labels and live regions are asserted in jsdom.
 - The reference app was written by the same author as the system. The independent agent comparison is Phase 5.
 - The reference app uses Vite. Next.js arrives with the docs site in Phase 4.
-- Heading sizes and shadows are not tokens yet.
+- Shadows are not tokens yet.
