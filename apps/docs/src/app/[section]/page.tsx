@@ -8,7 +8,7 @@ type Params = { params: Promise<{ section: string }> };
 export const dynamicParams = false;
 
 // Sections with a page of their own (app/<slug>/page.tsx) are not placeholders.
-const WRITTEN: ReadonlySet<string> = new Set(['tokens', 'components', 'patterns', 'for-agents']);
+const WRITTEN: ReadonlySet<string> = new Set(['tokens', 'components', 'patterns', 'for-agents', 'proof']);
 
 export function generateStaticParams() {
   return sections.filter((section) => !WRITTEN.has(section.slug)).map((section) => ({ section: section.slug }));

@@ -3,6 +3,10 @@
   "private": true,
   "version": "0.1.0",
   "description": "AI-ready design system and live token registry",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saikumar1919sk/ai-ready-ds"
+  },
   "packageManager": "pnpm@10.28.0",
   "engines": {
     "node": ">=20"

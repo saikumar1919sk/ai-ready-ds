@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowUpRight, Moon, Sun } from 'lucide-react';
 import { Button, Tooltip, cx } from '@ai-ready-ds/ui';
+import { githubUrl } from '../lib/github';
 import { sections } from '../lib/nav';
 
 type Theme = 'light' | 'dark';
@@ -66,7 +67,7 @@ export function Shell({ version, children }: { version: string; children: ReactN
             </Button>
           </Tooltip>
           <a
-            href="https://github.com/saikumar1919sk/ai-ready-ds"
+            href={githubUrl}
             className={cx('flex items-center gap-xs text-text-secondary', NAV_LINK, FOCUS)}
           >
             GitHub
