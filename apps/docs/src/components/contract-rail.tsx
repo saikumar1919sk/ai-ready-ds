@@ -1,7 +1,8 @@
 // The glass rail of a component or pattern page: what you act on and what the contract allows.
 // It is glass, so its text is text.primary or text.secondary, never text.muted.
 import Link from 'next/link';
-import { installCommand, siteUrl, SURFACES, tokensOf, type Contract } from '../lib/contracts';
+import { itemPath, SURFACES, tokensOf, type Contract } from '../lib/contracts';
+import { site } from '../lib/site';
 import { InstallCommand } from './install-command';
 import { TokenPreview } from './token-preview';
 
@@ -16,11 +17,11 @@ export function ContractRail({ contract }: { contract: Contract }) {
       className="flex shrink-0 flex-col gap-md rounded-glass border border-border-glass bg-surface-glass p-lg shadow-glass backdrop-blur-glass xl:sticky xl:top-xl xl:w-1/4"
     >
       <p className={RAIL_LABEL}>Install</p>
-      <InstallCommand command={installCommand(contract)} />
-      {siteUrl.known ? null : (
+      <InstallCommand site={site} path={itemPath(contract)} />
+      {site ? null : (
         <p className={RAIL_LABEL}>
-          The site address is not set for this build. Replace <code className="font-mono text-data text-text-primary">{siteUrl.value}</code> with the
-          address of this site.
+          This build has no NEXT_PUBLIC_SITE_URL, so the item names its dependencies by name and the shadcn CLI would take them from its own registry.
+          Set the address before relying on this command.
         </p>
       )}
       <div className="h-px bg-border-subtle" />

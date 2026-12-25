@@ -2,18 +2,10 @@
 
 // The two things on /for-agents that are copied: an address and the starter prompt. Before NEXT_PUBLIC_SITE_URL is
 // set the site has no fixed address, so both use the address the page was opened at, which is the site itself.
-import { useEffect, useState } from 'react';
 import { Copy } from 'lucide-react';
 import { Button } from '@ai-ready-ds/ui';
 import { useCopy } from './use-copy';
-
-function useOrigin(site: string) {
-  const [origin, setOrigin] = useState(site);
-  useEffect(() => {
-    if (!site) setOrigin(window.location.origin);
-  }, [site]);
-  return origin;
-}
+import { useOrigin } from './use-origin';
 
 export function CopyAddress({ site, path }: { site: string; path: string }) {
   const address = `${useOrigin(site)}${path}`;

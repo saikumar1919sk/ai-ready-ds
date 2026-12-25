@@ -76,6 +76,5 @@ export function agentSummary(contract: Contract) {
   };
 }
 
-/** Where the registry is published. Without NEXT_PUBLIC_SITE_URL the command keeps the placeholder, never a guessed address. */
-export const siteUrl = { value: site || '<SITE_URL>', known: Boolean(site) };
-export const installCommand = (contract: Contract) => `npx shadcn@latest add ${siteUrl.value}/r/${contract.name}.json`;
+/** The registry item of a contract, as a path on this site. The install command adds the site's address. */
+export const itemPath = (contract: Contract) => `/r/${contract.name}.json`;
