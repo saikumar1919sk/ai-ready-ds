@@ -2,7 +2,7 @@
 
 A design system that humans and AI coding agents can both read and be checked against.
 
-**Status:** Phases 1 to 3 complete (tokens, 12 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4 (docs site on Vercel) and Phase 5 (the with-and-without proof test) are not started.
+**Status:** Phases 1 to 3 complete (tokens, 12 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is built and ready for Vercel but not deployed. Phase 5 (the with-and-without proof test) is not started.
 
 ## Quick start
 
@@ -10,6 +10,7 @@ A design system that humans and AI coding agents can both read and be checked ag
 pnpm install
 pnpm check      # every gate, in order
 pnpm demo:dev   # reference screens at http://localhost:5173
+pnpm docs:dev   # docs site at http://localhost:3200
 ```
 
 ## What is here
@@ -39,6 +40,9 @@ packages/ui/
 registry/                       generated: tokens.json, registry.json, one file per component
 apps/demo/                      FinOps approval and IAM users screens, built only from the registry
   src/screens.test.tsx          screen-level axe and landmark test, every screen in light and dark
+apps/docs/                      the docs site (Next.js): tokens, components, patterns, /for-agents, /proof
+  scripts/generate-public.ts    before each build: /r/*.json, /llms.txt, /llms-full.txt into public/
+  vercel.json                   install and build commands for Vercel
 docs/adr/                       decisions and their reasons
 ```
 
@@ -57,6 +61,8 @@ docs/adr/                       decisions and their reasons
 | `ui:figma` | A Figma component set and its contract differ in name, description, variant props or states |
 | `ui:test` | A required state has no fixture, cannot be found in the DOM, or has an axe violation; or a behaviour test fails |
 | `demo:typecheck`, `demo:build` | The reference app does not compile |
+| `docs:typecheck`, `docs:build` | The docs site does not compile, or a page cannot read a fact it shows (a document lost the heading or table it is read from) |
+| `docs:test` | A registry item is not served or is not a valid shadcn registry item, `/llms.txt` links to a missing file, the lint example stops failing, or a `/proof` reader disagrees with the repository |
 | `demo:test` | A screen, in light or dark, has an axe violation, a second `<main>` or `<h1>`, its own page background, padding or glow, or is missing from the navigation; a FinOps screen, once approved, shows the audit entry twice, leaves a step waiting, or does not announce the decision exactly once |
 
 ## Using it
@@ -77,7 +83,7 @@ import { ApprovalWorkbench, Button, DataTable } from '@ai-ready-ds/ui';
 
 ## For AI agents
 
-Read `CLAUDE.md`, then `registry/registry.json`, then the `registry/<name>.json` files you need. Each one lists the exact props, required states, allowed tokens, accessibility contract and usage rules.
+Once the site is up, start at `/llms.txt`; `/for-agents` explains the steps. In the repository, read `CLAUDE.md`, then `registry/registry.json`, then the `registry/<name>.json` files you need. Each one lists the exact props, required states, allowed tokens, accessibility contract and usage rules.
 
 ## Keeping Figma and code in step
 
@@ -86,11 +92,27 @@ Read `CLAUDE.md`, then `registry/registry.json`, then the `registry/<name>.json`
 
 Both snapshots are refreshed through the Figma MCP connection. Figma's Variables REST API is limited to Enterprise plans, so CI cannot read the file directly.
 
+## Deploying the docs site
+
+The docs site is a Next.js app in `apps/docs`, in a pnpm workspace. Every page is prerendered: the build reads `registry/`, `docs/`, `.claude/rules/` and the packages, so it needs the whole repository, not only `apps/docs`.
+
+On Vercel, import the repository and set:
+
+| Setting | Value |
+|---|---|
+| Root Directory | `apps/docs`, with "Include source files outside of the Root Directory in the Build Step" on (the default) |
+| Framework Preset | Next.js |
+| Install and build commands | Leave the defaults. `apps/docs/vercel.json` sets `pnpm install --frozen-lockfile` and `pnpm run build`, which generates `/r`, `/llms.txt` and `/llms-full.txt` before `next build` |
+| Node.js version | 22.x, as in CI |
+| Environment variables | `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel uses the pnpm version in `packageManager`. Add `NEXT_PUBLIC_SITE_URL` once the address is known |
+
+The site works before `NEXT_PUBLIC_SITE_URL` is set: links in `/llms.txt` are relative and install commands use the address the page was opened at. Set it to the site's address, with no trailing slash, and redeploy (it is read at build time): links become absolute, and served registry items name their dependencies on this registry by full address, so `npx shadcn add` installs ours. See `apps/docs/.env.example`.
+
 ## Known limits
 
-- The docs site and hosted registry URLs do not exist yet. `npx shadcn add <url>` is untested.
+- The docs site is not deployed yet, so `npx shadcn add <url>` has not been tried against a live address.
 - No visual regression test. Figma and code are compared by names and options, not pixels.
 - No real screen-reader testing. Roles, labels and live regions are asserted in jsdom.
 - The reference app was written by the same author as the system. The independent agent comparison is Phase 5.
-- The reference app uses Vite. Next.js arrives with the docs site in Phase 4.
+- The reference app (`apps/demo`) uses Vite; the docs site (`apps/docs`) uses Next.js.
 - Shadows are not tokens yet.

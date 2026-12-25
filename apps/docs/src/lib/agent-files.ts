@@ -69,14 +69,15 @@ export function servedFile(root: string, file: string, origin = site): string {
   return JSON.stringify(json, null, 2) + '\n';
 }
 
-const link = (label: string, path: string, note: string) => `- [${label}](${site}${path}): ${note}`;
 const pageOf = (item: IndexItem) => (item.kind === 'pattern' ? `/patterns/${item.name}` : `/components/${item.name}`);
 
-/** /llms.txt in the llmstxt.org format: an H1, a one-line summary in a blockquote, then sections of links. */
-export function llmsTxt(root: string): string {
+/** /llms.txt in the llmstxt.org format: an H1, a one-line summary in a blockquote, then sections of links.
+ * Links are absolute once NEXT_PUBLIC_SITE_URL is set, and relative to the site before. */
+export function llmsTxt(root: string, origin = site): string {
   const index = registryIndex(root);
+  const link = (label: string, path: string, note: string) => `- [${label}](${origin}${path}): ${note}`;
   const of = (kind: IndexItem['kind']) => index.items.filter((item) => item.kind === kind);
-  const itemLink = (item: IndexItem) => link(item.title, item.url, `${item.description} Page: ${site}${pageOf(item)}`);
+  const itemLink = (item: IndexItem) => link(item.title, item.url, `${item.description} Page: ${origin}${pageOf(item)}`);
   return [
     '# AI-Ready DS',
     '',
@@ -144,7 +145,7 @@ function tokenSection(root: string): string[] {
   ];
 }
 
-function contractSection(root: string, item: IndexItem): string[] {
+function contractSection(root: string, item: IndexItem, origin: string): string[] {
   const meta = readJson<RegistryItem>(root, `registry/${item.name}.json`).meta;
   if (!meta) return [];
   const required = new Set(meta.props.required ?? []);
@@ -159,7 +160,7 @@ function contractSection(root: string, item: IndexItem): string[] {
     '',
     item.description,
     '',
-    `- Item: ${site}${item.url}. Page: ${site}${pageOf(item)}.`,
+    `- Item: ${origin}${item.url}. Page: ${origin}${pageOf(item)}.`,
     `- Props:${props.length ? '' : ' none'}`,
     ...props,
     ...(Object.keys(meta.slots).length ? ['- Slots:', ...list(meta.slots)] : []),
@@ -176,7 +177,7 @@ function contractSection(root: string, item: IndexItem): string[] {
 }
 
 /** /llms-full.txt: CLAUDE.md, every rule file, the token list and a summary of every contract. */
-export function llmsFull(root: string): string {
+export function llmsFull(root: string, origin = site): string {
   const index = registryIndex(root);
   const ruleFiles = readdirSync(/* turbopackIgnore: true */ join(root, '.claude', 'rules'))
     .filter((file) => file.endsWith('.md'))
@@ -186,7 +187,7 @@ export function llmsFull(root: string): string {
     '',
     `> ${index.description}`,
     '',
-    `Generated from the repository when the site was built: CLAUDE.md, the rule files in .claude/rules/, the token list and a summary of every contract in the registry (version ${index.version}). The index of addresses is ${site}/llms.txt.`,
+    `Generated from the repository when the site was built: CLAUDE.md, the rule files in .claude/rules/, the token list and a summary of every contract in the registry (version ${index.version}). The index of addresses is ${origin}/llms.txt.`,
     '',
     '## CLAUDE.md',
     '',
@@ -199,7 +200,7 @@ export function llmsFull(root: string): string {
     '',
     'A summary of `meta` in each registry item. The item itself is the full contract.',
     '',
-    ...index.items.filter((item) => item.kind !== 'lib').flatMap((item) => contractSection(root, item)),
+    ...index.items.filter((item) => item.kind !== 'lib').flatMap((item) => contractSection(root, item, origin)),
   ].join('\n');
 }
 

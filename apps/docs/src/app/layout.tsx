@@ -2,9 +2,12 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import { Shell } from '../components/shell';
 import { version } from '../lib/registry';
+import { site } from '../lib/site';
 import './globals.css';
 
 export const metadata: Metadata = {
+  // Absolute URLs in metadata use the site's address once NEXT_PUBLIC_SITE_URL is set; without it Next uses the request's.
+  metadataBase: site ? new URL(site) : undefined,
   title: { default: 'AI-Ready DS', template: '%s · AI-Ready DS' },
   description: 'Design system rules that agents can read and builds can enforce.',
 };

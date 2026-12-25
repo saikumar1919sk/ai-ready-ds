@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { after, before, describe, test } from 'node:test';
 import { Ajv } from 'ajv';
 import { generatePublic } from '../scripts/generate-public';
-import { lintExample, llmsTxt, registryFileNames, registryIndex, repoRoot, servedFile, type RegistryItem } from '../src/lib/agent-files';
+import { lintExample, llmsFull, llmsTxt, registryFileNames, registryIndex, repoRoot, servedFile, type RegistryItem } from '../src/lib/agent-files';
 
 const root = repoRoot(import.meta.dirname);
 const schema = JSON.parse(readFileSync(join(import.meta.dirname, 'shadcn-registry-item.schema.json'), 'utf8'));
@@ -63,15 +63,24 @@ describe('/r: the registry, served', () => {
 
 describe('/llms.txt', () => {
   test('follows llmstxt.org: an H1, a one-line summary, then sections of links', () => {
-    const lines = llmsTxt(root).split('\n');
+    const lines = llmsTxt(root, '').split('\n');
     assert.match(lines[0] ?? '', /^# \S/);
     assert.match(lines.find((line, i) => i > 0 && line.trim()) ?? '', /^> \S/);
     assert.ok(lines.filter((line) => line.startsWith('## ')).length >= 3, 'fewer than three sections');
     assert.ok(lines.some((line) => /^- \[[^\]]+\]\([^)]+\): \S/.test(line)), 'no "- [name](url): notes" links');
   });
 
+  test('links are relative without the site address and absolute with it', () => {
+    const relative = [...llmsTxt(root, '').matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1] ?? '');
+    const absolute = [...llmsTxt(root, 'https://example.test').matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1] ?? '');
+    assert.ok(relative.length > 0 && relative.every((href) => href.startsWith('/')), 'a relative link is not a path');
+    assert.deepEqual(absolute, relative.map((href) => `https://example.test${href}`));
+    assert.ok(llmsFull(root, 'https://example.test').includes('https://example.test/r/button.json'));
+    assert.ok(!llmsFull(root, '').includes('undefined'));
+  });
+
   test('every /r and .txt link points to a generated file', () => {
-    const links = [...llmsTxt(root).matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1] ?? '');
+    const links = [...llmsTxt(root, '').matchAll(/\]\(([^)]+)\)/g)].map((match) => match[1] ?? '');
     for (const href of links.filter((href) => href.startsWith('/r/') || href.endsWith('.txt'))) assert.ok(existsSync(served(href)), `${href} is linked but not generated`);
     for (const item of index.items) assert.ok(links.includes(item.url), `${item.name} is not linked from /llms.txt`);
   });
