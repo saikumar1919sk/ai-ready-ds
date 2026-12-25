@@ -32,7 +32,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/button.tsx"
+        "https://groundwork-ui.vercel.app/components/button"
       ]
     },
     {
@@ -56,7 +56,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/input.tsx"
+        "https://groundwork-ui.vercel.app/components/input"
       ]
     },
     {
@@ -80,7 +80,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/textarea.tsx"
+        "https://groundwork-ui.vercel.app/components/textarea"
       ]
     },
     {
@@ -103,7 +103,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/select.tsx"
+        "https://groundwork-ui.vercel.app/components/select"
       ]
     },
     {
@@ -124,7 +124,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/checkbox.tsx"
+        "https://groundwork-ui.vercel.app/components/checkbox"
       ]
     },
     {
@@ -147,7 +147,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/badge.tsx"
+        "https://groundwork-ui.vercel.app/components/badge"
       ]
     },
     {
@@ -165,7 +165,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/form-field.tsx"
+        "https://groundwork-ui.vercel.app/components/form-field"
       ]
     },
     {
@@ -181,7 +181,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/empty-state.tsx"
+        "https://groundwork-ui.vercel.app/components/empty-state"
       ]
     },
     {
@@ -203,7 +203,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/tooltip.tsx"
+        "https://groundwork-ui.vercel.app/components/tooltip"
       ]
     },
     {
@@ -227,7 +227,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/toast.tsx"
+        "https://groundwork-ui.vercel.app/components/toast"
       ]
     },
     {
@@ -245,7 +245,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/dialog.tsx"
+        "https://groundwork-ui.vercel.app/components/dialog"
       ]
     },
     {
@@ -264,7 +264,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/tabs.tsx"
+        "https://groundwork-ui.vercel.app/components/tabs"
       ]
     },
     {
@@ -292,7 +292,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/components/data-table.tsx"
+        "https://groundwork-ui.vercel.app/components/data-table"
       ]
     },
     {
@@ -309,7 +309,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/patterns/confidence-badge.tsx"
+        "https://groundwork-ui.vercel.app/patterns/confidence-badge"
       ]
     },
     {
@@ -333,7 +333,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/patterns/citation-chip.tsx"
+        "https://groundwork-ui.vercel.app/patterns/citation-chip"
       ]
     },
     {
@@ -350,7 +350,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/patterns/quarantined-content.tsx"
+        "https://groundwork-ui.vercel.app/patterns/quarantined-content"
       ]
     },
     {
@@ -373,7 +373,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/patterns/execution-trace.tsx"
+        "https://groundwork-ui.vercel.app/patterns/execution-trace"
       ]
     },
     {
@@ -402,7 +402,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/patterns/audit-log-row.tsx"
+        "https://groundwork-ui.vercel.app/patterns/audit-log-row"
       ]
     },
     {
@@ -426,7 +426,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/patterns/idempotency-banner.tsx"
+        "https://groundwork-ui.vercel.app/patterns/idempotency-banner"
       ]
     },
     {
@@ -448,7 +448,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/patterns/streaming-text.tsx"
+        "https://groundwork-ui.vercel.app/patterns/streaming-text"
       ]
     },
     {
@@ -475,7 +475,7 @@
         ]
       },
       "documentationLinks": [
-        "https://github.com/saikumar1919sk/ai-ready-ds/blob/main/packages/ui/src/patterns/approval-workbench.tsx"
+        "https://groundwork-ui.vercel.app/patterns/approval-workbench"
       ]
     }
   ]

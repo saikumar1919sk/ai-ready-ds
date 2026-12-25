@@ -1,8 +1,8 @@
-# AI-Ready Design System & Live Token Registry
+# Groundwork
 
-A design system that humans and AI coding agents can both read and be checked against.
+An AI-ready design system. It is a design system that humans and AI coding agents can both read and be checked against.
 
-**Status:** Phases 1 to 3 complete (tokens, 12 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is built and ready for Vercel but not deployed. Phase 5 (the with-and-without proof test) is not started.
+**Status:** Phases 1 to 3 complete (tokens, 13 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is built and ready for Vercel but not deployed. Phase 5 (the with-and-without proof test) is not started.
 
 ## Quick start
 
@@ -30,7 +30,7 @@ packages/tokens/
   scripts/figma-diff.mjs        fails if Figma variables and tokens/ disagree
   dist/                         generated: tokens.css, tailwind.css, tokens.d.ts, values.js
 packages/ui/
-  src/components/               12 core components, each with a .contract.tsx
+  src/components/               13 core components, each with a .contract.tsx
   src/patterns/                 8 AI patterns, each with a .contract.tsx
   src/contracts.test.tsx        state-matrix + axe test, generated from the contracts
   src/behaviour.test.tsx        keyboard, focus, announcements, inert untrusted text

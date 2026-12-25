@@ -261,7 +261,8 @@ export default function ProofPage() {
             ))}
           </dl>
           <p className="text-text-secondary">
-            The {connect.links.length} documentation links on the {connect.sets} component sets, as read from the Figma file into the snapshot:
+            The {connect.links.length} documentation links on the {connect.sets} component sets, as read from the Figma file into the snapshot. Each opens
+            the component&apos;s docs page, which links to its source:
           </p>
           <DocumentationLinksTable rows={connect.links} />
           <Source paths={[SOURCES.a2, SOURCES.snapshot]} />

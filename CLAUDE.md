@@ -1,6 +1,6 @@
-# AI-Ready DS: rules for coding agents
+# Groundwork: rules for coding agents
 
-This repository is a design system whose rules are machine-checked. Read this file, then the registry, before writing UI.
+This repository is Groundwork, an AI-ready design system whose rules are machine-checked. Read this file, then the registry, before writing UI.
 
 ## Where the facts live
 

@@ -1,8 +1,8 @@
 // One component or AI pattern, written from its contract: what it is, every required state live,
 // what it may use, when to use it, its props and its accessibility contract. Pattern pages add the lint rules.
 import Link from 'next/link';
-import { Check, X } from 'lucide-react';
-import { agentSummary, KINDS, propRows, type Contract } from '../lib/contracts';
+import { ArrowUpRight, Check, X } from 'lucide-react';
+import { agentSummary, KINDS, propRows, sourceOf, type Contract } from '../lib/contracts';
 import { rulesFor } from '../lib/rules';
 import { ContractNav } from './contract-nav';
 import { ContractRail } from './contract-rail';
@@ -52,6 +52,10 @@ export function ContractPage({ contract }: { contract: Contract }) {
           </nav>
           <h1 className="text-heading-page font-semibold text-text-primary">{contract.title}</h1>
           <p className="max-w-prose text-text-secondary">{contract.description}</p>
+          <a href={sourceOf(contract)} className={`flex items-center gap-xs self-start rounded-control text-label font-medium text-text-accent ${FOCUS}`}>
+            View source on GitHub
+            <ArrowUpRight aria-hidden="true" className="size-icon" />
+          </a>
         </div>
 
         <div className="flex flex-col gap-xl xl:flex-row xl:items-start">

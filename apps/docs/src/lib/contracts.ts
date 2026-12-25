@@ -2,6 +2,7 @@
 // (packages/ui/src/contracts.ts), so a new contract gets a page, a nav entry and an index row with no edit here.
 import { z } from 'zod';
 import { contracts } from '@ai-ready-ds/ui/contracts';
+import { githubFile } from './github';
 import { literal, typeOf, type JsonSchema } from './json-schema';
 import { site } from './site';
 import { tokenRows } from './tokens';
@@ -75,6 +76,9 @@ export function agentSummary(contract: Contract) {
     a11y: { role: contract.a11y.role },
   };
 }
+
+/** The contract's source file on GitHub: its first file, which is the component itself. */
+export const sourceOf = (contract: Contract) => githubFile(`packages/ui/src/${contract.files[0]}`);
 
 /** The registry item of a contract, as a path on this site. The install command adds the site's address. */
 export const itemPath = (contract: Contract) => `/r/${contract.name}.json`;

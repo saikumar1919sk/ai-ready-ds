@@ -38,7 +38,7 @@ export function Shell({ version, children }: { version: string; children: ReactN
             <span aria-hidden="true" className="flex size-icon items-center justify-center rounded-mark bg-interactive-primary">
               <span className="size-xs rounded-pill bg-interactive-accent" />
             </span>
-            AI-Ready DS
+            Groundwork
           </Link>
           <span className="font-mono text-data text-text-secondary">v{version}</span>
           <nav aria-label="Sections" className="flex flex-1 flex-wrap items-center gap-xs px-md">

@@ -64,7 +64,7 @@ export function App() {
       <div className="relative mx-auto flex w-full max-w-screen flex-col gap-xl p-xl">
         <header className="flex flex-wrap items-center gap-md rounded-glass border border-border-glass bg-surface-glass px-lg py-md shadow-glass backdrop-blur-glass">
           <div className="flex min-w-0 flex-1 flex-col">
-            <h1 className="text-heading-page font-semibold text-text-primary">AI-Ready DS</h1>
+            <h1 className="text-heading-page font-semibold text-text-primary">Groundwork</h1>
             <p className="text-label text-text-secondary">Reference screens built only from the registry</p>
           </div>
           <div className="flex items-center gap-sm">
