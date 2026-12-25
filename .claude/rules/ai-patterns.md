@@ -57,6 +57,7 @@ The workbench draws its evidence from its props. Pass the data; do not import th
 
 - **Never repeat the `audit` entry in another list on the same screen.** The workbench shows the decision's entry. A list of other entries on the screen leaves that one out.
 - When the decision is made: pass the new `decision`, pass its entry as `audit`, and change the `pending` step to `done` or `failed`.
+- The decision bar sits below the evidence and the note, and scrolls with them. Never pin or float it: a pinned bar covers what the reviewer has to read.
 - Once decided, the decision bar shows the outcome in one `role="status"` message in place of the buttons, and the note becomes read-only.
 - Request review is shown only when `onRequestReview` is passed. After it is called, the workbench shows a `role="status"` message, "Review requested", and disables Request review until the reviewer edits the note. The same request cannot be sent twice. Record the request in the callback and add no confirmation of your own.
 - If saving the request can fail, return the promise from `onRequestReview`. The button shows loading until it settles. The workbench confirms only when it resolves; when it rejects it confirms nothing and the reviewer can try again, so show the error yourself.
