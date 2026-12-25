@@ -24,7 +24,7 @@ Code Connect would show each Figma component's real code beside it in Figma. Tha
 
 Both are part of `pnpm check`, which CI runs (`.github/workflows/check.yml`). They read the snapshots in `figma/`, which are refreshed through the Figma MCP connection.
 
-- **The docs site** is planned to give every component a page with its props, tokens and install command. Those pages do not exist yet. On `main` the site (`apps/docs`) has its shell and Home page; the Components section is a placeholder.
+- **The docs site** gives every component and pattern a page with its props, tokens, required states and install command (`apps/docs`, at `/components/<name>` and `/patterns/<name>`, since #9). It is not deployed yet.
 - **Source links in Figma.** Each of the 21 component sets has a documentation link to its source file on GitHub (`packages/ui/src/components/*.tsx` or `packages/ui/src/patterns/*.tsx`), visible in Figma's right panel and Dev Mode. They were set with `componentSet.documentationLinks`, because the plugin API used through the MCP doesn't support dev resources. Component descriptions are unchanged, so `figma-components-diff` is unaffected. Once the docs site is live, these links will point to the docs pages instead.
 
 ## On an Organization plan
