@@ -6,6 +6,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { z } from 'zod';
 import { contracts } from '../src/contracts';
+import { NUMBERS_MODULE, themeItem } from './theme-item';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const SRC = join(here, '../src');
@@ -13,8 +14,17 @@ const OUT = join(here, '../../../registry');
 const VERSION = '0.1.0';
 
 const target = (file: string) => (file.startsWith('patterns/') ? `components/patterns/${file.slice(9)}` : `components/ui/${file.replace(/^components\//, '')}`);
+// A file that keeps state or attaches a handler of its own runs on the client. Next.js needs that said in the file. It is
+// added here and not in the source, because the docs site reads the schemas in these files on the server. useId alone does
+// not count: it works on the server, and FormField takes a function as its child, which a client file could not receive.
+const runsOnClient = (source: string) => /\bReact\.use(?!Id\b)[A-Z]|\bon[A-Z]\w*=\{/.test(source);
 const portable = (source: string) =>
+  (runsOnClient(source) ? "'use client';\n\n" : '') +
   source
+    // shadcn's default preset uses Base UI, and its CLI then rewrites every `asChild` attribute for Base UI. These files use
+    // Radix, so the prop is written as a spread, which means the same to Radix and is left alone by the CLI.
+    .replace(/(<Radix[\w.]+) asChild(?=[\s>])/g, '$1 {...{ asChild: true }}')
+    .replace(/from '@ai-ready-ds\/tokens\/values'/g, `from '${NUMBERS_MODULE}'`)
     .replace(/from '\.\.\/lib\/cx'/g, "from '@/lib/cx'")
     .replace(/from '\.\.\/components\/([a-z-]+)'/g, "from '@/components/ui/$1'")
     .replace(/from '\.\/([a-z-]+)'/g, (_m, name: string) => `from './${name}'`);
@@ -31,6 +41,9 @@ const cxItem = {
 };
 writeFileSync(join(OUT, 'cx.json'), JSON.stringify(cxItem, null, 2) + '\n');
 
+const theme = themeItem(join(here, '../../tokens/dist'));
+writeFileSync(join(OUT, 'theme.json'), JSON.stringify(theme, null, 2) + '\n');
+
 const index = [];
 for (const c of contracts) {
   const item = {
@@ -40,7 +53,7 @@ for (const c of contracts) {
     title: c.title,
     description: c.description,
     dependencies: [...(c.dependencies ?? [])],
-    registryDependencies: ['cx', ...(c.registryDependencies ?? [])],
+    registryDependencies: ['theme', 'cx', ...(c.registryDependencies ?? [])],
     files: c.files.map((file) => ({
       path: target(file),
       type: c.kind === 'pattern' ? 'registry:component' : 'registry:ui',
@@ -75,7 +88,7 @@ const registry = {
   version: VERSION,
   description: 'Components and AI patterns with machine-readable contracts. Read tokens.json for the tokens they use.',
   tokens: '/r/tokens.json',
-  items: [{ name: 'cx', type: 'registry:lib', kind: 'lib', title: 'cx', description: cxItem.description, url: '/r/cx.json' }, ...index],
+  items: [...[theme, cxItem].map((lib) => ({ name: lib.name, type: lib.type, kind: 'lib', title: lib.title, description: lib.description, url: `/r/${lib.name}.json` })), ...index],
 };
 writeFileSync(join(OUT, 'registry.json'), JSON.stringify(registry, null, 2) + '\n');
 console.log(`build-registry: wrote ${index.length} items (${index.filter((i) => i.kind === 'component').length} components, ${index.filter((i) => i.kind === 'pattern').length} patterns) + registry.json`);
