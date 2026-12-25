@@ -4,7 +4,7 @@ An AI-ready design system: humans and AI coding agents can both read it and be c
 
 The docs site is live at https://groundwork-ui.vercel.app.
 
-**Status:** Phases 1 to 3 complete (tokens, 13 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is live and has been tested: see `docs/proof/b-docs-site.md`. Phase 5 (the with-and-without proof test) is not started.
+**Status:** Phases 1 to 3 complete (tokens, 13 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is live and has been tested: see `docs/proof/b-docs-site.md`. Phase 5 (the with-and-without proof test) is set up and preregistered, but no trial has been run: see `docs/proof/c-preregistration.md` and `proof/README.md`.
 
 ## Quick start
 
@@ -47,6 +47,7 @@ apps/docs/                      the docs site (Next.js): tokens, components, pat
   scripts/generate-public.ts    before each build: /r/*.json, /llms.txt, /llms-full.txt into public/
   vercel.json                   install and build commands for Vercel
 docs/adr/                       decisions and their reasons
+proof/                          the with-and-without test: creates trial folders and scores them; not part of the gate
 ```
 
 ## The gate
