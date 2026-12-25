@@ -1,8 +1,10 @@
 # Groundwork
 
-An AI-ready design system. It is a design system that humans and AI coding agents can both read and be checked against.
+An AI-ready design system: humans and AI coding agents can both read it and be checked against it.
 
-**Status:** Phases 1 to 3 complete (tokens, 13 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is built and ready for Vercel but not deployed. Phase 5 (the with-and-without proof test) is not started.
+The docs site is live at https://groundwork-ui.vercel.app.
+
+**Status:** Phases 1 to 3 complete (tokens, 13 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is live and has been tested: see `docs/proof/b-docs-site.md`. Phase 5 (the with-and-without proof test) is not started.
 
 ## Quick start
 
@@ -83,7 +85,7 @@ import { ApprovalWorkbench, Button, DataTable } from '@ai-ready-ds/ui';
 
 ## For AI agents
 
-Once the site is up, start at `/llms.txt`; `/for-agents` explains the steps. In the repository, read `CLAUDE.md`, then `registry/registry.json`, then the `registry/<name>.json` files you need. Each one lists the exact props, required states, allowed tokens, accessibility contract and usage rules.
+Start at https://groundwork-ui.vercel.app/llms.txt; https://groundwork-ui.vercel.app/for-agents explains the steps. In the repository, read `CLAUDE.md`, then `registry/registry.json`, then the `registry/<name>.json` files you need. Each one lists the exact props, required states, allowed tokens, accessibility contract and usage rules.
 
 ## Keeping Figma and code in step
 
@@ -96,7 +98,7 @@ Both snapshots are refreshed through the Figma MCP connection. Figma's Variables
 
 The docs site is a Next.js app in `apps/docs`, in a pnpm workspace. Every page is prerendered: the build reads `registry/`, `docs/`, `.claude/rules/` and the packages, so it needs the whole repository, not only `apps/docs`.
 
-On Vercel, import the repository and set:
+The site is deployed on Vercel at https://groundwork-ui.vercel.app, from `main`: each merge is deployed. The settings it needs:
 
 | Setting | Value |
 |---|---|
@@ -104,15 +106,17 @@ On Vercel, import the repository and set:
 | Framework Preset | Next.js |
 | Install and build commands | Leave the defaults. `apps/docs/vercel.json` sets `pnpm install --frozen-lockfile` and `pnpm run build`, which generates `/r`, `/llms.txt` and `/llms-full.txt` before `next build` |
 | Node.js version | 22.x, as in CI |
-| Environment variables | `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel uses the pnpm version in `packageManager`. Add `NEXT_PUBLIC_SITE_URL` once the address is known |
+| Environment variables | `ENABLE_EXPERIMENTAL_COREPACK=1`, so Vercel uses the pnpm version in `packageManager`. `NEXT_PUBLIC_SITE_URL=https://groundwork-ui.vercel.app` |
 
-The site works before `NEXT_PUBLIC_SITE_URL` is set: links in `/llms.txt` are relative and install commands use the address the page was opened at. Set it to the site's address, with no trailing slash, and redeploy (it is read at build time): links become absolute, and served registry items name their dependencies on this registry by full address, so `npx shadcn add` installs ours. See `apps/docs/.env.example`.
+`NEXT_PUBLIC_SITE_URL` has no trailing slash and is read at build time, so changing it needs a redeploy. With it, links in `/llms.txt` are absolute and served registry items name their dependencies on this registry by full address, so `npx shadcn add` fetches our `cx` and components, not shadcn's. Without it, as in a local build, links are relative and install commands use the address the page was opened at. See `apps/docs/.env.example`. If the address changes, also update `homepage` in the root `package.json` and the documentation links in Figma.
 
 ## Known limits
 
-- The docs site is not deployed yet, so `npx shadcn add <url>` has not been tried against a live address.
+- Components installed with `npx shadcn add <url>` do not work on their own yet. No registry item provides the tokens, so they render without styles, and `confidence-badge` imports `@ai-ready-ds/tokens`, which is not on npm, so the build fails. With the token package added by hand, Button and ConfidenceBadge both work. See `docs/proof/b-docs-site.md`.
+- An installed Button has no `"use client"`, so a loading, disabled or permission-denied Button fails to build in a Server Component.
+- `npx shadcn init` adds its own `button.tsx`, so installing this registry's Button after it needs `--overwrite`.
 - No visual regression test. Figma and code are compared by names and options, not pixels.
 - No real screen-reader testing. Roles, labels and live regions are asserted in jsdom.
 - The reference app was written by the same author as the system. The independent agent comparison is Phase 5.
 - The reference app (`apps/demo`) uses Vite; the docs site (`apps/docs`) uses Next.js.
-- Shadows are not tokens yet.
+- The glass shadow is only partly a token: its colours are tokens, but its offsets and blur are fixed in the token build script.
