@@ -14,6 +14,9 @@
 //       A raw <textarea> is banned everywhere, design-system source included, except in the Textarea component.
 //   H1  <h1>, <h2> and <h3> use the heading token of their level: text-heading-page, -section, -card, with its weight
 //
+// Directories whose name starts with a dot are skipped (.next, and apps/docs/.lint-example, the deliberately broken
+// screen the docs site lints with --dir to show real output). Pass --dir=<path> to lint only the given directories.
+//
 // Run `pnpm ui:registry` first: the allowed tokens come from registry/*.json.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
@@ -214,7 +217,7 @@ const walk = (dir) =>
   existsSync(dir)
     ? readdirSync(dir).flatMap((f) => {
         const p = join(dir, f);
-        if (statSync(p).isDirectory()) return f === 'node_modules' || f === 'dist' ? [] : walk(p);
+        if (statSync(p).isDirectory()) return f === 'node_modules' || f === 'dist' || f.startsWith('.') ? [] : walk(p);
         return /\.tsx$/.test(f) && !/\.(test|contract)\.tsx$/.test(f) ? [p] : [];
       })
     : [];

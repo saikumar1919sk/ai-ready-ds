@@ -2,6 +2,8 @@
 // (packages/ui/src/contracts.ts), so a new contract gets a page, a nav entry and an index row with no edit here.
 import { z } from 'zod';
 import { contracts } from '@ai-ready-ds/ui/contracts';
+import { literal, typeOf, type JsonSchema } from './json-schema';
+import { site } from './site';
 import { tokenRows } from './tokens';
 
 export type Contract = (typeof contracts)[number];
@@ -23,46 +25,6 @@ export const importName = (contract: Contract) =>
     .split('-')
     .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
     .join('');
-
-type JsonSchema = {
-  type?: string | string[];
-  enum?: unknown[];
-  const?: unknown;
-  anyOf?: JsonSchema[];
-  items?: JsonSchema;
-  properties?: Record<string, JsonSchema>;
-  required?: string[];
-  additionalProperties?: JsonSchema | boolean;
-  format?: string;
-  default?: unknown;
-  description?: string;
-};
-
-const literal = (value: unknown) => (typeof value === 'string' ? `'${value}'` : JSON.stringify(value));
-
-/** A JSON Schema node written the way the prop is typed in code. */
-function typeOf(schema: JsonSchema | undefined): string {
-  if (!schema) return 'unknown';
-  if (schema.enum) return schema.enum.map(literal).join(' | ');
-  if (schema.const !== undefined) return literal(schema.const);
-  if (schema.anyOf) return schema.anyOf.map(typeOf).join(' | ');
-  if (Array.isArray(schema.type)) return schema.type.join(' | ');
-  if (schema.type === 'array') {
-    const item = typeOf(schema.items);
-    return item.includes(' | ') ? `(${item})[]` : `${item}[]`;
-  }
-  if (schema.type === 'object') {
-    if (schema.properties) {
-      const required = new Set(schema.required ?? []);
-      const fields = Object.entries(schema.properties).map(([key, value]) => `${key}${required.has(key) ? '' : '?'}: ${typeOf(value)}`);
-      return `{ ${fields.join('; ')} }`;
-    }
-    if (typeof schema.additionalProperties === 'object') return `Record<string, ${typeOf(schema.additionalProperties)}>`;
-    return 'object';
-  }
-  if (schema.type === 'string' && schema.format) return `string (${schema.format})`;
-  return schema.type ?? 'unknown';
-}
 
 export type PropRow = { prop: string; kind: 'Value' | 'Slot' | 'Callback'; type: string; fallback: string; required: 'Yes' | 'No'; description: string };
 
@@ -114,7 +76,6 @@ export function agentSummary(contract: Contract) {
   };
 }
 
-const site = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, '');
 /** Where the registry is published. Without NEXT_PUBLIC_SITE_URL the command keeps the placeholder, never a guessed address. */
 export const siteUrl = { value: site || '<SITE_URL>', known: Boolean(site) };
 export const installCommand = (contract: Contract) => `npx shadcn@latest add ${siteUrl.value}/r/${contract.name}.json`;

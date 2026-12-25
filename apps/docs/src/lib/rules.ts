@@ -31,6 +31,9 @@ function readRules(): Rule[] {
 }
 
 const rules = readRules();
+
+/** One rule by its ID ("T2"), as the rule files state it. */
+export const ruleById = (id: string) => rules.find((rule) => rule.id === id);
 const mentions = (rule: Rule, contract: Contract) => new RegExp(`\\b${importName(contract)}\\b`).test(rule.text);
 
 // Two rules depend on the surface the contract declares, which their text states in words.
