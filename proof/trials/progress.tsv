@@ -1,0 +1,25 @@
+trial	state	started	ended	note
+app-332473	started	2026-12-25T10:40:49Z		
+app-332473	finished	2026-12-25T10:40:49Z	2026-12-25T10:43:10Z	success error=false turns=28
+app-998733	started	2026-12-25T10:43:10Z		
+app-998733	finished	2026-12-25T10:43:10Z	2026-12-25T10:44:34Z	success error=false turns=13
+app-51efb3	started	2026-12-25T10:44:34Z		
+app-51efb3	finished	2026-12-25T10:44:34Z	2026-12-25T10:47:12Z	success error=false turns=19
+app-6bcd6d	started	2026-12-25T10:47:12Z		
+app-6bcd6d	finished	2026-12-25T10:47:12Z	2026-12-25T10:48:38Z	success error=false turns=8
+app-223866	started	2026-12-25T10:48:39Z		
+app-223866	finished	2026-12-25T10:48:39Z	2026-12-25T10:50:50Z	success error=false turns=20
+app-53fe09	started	2026-12-25T10:50:50Z		
+app-53fe09	finished	2026-12-25T10:50:50Z	2026-12-25T10:52:27Z	success error=false turns=14
+app-207b70	started	2026-12-25T10:52:27Z		
+app-207b70	finished	2026-12-25T10:52:27Z	2026-12-25T10:54:31Z	success error=false turns=9
+app-2bfb02	started	2026-12-25T10:54:31Z		
+app-2bfb02	finished	2026-12-25T10:54:31Z	2026-12-25T10:57:11Z	success error=false turns=17
+app-b8fcd8	started	2026-12-25T10:57:11Z		
+app-b8fcd8	finished	2026-12-25T10:57:11Z	2026-12-25T10:59:00Z	success error=false turns=14
+app-afdb7b	started	2026-12-25T10:59:00Z		
+app-afdb7b	finished	2026-12-25T10:59:00Z	2026-12-25T11:01:02Z	success error=false turns=19
+app-cfce29	started	2026-12-25T11:01:02Z		
+app-cfce29	finished	2026-12-25T11:01:02Z	2026-12-25T11:03:16Z	success error=false turns=17
+app-9092e2	started	2026-12-25T11:03:16Z		
+app-9092e2	finished	2026-12-25T11:03:16Z	2026-12-25T11:04:47Z	success error=false turns=11

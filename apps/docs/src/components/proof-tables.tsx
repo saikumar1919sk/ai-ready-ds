@@ -30,6 +30,42 @@ export function RoundsTable({ rows }: { rows: RoundRow[] }) {
   );
 }
 
+export type ComparisonRow = { measure: string; system: string; baseline: string; verdict: string };
+
+export function ComparisonTable({ caption, rows }: { caption: string; rows: ComparisonRow[] }) {
+  return (
+    <DataTable
+      caption={caption}
+      rowKey="measure"
+      columns={[
+        { key: 'measure', header: 'Measure' },
+        { key: 'system', header: 'With the system', mono: true },
+        { key: 'baseline', header: 'Without it', mono: true },
+        { key: 'verdict', header: 'Result' },
+      ]}
+      rows={rows}
+    />
+  );
+}
+
+export function CriteriaTable({ rows }: { rows: { criterion: string; outcome: string; detail: string }[] }) {
+  return (
+    <DataTable
+      caption="Success criteria, fixed before the first trial"
+      rowKey="criterion"
+      columns={[
+        { key: 'criterion', header: 'Criterion' },
+        { key: 'outcome', header: 'Outcome' },
+        { key: 'detail', header: 'Figures' },
+      ]}
+      rows={rows}
+      renderCell={(row, key) =>
+        key === 'outcome' ? <Badge tone={row.outcome === 'Met' ? 'success' : row.outcome === 'Tied' ? 'info' : 'danger'}>{row.outcome}</Badge> : row[key]
+      }
+    />
+  );
+}
+
 export function LintRulesTable({ rows }: { rows: { id: string; text: string }[] }) {
   return (
     <DataTable

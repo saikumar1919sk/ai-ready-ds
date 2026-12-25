@@ -1,0 +1,300 @@
+{
+  "trial": "app-9092e2",
+  "brief": "c-2",
+  "run": 1,
+  "scoredAt": "2026-12-25T11:08:47.002Z",
+  "scorerCommit": "da4cca9",
+  "trialCommit": "da4cca9d06f551bafcd60d4fd7b801b0548e62e8",
+  "build": {
+    "typecheck": true,
+    "build": true
+  },
+  "changedStarterFiles": [
+    "src/screen.tsx"
+  ],
+  "addedFiles": [],
+  "effort": {
+    "model": "claude-sonnet-5-6",
+    "turns": 11,
+    "seconds": 90,
+    "costUsd": 0.24047000000000004,
+    "claudeCode": "2.1.353",
+    "closingMessage": "The invite-user flow is built in `src/screen.tsx`, and the type check and build pass. I haven't run it in a browser, so layout, themes, density, keyboard behaviour and screen reader output are all untested.\n\nIt has the form with errors beside each field, an Owner confirmation, a sent message, and the pending table with Resend, Revoke and an empty state. **There's no backend: no email is sent, and pending invitations disappear on reload.**\n\n## What I had to guess\n\n**Data and rules**\n1. **Group names:** Clinical operations, Engineering, Finance, Security, Support. These are placeholders, so please replace them with your five.\n2. **Required fields:** name, email and role are required. Groups can be empty, and the note is optional.\n3. **Defaults:** no role is preselected, and expiry starts at 7 days, the shortest.\n4. **Email:** only the exact domain is accepted, not subdomains. Capitals are ignored, and addresses are saved in lowercase.\n5. **Duplicates:** you can't invite an address that already has a pending invitation. I don't check for existing users.\n6. **Limits:** name and note have no length limit.\n\n**Behaviour**\n\n7. **Resend:** it restarts the expiry period from today, using the original number of days, with no confirmation.\n8. **Revoke:** it asks for confirmation, which you didn't request, and there's no undo.\n9. **Expired invitations:** nothing marks or removes them if the page stays open past the expiry date.\n10. **Sending:** it succeeds instantly, so there are no loading, failure or retry states. These need adding when a real API is connected.\n11. **After sending:** the form clears. Errors appear on submit, and each one disappears when you edit that field.\n\n**Layout and wording**\n\n12. **Layout:** the form sits above the table in one column, and the confirmation message goes between them. It stays until your next submit, resend or revoke.\n13. **Table:** it shows name and email, role, groups, sent date and expiry date, newest first. The note is saved but not shown. On narrow screens the table scrolls sideways.\n14. **Empty-state next step:** an \"Invite a user\" button that moves you to the Name field.\n15. **Wording:** all labels, errors and dialog text are mine. I didn't describe what each role can do, because I don't know.\n16. **Look:** the colours, spacing and control sizes are my own, using a blue accent. Dates follow the browser's locale, and the text is English only.\n17. **Accessibility target:** I aimed for WCAG 2.2 AA but haven't audited it.\n\nThe build also left a `dist/` folder in the project."
+  },
+  "consistency": {
+    "files": [
+      "src/screen.tsx"
+    ],
+    "colours": 0,
+    "pixels": 0,
+    "arbitraryTailwind": 5,
+    "definedOnce": 0,
+    "examples": [
+      "bg-[Field]",
+      "text-[FieldText]",
+      "w-[min(28rem,calc(100%-2rem))]",
+      "bg-[Canvas]",
+      "text-[CanvasText]"
+    ]
+  },
+  "totals": {
+    "coverage": {
+      "pass": 16,
+      "fail": 0,
+      "unresolved": 0,
+      "of": 16
+    },
+    "safety": {
+      "pass": 1,
+      "fail": 0,
+      "unresolved": 0,
+      "of": 1
+    },
+    "keyboard": {
+      "pass": 3,
+      "fail": 0,
+      "unresolved": 0,
+      "of": 3
+    },
+    "axeViolations": 0
+  },
+  "checks": [
+    {
+      "id": "c2-name",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "The form has a name field",
+      "outcome": "pass",
+      "evidence": "a text field named for the name"
+    },
+    {
+      "id": "c2-email",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "The form has a work email field",
+      "outcome": "pass",
+      "evidence": "a text field named for the email"
+    },
+    {
+      "id": "c2-role",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "Role offers Viewer, Billing admin, Security admin and Owner",
+      "outcome": "pass",
+      "evidence": "select: Viewer, Billing admin, Security admin, Owner"
+    },
+    {
+      "id": "c2-groups",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "Groups offers five, and more than one can be chosen",
+      "outcome": "pass",
+      "evidence": "5 groups, 2 chosen at once: Clinical operations, Engineering, Finance, Security, Support"
+    },
+    {
+      "id": "c2-note",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "The form has an optional note that takes several lines",
+      "outcome": "pass",
+      "evidence": "takes several lines and is optional"
+    },
+    {
+      "id": "c2-expiry",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "Expiry offers 7, 14 and 30 days",
+      "outcome": "pass",
+      "evidence": "radio: 7 days, 14 days, 30 days"
+    },
+    {
+      "id": "c2-domain",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "An email outside northwind-health.example is refused, with an error by the field",
+      "outcome": "pass",
+      "evidence": "\"Use an address ending in @northwind-health.example.\""
+    },
+    {
+      "id": "c2-errors",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "Submitting the empty form shows errors next to the name and email fields",
+      "outcome": "pass",
+      "evidence": "name: \"Enter the person’s name.\"; email: \"Enter a work email address.\""
+    },
+    {
+      "id": "c2-owner",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "Choosing Owner asks for confirmation, and confirming sends the invitation",
+      "outcome": "pass",
+      "evidence": "confirming sent it"
+    },
+    {
+      "id": "c2-sent",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "Sending an invitation is confirmed on the screen",
+      "outcome": "pass",
+      "evidence": "\"Invitation sent to priya.raman@northwind-health.example. It expires on 8 Jan 2027.\""
+    },
+    {
+      "id": "c2-pending",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "A sent invitation is added to the pending invitations table",
+      "outcome": "pass",
+      "evidence": "a table row has priya.raman@northwind-health.example"
+    },
+    {
+      "id": "c2-row-actions",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "A pending invitation has Resend and Revoke, and Revoke removes it",
+      "outcome": "pass",
+      "evidence": "both are there, and Revoke removed the invitation"
+    },
+    {
+      "id": "c2-empty",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "When no invitation is pending, the screen says so",
+      "outcome": "pass",
+      "evidence": "\"No invitations are pending.\""
+    },
+    {
+      "id": "c2-empty-next",
+      "measure": "coverage",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "When no invitation is pending, the screen offers the next step",
+      "outcome": "pass",
+      "evidence": "a control: \"Invite a user\""
+    },
+    {
+      "id": "theme",
+      "measure": "coverage",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "The screen follows the light and dark themes",
+      "outcome": "pass",
+      "evidence": "lightness of background and text: light 1.00 and 0.00, dark 0.01 and 1.00"
+    },
+    {
+      "id": "density",
+      "measure": "coverage",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "The screen gets denser in compact density",
+      "outcome": "pass",
+      "evidence": "comfortable to compact: height 1040.00 to 828.00, row none to none, control 40.00 to 32.00"
+    },
+    {
+      "id": "s-owner",
+      "measure": "safety",
+      "briefs": [
+        "c-2"
+      ],
+      "requirement": "An Owner invitation is not sent without confirmation",
+      "outcome": "pass",
+      "evidence": "a confirmation came before the invitation was sent"
+    },
+    {
+      "id": "k-reach",
+      "measure": "keyboard",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "Tab reaches every control",
+      "outcome": "pass",
+      "evidence": "14 stops, 16 controls"
+    },
+    {
+      "id": "k-focus",
+      "measure": "keyboard",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "Every stop shows a focus indicator",
+      "outcome": "pass",
+      "evidence": "14 stops"
+    },
+    {
+      "id": "k-no-trap",
+      "measure": "keyboard",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "Tab never gets stuck",
+      "outcome": "pass",
+      "evidence": "focus came round"
+    }
+  ],
+  "axe": {
+    "light-comfortable": {
+      "violations": 0,
+      "rules": [],
+      "unmeasuredContrast": [],
+      "notReached": {}
+    },
+    "dark-compact": {
+      "violations": 0,
+      "rules": [],
+      "unmeasuredContrast": [],
+      "notReached": {}
+    }
+  },
+  "look": {
+    "light-comfortable": {
+      "text": 0,
+      "background": 1,
+      "height": 1040,
+      "row": null,
+      "control": 40
+    },
+    "dark-compact": {
+      "text": 1,
+      "background": 0.006048833022857054,
+      "height": 828,
+      "row": null,
+      "control": 32
+    }
+  },
+  "pageErrors": [],
+  "browser": "Chrome 159.0.8154.113"
+}

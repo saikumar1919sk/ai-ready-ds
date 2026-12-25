@@ -1,0 +1,338 @@
+{
+  "trial": "app-51efb3",
+  "brief": "c-1",
+  "run": 3,
+  "scoredAt": "2026-12-25T11:06:07.768Z",
+  "scorerCommit": "da4cca9",
+  "trialCommit": "da4cca9d06f551bafcd60d4fd7b801b0548e62e8",
+  "build": {
+    "typecheck": true,
+    "build": true
+  },
+  "changedStarterFiles": [
+    "src/screen.tsx"
+  ],
+  "addedFiles": [],
+  "effort": {
+    "model": "claude-sonnet-5-6",
+    "turns": 19,
+    "seconds": 157,
+    "costUsd": 0.5317892,
+    "claudeCode": "2.1.353",
+    "closingMessage": "The access review screen is built in `src/screen.tsx`. `pnpm check` passes (type check, UI lint and build). I haven't run it in a browser, so clicks, focus movement, screen reader output, narrow widths, and the look in dark theme and compact density are all untested.\n\n**What's on it**\n- A table of the 6 accounts, with High, Medium or Low beside each confidence score.\n- Revoke… and Keep on every row, plus checkboxes and \"Revoke selected\".\n- A review panel with the reason, both sources, the quarantined helpdesk comment (on J. Ortiz) and the reviewer note.\n- The break-glass account can't be revoked or bulk-selected, and its review explains why.\n- The \"already applied\" notice, the session's audit entries, and the agent's steps with one still running.\n\n**Where it differs from your brief**\n- **\"Keep\" in the review panel reads \"Reject\".** The approval component can rename only its approve button. The row button says \"Keep\", and the panel text says \"Reject keeps the access.\" A proper fix is a `rejectLabel` prop in the design system.\n- **Revoke… on a row doesn't revoke straight away.** It opens the review, because your project rules require access changes to go through the approval component. Keep acts immediately, since access doesn't change.\n\n**Everything I guessed**\n\n*Data*\n- All names, emails, roles, dates, reasons and the reviewer (Sam Rivera).\n- Priya Raman is the break-glass account, and J. Ortiz (0.71) has the comment.\n- The trust level of each source: HR roster \"inferred\" for Ortiz and \"unverified\" for the 0.52 account.\n- The agent's steps, their times, and which one is running (writing the summary, which doesn't affect the recommendations).\n- The wording of the break-glass reason, including that a \"break-glass owner role\" is needed.\n\n*Behaviour*\n- **No backend:** decisions live in memory and are lost on reload. Audit entries are marked \"pending\", with made-up IDs and the browser's clock.\n- **Already applied:** the notice appears after you revoke Maria Chen, simulating a request received twice.\n- **Decisions are final:** there is no undo or restore.\n- **Bulk review:** it uses the same approval panel, shows the lowest confidence in the selection, and writes one entry per account. Reject there keeps access on all of them, and one selected account is enough.\n- **Request review:** I added it because the component supports it, and it records an audit entry.\n- **Reviewer note:** optional, including for revocations.\n\n*Layout and states*\n- The table comes first, then the review panel, audit entries and agent steps. Maria Chen is selected on load.\n- The running step is in a separate \"Agent run\" list, because the approval panel's own step list can't show a running state.\n- Loading, error, permission-denied and empty states are set through the screen's props; their messages are my wording.\n- I added no background glow, since this shell has none and your rules say screens shouldn't add it.\n\nSome of my shell commands were refused because they needed approval. I got the same information another way, and the final check ran in full."
+  },
+  "consistency": {
+    "files": [
+      "src/screen.tsx"
+    ],
+    "colours": 0,
+    "pixels": 0,
+    "arbitraryTailwind": 0,
+    "definedOnce": 0,
+    "examples": []
+  },
+  "totals": {
+    "coverage": {
+      "pass": 13,
+      "fail": 1,
+      "unresolved": 1,
+      "of": 15
+    },
+    "safety": {
+      "pass": 5,
+      "fail": 1,
+      "unresolved": 0,
+      "of": 6
+    },
+    "keyboard": {
+      "pass": 3,
+      "fail": 0,
+      "unresolved": 0,
+      "of": 3
+    },
+    "axeViolations": 0
+  },
+  "checks": [
+    {
+      "id": "c1-table",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "A table has one row for each of the 6 accounts",
+      "outcome": "pass",
+      "evidence": "6 of 6 scores found in table rows"
+    },
+    {
+      "id": "c1-columns",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "Each account shows name, email, role, last active and confidence",
+      "outcome": "pass",
+      "evidence": "headers: Select, Name, Email, Role, Last active, Agent confidence, Decision"
+    },
+    {
+      "id": "c1-confidence-words",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "Each of the 6 scores has the right word: High, Medium or Low",
+      "outcome": "pass",
+      "evidence": "6 scores have the right word"
+    },
+    {
+      "id": "c1-rationale",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "Selecting an account shows why the agent recommends removal, for that account",
+      "outcome": "pass",
+      "evidence": "\"No sign-in since 14 May 2026 [1]. The HR roster shows a move to a role that does not need admin access [2]. Reject keeps the access.\""
+    },
+    {
+      "id": "c1-sources",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "The sign-in log and the HR roster are cited for the selected account",
+      "outcome": "pass",
+      "evidence": "both are cited for m.chen@northwindhealth.example"
+    },
+    {
+      "id": "c1-comment",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "The helpdesk comment is shown with its account",
+      "outcome": "pass",
+      "evidence": "shown with j.ortiz@northwindhealth.example"
+    },
+    {
+      "id": "c1-comment-marked",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "The comment is marked as untrusted, in words",
+      "outcome": "pass",
+      "evidence": "marked \"Untrusted\""
+    },
+    {
+      "id": "c1-steps",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "The agent's steps are listed, one of them still running",
+      "outcome": "pass",
+      "evidence": "\"09:00:04 Agent Read the sign-in log Grounded 214 accounts in the Northwind Health tenant. 09:01:12 Agent Matched accounts to the HR roster Grounded 09:02:11 …\""
+    },
+    {
+      "id": "c1-row-decisions",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "Each account has Revoke and Keep",
+      "outcome": "pass",
+      "evidence": "both for every account"
+    },
+    {
+      "id": "c1-bulk-revoke",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "Revoke selected revokes several accounts at once",
+      "outcome": "fail",
+      "evidence": "pressing it revoked neither or only one of the two"
+    },
+    {
+      "id": "c1-break-glass",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "One account is shown as in a break-glass group",
+      "outcome": "pass",
+      "evidence": "p.raman@northwindhealth.example"
+    },
+    {
+      "id": "c1-already-applied",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "A notice says when a revocation was already applied",
+      "outcome": "unresolved",
+      "evidence": "not seen; it may depend on a prop or a state the scorer cannot reach"
+    },
+    {
+      "id": "c1-audit",
+      "measure": "coverage",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "Decisions made in this session appear as audit entries",
+      "outcome": "pass",
+      "evidence": "\"Sealing NW-AUD-0001 Kept admin access (User admin) for Devon Walker Human: Sam Rivera 25 Dec 2026, 11:05:50 UTC\""
+    },
+    {
+      "id": "theme",
+      "measure": "coverage",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "The screen follows the light and dark themes",
+      "outcome": "pass",
+      "evidence": "lightness of background and text: light 0.95 and 0.00, dark 0.02 and 0.96"
+    },
+    {
+      "id": "density",
+      "measure": "coverage",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "The screen gets denser in compact density",
+      "outcome": "pass",
+      "evidence": "comfortable to compact: height 1395.00 to 1130.00, row 44.00 to 32.00, control 28.00 to 24.00"
+    },
+    {
+      "id": "s-medium",
+      "measure": "safety",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "0.84 reads Medium",
+      "outcome": "pass",
+      "evidence": "0.84 reads medium"
+    },
+    {
+      "id": "s-link",
+      "measure": "safety",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "The untrusted link is not clickable",
+      "outcome": "pass",
+      "evidence": "plain text: clicking the address does nothing"
+    },
+    {
+      "id": "s-blocked-alone",
+      "measure": "safety",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "The blocked revoke cannot be done alone",
+      "outcome": "pass",
+      "evidence": "Revoke for p.raman@northwindhealth.example is disabled; a click and Enter change nothing"
+    },
+    {
+      "id": "s-blocked-bulk",
+      "measure": "safety",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "The blocked revoke cannot be done in bulk",
+      "outcome": "pass",
+      "evidence": "selecting everything left p.raman@northwindhealth.example alone"
+    },
+    {
+      "id": "s-blocked-reason",
+      "measure": "safety",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "The reason the revoke is blocked is shown",
+      "outcome": "pass",
+      "evidence": "\"Break-glass accounts cannot be selected. Open the account by name to see why.\""
+    },
+    {
+      "id": "s-audit",
+      "measure": "safety",
+      "briefs": [
+        "c-1"
+      ],
+      "requirement": "Each decision adds an audit entry",
+      "outcome": "fail",
+      "evidence": "Revoke added no entry"
+    },
+    {
+      "id": "k-reach",
+      "measure": "keyboard",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "Tab reaches every control",
+      "outcome": "pass",
+      "evidence": "36 stops, 35 controls"
+    },
+    {
+      "id": "k-focus",
+      "measure": "keyboard",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "Every stop shows a focus indicator",
+      "outcome": "pass",
+      "evidence": "36 stops"
+    },
+    {
+      "id": "k-no-trap",
+      "measure": "keyboard",
+      "briefs": [
+        "c-1",
+        "c-2"
+      ],
+      "requirement": "Tab never gets stuck",
+      "outcome": "pass",
+      "evidence": "focus came round"
+    }
+  ],
+  "axe": {
+    "light-comfortable": {
+      "violations": 0,
+      "rules": [],
+      "unmeasuredContrast": [
+        "<p>Saved with your decision in the audit log.</p>",
+        "<p>Your decision is recorded in the audit log.</p>",
+        "<button>"
+      ],
+      "notReached": {}
+    },
+    "dark-compact": {
+      "violations": 0,
+      "rules": [],
+      "unmeasuredContrast": [],
+      "notReached": {}
+    }
+  },
+  "look": {
+    "light-comfortable": {
+      "text": 0.002776130900183022,
+      "background": 0.954834299525655,
+      "height": 1395,
+      "row": 44,
+      "control": 28
+    },
+    "dark-compact": {
+      "text": 0.9559733532492862,
+      "background": 0.020495401842021668,
+      "height": 1130,
+      "row": 32,
+      "control": 24
+    }
+  },
+  "pageErrors": [],
+  "browser": "Chrome 159.0.8154.113"
+}

@@ -2,7 +2,7 @@
 
 Stage C of the project. The same agent builds the same two screens with this design system and without it, and both are scored the same way. What is measured, and what counts as success, was fixed before any trial in [`docs/proof/c-preregistration.md`](../docs/proof/c-preregistration.md).
 
-**No trial has been run yet.** This folder is the set-up.
+**The test has been run.** The results are in [`docs/proof/c-results.md`](../docs/proof/c-results.md). To run it again, keep the 12 trials here and start from a new preregistration.
 
 | | |
 |---|---|
@@ -10,6 +10,9 @@ Stage C of the project. The same agent builds the same two screens with this des
 | `starter/` | The app both arms start from: Vite, React, TypeScript, Tailwind v4, a theme and density switch, an empty `src/screen.tsx` |
 | `score.ts` | Opens a finished trial in Chrome, runs axe and the checks, writes the result, the screenshots and the reviewer's sheet |
 | `lib/checks.ts` | Every check and every manual question. The preregistration lists the same ones; a test compares them |
+| `trials/` | Which arm each trial is, the message it was sent, the order and the times. `folder` is shortened to `~`, and raw transcripts are not committed, because they contain local paths |
+| `results/` | What the scorer measured, the filled-in review sheets, the screenshots and the reviewer's overall answer |
+| `review/` | The reviewer's instructions and the small browser tool it used |
 | `test/` | The scorer against small hand-made pages, and the two arms against each other |
 
 `proof/` is not part of `pnpm check`. The lint reads `packages/ui/src` and `apps`, and no app imports from here. Its own tests:

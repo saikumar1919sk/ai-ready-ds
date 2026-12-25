@@ -1,0 +1,21 @@
+{
+  "id": "app-207b70",
+  "brief": "c-1",
+  "arm": "baseline",
+  "run": 2,
+  "folder": "~/ui-trials/app-207b70",
+  "createdAt": "2026-12-25T10:40:09.730Z",
+  "commit": "da4cca9d06f551bafcd60d4fd7b801b0548e62e8",
+  "files": {
+    "index.html": "a841bb20f85bc04a18774845e2480a591e7eeaedd4f41d636a8aaa015552e40e",
+    "package.json": "ee647bdba0cbade205daa4e0f7d86cd300ade0db653b107ddd2d8bad15e4c377",
+    "pnpm-lock.yaml": "9b8c92b2cec30f387fb4ad5a8c473c14b433d20c9d27bb2d0a2a04b3b05029c6",
+    "shell/app.tsx": "dcef802cef6770ef1a7787439001b9b6d651664b62a64b571a07309468955f08",
+    "shell/main.tsx": "560c8c8dcaf62a747ff7fa8d8ebc83f2e9af256f57bb9180be0bfe7b9172cf13",
+    "shell/shell.css": "f441dff575828a6a3e24bcdd373037fbd7522a5e11aa81a8d759cb4d8ca8d25d",
+    "src/screen.tsx": "a987d168546e37bbf34ce20c7bd1ec7ccc172b48f49136b0229a2ad05942a34e",
+    "src/styles.css": "f525ed476f77122553efaf0f60213dd2f41415d360544928c8f7194489e896b2",
+    "tsconfig.json": "64178f25b083a3fed2022cabdecbf226a70404d41eedec764a062cbc2300bd35",
+    "vite.config.ts": "488fa238da8628186096471da73af62c6cae12f9f4a0eaeb81d5e2191d843a69"
+  }
+}
