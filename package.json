@@ -31,7 +31,10 @@
     "docs:dev": "pnpm --filter @ai-ready-ds/docs dev",
     "docs:typecheck": "pnpm --filter @ai-ready-ds/docs typecheck",
     "docs:test": "pnpm --filter @ai-ready-ds/docs test",
-    "docs:build": "pnpm --filter @ai-ready-ds/docs build"
+    "docs:build": "pnpm --filter @ai-ready-ds/docs build",
+    "proof:create": "pnpm --filter @ai-ready-ds/proof create",
+    "proof:score": "pnpm --filter @ai-ready-ds/proof score",
+    "proof:test": "pnpm --filter @ai-ready-ds/proof test"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

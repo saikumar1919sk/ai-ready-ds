@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Follow the shell's switches: dark:… applies in the dark theme, compact:… in compact density. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant compact (&:where([data-density="compact"], [data-density="compact"] *));
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+  }
+  body {
+    background-color: Canvas;
+    color: CanvasText;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "extends": "../packages/ui/tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "removeComments": false,
+    "rootDir": "../packages/ui/src",
+    "types": []
+  },
+  "include": [],
+  "files": ["../packages/ui/src/index.ts"]
+}

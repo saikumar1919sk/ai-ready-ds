@@ -1,0 +1,29 @@
+/* Styles for the shell only. Every colour is the page's own text colour, so the shell takes on the page's theme. */
+.shell-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+}
+.shell-title {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 600;
+}
+.shell-switch {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+  border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.shell-switch:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.shell-main {
+  padding: 24px;
+}
