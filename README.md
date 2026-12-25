@@ -4,7 +4,7 @@ An AI-ready design system: humans and AI coding agents can both read it and be c
 
 The docs site is live at https://groundwork-ui.vercel.app.
 
-**Status:** Phases 1 to 3 complete (tokens, 13 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is live and has been tested: see `docs/proof/b-docs-site.md`. Phase 5 (the with-and-without proof test) is set up and preregistered, but no trial has been run: see `docs/proof/c-preregistration.md` and `proof/README.md`.
+**Status:** Phases 1 to 3 complete (tokens, 13 core components, 8 AI patterns, agent rules, lint), on the Glacier Blue theme. Phase 4, the docs site (`apps/docs`), is live and has been tested: see `docs/proof/b-docs-site.md`. Phase 5, the with-and-without proof test, is done: 12 trials showed no measured advantage for the system. Both arms tied on accessibility, safety and coverage, and a blind AI reviewer preferred the baseline's clarity and spacing. See `docs/proof/c-results.md`.
 
 ## Quick start
 
@@ -128,6 +128,6 @@ The site is deployed on Vercel at https://groundwork-ui.vercel.app, from `main`:
 - Installed components use the app's fonts, not Geist, and `w-xs` in the app becomes the 4px token. Tailwind's other widths, colours and radii are unchanged.
 - No visual regression test. Figma and code are compared by names and options, not pixels.
 - No real screen-reader testing. Roles, labels and live regions are asserted in jsdom.
-- The reference app was written by the same author as the system. The independent agent comparison is Phase 5.
+- The reference app was written by the same author as the system. The independent agent comparison is in `docs/proof/c-results.md`: a small sample, one model and an AI reviewer, with no measured advantage for the system.
 - The reference app (`apps/demo`) uses Vite; the docs site (`apps/docs`) uses Next.js.
 - The glass shadow is only partly a token: its colours are tokens, but its offsets and blur are fixed in the token build script.

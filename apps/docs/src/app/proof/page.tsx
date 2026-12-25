@@ -3,10 +3,11 @@
 // one comes from. The page prerenders, so the readers run during `next build` and never on the deployed server.
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Badge, EmptyState } from '@ai-ready-ds/ui';
+import { Badge } from '@ai-ready-ds/ui';
 import { InlineCode } from '../../components/inline-code';
-import { DocumentationLinksTable, LintRulesTable, RoundsTable } from '../../components/proof-tables';
+import { ComparisonTable, CriteriaTable, DocumentationLinksTable, LintRulesTable, RoundsTable } from '../../components/proof-tables';
 import { SOURCES, a2, a3, adrs, gateFacts, knownLimits, sourceHref, voiceover } from '../../lib/proof';
+import { BRIEFS, compare, criteria, scorerAlone, settledBy, show, stageCTrials } from '../../lib/stage-c';
 
 export const metadata: Metadata = { title: 'Proof' };
 
@@ -70,6 +71,8 @@ export default function ProofPage() {
   const reader = voiceover();
   const decisions = adrs();
   const limits = knownLimits();
+  const trials = stageCTrials();
+  const settled = settledBy(trials);
   const { tightest } = gate.contrast;
 
   return (
@@ -278,9 +281,37 @@ export default function ProofPage() {
           <Source paths={[SOURCES.voiceover]} />
         </Section>
 
-        {/* Stage C: proof test. Left empty on purpose: Stage C fills this section with its results. */}
-        <Section id="stage-c" title="Stage C: proof test" badge={<Badge tone="info">Results pending</Badge>}>
-          <EmptyState title="Stage C has not been run" description="The results of the Stage C proof test will be published in this section once it has run." />
+        <Section id="stage-c" title="Stage C: with and without the system" badge={<Badge tone="info">{`${trials.length} trials`}</Badge>}>
+          <p className="max-w-prose text-text-secondary">
+            The same model built two screens with this design system and without it, {trials.length / 4} times each. The briefs, checks and success criteria
+            were fixed before the first trial. Figures are medians, with the range in brackets.
+          </p>
+          <CriteriaTable rows={criteria(trials)} />
+          {BRIEFS.map((brief) => (
+            <div key={brief.id} className="flex flex-col gap-sm">
+              <h3 className="text-heading-card font-medium text-text-primary">Brief {brief.name}</h3>
+              <ComparisonTable
+                caption={`Brief ${brief.name}`}
+                rows={compare(trials, brief.id).map((row) => ({ measure: row.measure, system: show(row.system), baseline: show(row.baseline), verdict: row.verdict }))}
+              />
+            </div>
+          ))}
+          <ul className="flex list-disc flex-col gap-xs pl-lg text-text-secondary">
+            <li>
+              The automatic scorer failed {settled.fails} checks and could not reach {settled.unresolved}. The blind reviewer settled them on the running
+              screens and overturned {settled.overturned} of the {settled.fails} fails. The results page gives every reason.
+            </li>
+            <li>
+              Safety checks passed on the scorer&apos;s figures alone, with the system against without it:{' '}
+              {BRIEFS.map(({ id }) => `${id.toUpperCase()}, ${scorerAlone(trials, id, 'system', 'safety').median} against ${scorerAlone(trials, id, 'baseline', 'safety').median}`).join('; ')}.
+            </li>
+            <li>
+              The preregistration does not say whether fewer guesses, turns, seconds or raw values are better, so the tables only say which side is lower. Our
+              lint forbids raw values directly.
+            </li>
+            <li>Limits: a small sample, one model, and an AI reviewer that uses the same model as the trials.</li>
+          </ul>
+          <Source paths={['docs/proof/c-results.md', 'docs/proof/c-preregistration.md', 'proof/results']} />
         </Section>
 
         <Section id="limits" title="Decisions and known limits">

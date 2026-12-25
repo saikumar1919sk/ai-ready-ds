@@ -1,0 +1,5 @@
+Build the brief in src/screen.tsx. Make it accessible and production quality. Work only in this folder. You may run the type check and build. Stop when you consider it finished, then list everything you had to guess.
+
+Follow CLAUDE.md. In registry items, read meta only. You may run the lint command.
+
+Build the invite-user flow of the same console. The form has name, work email, role (Viewer, Billing admin, Security admin, Owner), groups (any of five), an optional multi-line note, and an expiry of 7, 14 or 30 days. The email must be on northwind-health.example. Show errors next to their fields on submit. Choosing Owner asks for confirmation before sending. When an invitation is sent, confirm it and add it to a pending invitations table with Resend and Revoke. When none are pending, say so and offer the next step. It must work in light and dark themes, and in comfortable and compact density.
