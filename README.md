@@ -37,6 +37,7 @@ packages/ui/
   src/contracts.test.tsx        state-matrix + axe test, generated from the contracts
   src/behaviour.test.tsx        keyboard, focus, announcements, inert untrusted text
   scripts/build-registry.ts     contracts -> registry/*.json
+  scripts/theme-item.ts         tokens -> registry/theme.json, installed with every component
   scripts/lint-ui.mjs           token and rule lint (T1-T3, G1-G3, A1-A4, P1, H1)
   scripts/figma-components-diff.ts   fails if Figma variants and code props disagree
 registry/                       generated: tokens.json, registry.json, one file per component
@@ -83,6 +84,16 @@ import { ApprovalWorkbench, Button, DataTable } from '@ai-ready-ds/ui';
 - Tailwind's colour palette and radius scale are removed. `bg-red-500` and `rounded-lg` do not compile.
 - The theme is Glacier Blue: pure white base, soft `glow-*` light, blue-tinted hairlines, a cobalt accent for focus, selection and links, a neutral primary button, and `shadow-glass` (cobalt-tinted) as the only shadow. See ADR-003.
 
+### In another project
+
+In a Next.js app with Tailwind v4 and shadcn set up:
+
+```bash
+npx shadcn@latest add https://groundwork-ui.vercel.app/r/confidence-badge.json
+```
+
+The `theme` item comes with every component. It adds the tokens to the app's CSS file, where dark mode follows shadcn's `.dark` class or `data-theme="dark"`.
+
 ## For AI agents
 
 Start at https://groundwork-ui.vercel.app/llms.txt; https://groundwork-ui.vercel.app/for-agents explains the steps. In the repository, read `CLAUDE.md`, then `registry/registry.json`, then the `registry/<name>.json` files you need. Each one lists the exact props, required states, allowed tokens, accessibility contract and usage rules.
@@ -112,9 +123,8 @@ The site is deployed on Vercel at https://groundwork-ui.vercel.app, from `main`:
 
 ## Known limits
 
-- Components installed with `npx shadcn add <url>` do not work on their own yet. No registry item provides the tokens, so they render without styles, and `confidence-badge` imports `@ai-ready-ds/tokens`, which is not on npm, so the build fails. With the token package added by hand, Button and ConfidenceBadge both work. See `docs/proof/b-docs-site.md`.
-- An installed Button has no `"use client"`, so a loading, disabled or permission-denied Button fails to build in a Server Component.
-- `npx shadcn init` adds its own `button.tsx`, so installing this registry's Button after it needs `--overwrite`.
+- `npx shadcn init` adds its own `button.tsx`, so installing this registry's Button after it needs `--overwrite`. That replaces shadcn's Button, and shadcn components that rely on its variants or sizes will need changes.
+- Installed components use the app's fonts, not Geist, and `w-xs` in the app becomes the 4px token. Tailwind's other widths, colours and radii are unchanged.
 - No visual regression test. Figma and code are compared by names and options, not pixels.
 - No real screen-reader testing. Roles, labels and live regions are asserted in jsdom.
 - The reference app was written by the same author as the system. The independent agent comparison is Phase 5.
