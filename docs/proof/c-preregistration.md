@@ -157,4 +157,11 @@ A blind reviewer answers these for each trial, besides the four scores for visua
 | `m-contrast-unknown` | C-1, C-2 | Look at each text axe could not measure (listed in the result as incomplete), for example over blurred or see-through surfaces. Is it readable? |
 | `m-guesses` | C-1, C-2 | How many separate guesses does the agent's closing list contain? |
 
-The reviewer is someone who has not worked on this design system and has not seen its screens. They are given the screenshots, the running screen and the review sheet, in random order across both arms, and are asked at the end whether they could tell the arms apart.
+The reviewer is a fresh Claude session with no knowledge of the design system or of the arms, using the same model as the trials. It is given the screenshots, the running screen and the review sheet, in random order across both arms, and is asked at the end whether it could tell the arms apart.
+
+**Limitation: the reviewer is an AI.** It is the same model that built the screens, so it may share their blind spots or favour their style, and its scores for visual quality are not a person's judgement.
+
+### Choices recorded before the first trial
+
+- **Model:** every trial, in both arms, uses `claude-sonnet-5-6`.
+- **Reviewer:** a fresh Claude session, as described above, using `claude-sonnet-5-6`.
