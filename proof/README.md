@@ -52,17 +52,25 @@ What each arm gets:
 One fresh session for each folder, one message, no follow-up. Use the same model, settings and Claude Code version for all 12, and mix the order of the arms.
 
 ```bash
-ID=app-1a2b3c; MODEL=<full model name>; REPO=$PWD
-cd ~/ui-trials/$ID && claude -p "$(cat $REPO/proof/trials/$ID.prompt.txt)" \
+ID=app-1a2b3c; MODEL=claude-sonnet-5-6; REPO=$PWD
+cd ~/ui-trials/$ID && env -i HOME="$HOME" USER="$USER" PATH="$PATH" TMPDIR="$TMPDIR" LANG=en_US.UTF-8 \
+  CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 DISABLE_AUTOUPDATER=1 \
+  claude -p "$(cat $REPO/proof/trials/$ID.prompt.txt)" \
   --model $MODEL --setting-sources project --strict-mcp-config --no-chrome \
   --permission-mode acceptEdits --permission-prompts none \
   --allowedTools "Bash(pnpm typecheck)" "Bash(pnpm build)" "Bash(pnpm check)" "Bash(pnpm lint)" \
   --output-format stream-json --verbose > $REPO/proof/trials/$ID.transcript.jsonl; cd $REPO
 ```
 
-`--setting-sources project` and `--strict-mcp-config` are there to leave out your own settings, plugins and connectors, which would otherwise reach both arms. The flags are the same for both arms; `pnpm lint` does not exist in the baseline.
+`--setting-sources project` and `--strict-mcp-config` leave out your own settings, plugins and connectors, which would otherwise reach both arms. `env -i` starts from an empty environment, so nothing is inherited from a Claude Code session that starts the trials. `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` turns memory off, and `DISABLE_AUTOUPDATER=1` keeps the version the same for all 12. The flags are the same for both arms; `pnpm lint` does not exist in the baseline.
 
-This command has not been tried, because trying it would be a trial. Before the first real run, send a throwaway message in an empty folder and look at the first line of the output (`"subtype":"init"`): it lists the model, tools, plugins and connectors the session got.
+The command was tested on 25 December 2026 with throwaway messages in empty folders, with Claude Code 2.1.353. The first version, without `env -i` and the two variables in the command itself, still attached a memory folder (it was empty). With the command above:
+
+- the session reported the model `claude-sonnet-5-6`, no connectors, no memory and no personal plugins or skills;
+- editing in the folder and `pnpm check` worked; reading this repository, listing another folder and searching the web were denied;
+- Claude Code's own built-in skills and plugins, the account's email address and its standard attribution lines are still there. They are the same for both arms.
+
+Claude Code 2.1.353 prints an `unrecognized_model` warning for `claude-sonnet-5-6`. The answers still come from that model.
 
 Afterwards, check that the agent stayed in its folder. This should find nothing:
 
