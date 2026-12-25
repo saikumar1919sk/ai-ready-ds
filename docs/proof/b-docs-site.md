@@ -2,7 +2,7 @@
 
 Date: 2026-12-25. Branch: `proof/b-docs-site`. Site: https://groundwork-ui.vercel.app.
 
-Two tests of the deployed site. Lighthouse passes on every page tested, after two fixes. The shadcn install test failed: components install from the site, but do not work on their own, because the registry does not deliver the tokens.
+Two tests of the deployed site. Lighthouse passes on every page tested, after two fixes. The shadcn install test failed the first time, because the registry did not deliver the tokens. After the fix in [#16](https://github.com/saikumar1919sk/groundwork/pull/16) it was repeated, with all 21 items, and passed.
 
 ## Lighthouse
 
@@ -37,7 +37,7 @@ Both fixes are in [#14](https://github.com/saikumar1919sk/groundwork/pull/14).
 
 Not covered: mobile, dark mode, compact density and the other pages. An Accessibility score of 100 means the automatic checks passed, not that the page was tested with a screen reader.
 
-## shadcn install test
+## shadcn install test, first run
 
 **Result: failed.** The items install, but the app does not build, and Button has no styles. The cause is that the registry does not deliver the tokens.
 
@@ -82,4 +82,41 @@ To check that nothing else is missing, `@ai-ready-ds/tokens` was copied by hand 
 | Button height, radius, left padding | 24px, 0, 0 | 36px, 8px, 16px |
 | ConfidenceBadge | does not build | High, Medium and Low at 0.92, 0.70 and 0.30; 28px high, pill radius |
 
-So the first two problems explain the failed build and the missing styles. None of the four is fixed here; see "Known limits" in the README.
+So the first two problems explain the failed build and the missing styles. The first three are fixed in #16; the fourth is a known limit.
+
+## shadcn install test, second run
+
+**Result: passed.** Same day, same tool versions, a new folder and a new app, from the live site after #16 was deployed. This run installed all 21 components and patterns, not two, on one Server Component page.
+
+### What changed in the registry
+
+| Problem in the first run | Fix |
+|---|---|
+| Tokens not delivered | A `theme` item, which every component depends on, adds the token variables and the Tailwind theme to the app's CSS file. |
+| ConfidenceBadge imports a private package | The thresholds are installed as `lib/ds-tokens.ts`, built from the same tokens. |
+| Button has no `"use client"` | Every installed file that keeps state or attaches handlers starts with it. |
+
+Installing everything showed one more problem, before the fix was shipped. shadcn's default preset uses Base UI, and its CLI rewrites Radix's `asChild` for it. Dialog stopped compiling, and Tooltip lost the prop with no error. The installed files now write `asChild` as a spread, which the CLI leaves alone.
+
+### Results
+
+| Check | Result |
+|---|---|
+| `add …/r/button.json` | Passed, with `--overwrite`, because `init` adds shadcn's own `button.tsx`. |
+| `add …/r/confidence-badge.json` | Passed. |
+| The other 19 items, in one command | Passed. |
+| `cx`, the tokens and the thresholds come from this registry | Passed. No installed file mentions `@ai-ready-ds`. |
+| `next build` | Passed, with loading, disabled and permission-denied Buttons in a Server Component. |
+| Button styles | Passed: `rgb(9, 9, 11)` background, 36px high, 8px radius, 16px padding, as in the control. |
+| ConfidenceBadge styles | Passed: 28px high, pill radius, and the meter bar in its token colour. |
+| Dark, with shadcn's `.dark` class, and compact, with `data-density` | Passed: Button turns `rgb(250, 250, 250)` in dark and is 28px high in compact. |
+| Tooltip and Dialog | Passed. The tooltip opens on focus; the dialog opens, and closes on Escape. No button is nested in another. |
+| Browser console | No errors. |
+
+### Effect on the app
+
+The same app was built without the registry and measured too. A `max-w-lg` red box, `w-md`, `min-w-xs`, `basis-sm`, `max-w-2xl` and a shadcn Card had the same sizes, colours and radii in both, in light and dark. The install added 345 lines to `app/globals.css` and removed none.
+
+Not covered: apps that are not Next.js, presets other than the default, and shadcn components that use shadcn's own Button after ours replaces it.
+
+`apps/docs/test/agent-files.test.ts` now fails if an item uses an import or a token that is not installed with it.
