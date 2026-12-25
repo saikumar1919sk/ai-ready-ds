@@ -24,8 +24,8 @@ Code Connect would show each Figma component's real code beside it in Figma. Tha
 
 Both are part of `pnpm check`, which CI runs (`.github/workflows/check.yml`). They read the snapshots in `figma/`, which are refreshed through the Figma MCP connection.
 
-- **The docs site** gives every component and pattern a page with its props, tokens, required states and install command (`apps/docs`, at `/components/<name>` and `/patterns/<name>`, since #9). It is not deployed yet.
-- **Source links in Figma.** Each of the 21 component sets has a documentation link to its source file on GitHub (`packages/ui/src/components/*.tsx` or `packages/ui/src/patterns/*.tsx`), visible in Figma's right panel and Dev Mode. They were set with `componentSet.documentationLinks`, because the plugin API used through the MCP doesn't support dev resources. Component descriptions are unchanged, so `figma-components-diff` is unaffected. Once the docs site is live, these links will point to the docs pages instead.
+- **The docs site** gives every component and pattern a page with its props, tokens, required states and install command (`apps/docs`, at `/components/<name>` and `/patterns/<name>`, since #9). It is live at https://groundwork-ui.vercel.app.
+- **Source links in Figma.** Each of the 21 component sets has a documentation link to its docs page (`https://groundwork-ui.vercel.app/components/<name>` or `/patterns/<name>`), visible in Figma's right panel and Dev Mode. Each docs page links to the component's source on GitHub. They were set with `componentSet.documentationLinks`, because the plugin API used through the MCP doesn't support dev resources. Component descriptions are unchanged, so `figma-components-diff` is unaffected.
 
 ## On an Organization plan
 

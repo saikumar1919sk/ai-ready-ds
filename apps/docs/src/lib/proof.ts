@@ -14,6 +14,7 @@ import { contracts } from '@ai-ready-ds/ui/contracts';
 import { repoRoot } from './agent-files';
 import { githubFile, githubUrl } from './github';
 import { bullets, firstSentence, firstTable, lead, numbered, plain, section, type Table } from './markdown';
+import { homepage } from './site';
 import { contrastReport } from './tokens';
 
 const root = repoRoot();
@@ -166,11 +167,12 @@ export function a3() {
 
 /* A2: Code Connect */
 
+/** The documentation links on the Figma component sets. `page` is the path on the published site, or the whole link if it is elsewhere. */
 export function a2() {
   const md = read(SOURCES.a2);
   const intro = need(md.split(/\n\s*\n/).find((paragraph, i) => i > 0 && !paragraph.startsWith('#') && !paragraph.startsWith('Date:')), `${SOURCES.a2}: the summary`);
   const snapshot = JSON.parse(read(SOURCES.snapshot)) as { componentSets: { name: string; nodeId: string; documentationLinks?: string[] }[] };
-  const links = snapshot.componentSets.flatMap((set) => (set.documentationLinks ?? []).map((href) => ({ name: set.name, nodeId: set.nodeId, href })));
+  const links = snapshot.componentSets.flatMap((set) => (set.documentationLinks ?? []).map((href) => ({ name: set.name, nodeId: set.nodeId, href, page: href.startsWith(`${homepage}/`) ? href.slice(homepage.length) : href })));
   return {
     result: firstSentence(intro),
     summary: plain(intro),

@@ -73,7 +73,7 @@ The block has no live region until "Report as safe" is activated. The page has n
 
 | # | Do | Expect | Pass | Fail |
 |---|---|---|---|---|
-| 1 | Press Cmd+R to reload, and wait for the page to finish loading. | "**AI-Ready DS demo**", the page title, when the load ends. | ☐ | ☐ |
+| 1 | Press Cmd+R to reload, and wait for the page to finish loading. | "**Groundwork demo**", the page title, when the load ends. | ☐ | ☐ |
 | 2 | Press Tab four times. You pass the "Scenario" select and the "Theme: light" and "Density: comfortable" buttons. | On the fourth press: "**FinOps approval**, selected, tab, 1 of 3". | ☐ | ☐ |
 | 3 | Press Right Arrow twice. | First: "**IAM users**, selected, tab, 2 of 3". Then: "**FinOps fresh-agent test**, selected, tab, 3 of 3". | ☐ | ☐ |
 | 4 | Press VO+Cmd+H twice. | First: "heading level 2, **Billing dispute from Acme Logistics**". Then: "heading level 2, **DSP-4821 Issue a $1,240.00 credit for a duplicate charge**". | ☐ | ☐ |

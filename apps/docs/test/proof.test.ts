@@ -1,12 +1,14 @@
 // The readers behind /proof. Each one throws when a document loses the heading or table it reads, which fails the
 // build; these tests also check that what they read agrees with the repository.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, test } from 'node:test';
 import { repoRoot } from '../src/lib/agent-files';
+import { contractsOf, hrefOf } from '../src/lib/contracts';
 import { githubUrl } from '../src/lib/github';
 import { SOURCES, a2, a3, adrs, gateFacts, knownLimits, lintRules, voiceover } from '../src/lib/proof';
+import { homepage } from '../src/lib/site';
 
 const root = repoRoot(import.meta.dirname);
 
@@ -39,14 +41,12 @@ describe('/proof readers', () => {
     assert.ok(result.fixesInRound3.closed.every((id) => result.problems.round2.some((problem) => problem.id === id)));
   });
 
-  test('A2: one documentation link per component set, each to a file that exists', () => {
+  test('A2: one documentation link per component set, each to the docs page of a contract', () => {
     const result = a2();
     assert.equal(result.links.length, result.sets);
-    for (const link of result.links) {
-      const path = link.href.replace(`${githubUrl}/blob/main/`, '');
-      assert.notEqual(path, link.href, `${link.name}: ${link.href} is not in this repository`);
-      assert.ok(existsSync(join(root, path)), `${link.name}: ${path} does not exist`);
-    }
+    const pages = new Set([...contractsOf('component'), ...contractsOf('pattern')].map((contract) => `${homepage}${hrefOf(contract)}`));
+    for (const link of result.links) assert.ok(pages.has(link.href), `${link.name}: ${link.href} is not the docs page of a contract on ${homepage}`);
+    assert.equal(new Set(result.links.map((link) => link.href)).size, result.sets, 'two component sets link to the same page');
   });
 
   test('VoiceOver says "Written, not yet run" for as long as the script says it has not been run', () => {

@@ -7,7 +7,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { typeOf, type JsonSchema } from './json-schema';
 import { sections } from './nav';
-import { site } from './site';
+import { productName, site, tagline } from './site';
 
 /** The monorepo root: the first directory above the working directory that holds registry/registry.json. */
 export function repoRoot(from = process.cwd()): string {
@@ -79,9 +79,9 @@ export function llmsTxt(root: string, origin = site): string {
   const of = (kind: IndexItem['kind']) => index.items.filter((item) => item.kind === kind);
   const itemLink = (item: IndexItem) => link(item.title, item.url, `${item.description} Page: ${origin}${pageOf(item)}`);
   return [
-    '# AI-Ready DS',
+    `# ${productName}`,
     '',
-    `> ${index.description}`,
+    `> ${tagline}. ${index.description}`,
     '',
     `Version ${index.version}. Every component and pattern is a registry item: read \`meta\` in its JSON for the props, slots, callbacks, required states, allowed tokens, accessibility and usage. Do not read \`files[].content\` for answers; it is the source, there for installing. The rules are in CLAUDE.md, copied in full into /llms-full.txt. Run \`pnpm ui:lint\` on your code and fix each failure by its rule ID.`,
     '',
@@ -183,9 +183,9 @@ export function llmsFull(root: string, origin = site): string {
     .filter((file) => file.endsWith('.md'))
     .sort();
   return [
-    '# AI-Ready DS: full context for agents',
+    `# ${productName}: full context for agents`,
     '',
-    `> ${index.description}`,
+    `> ${tagline}. ${index.description}`,
     '',
     `Generated from the repository when the site was built: CLAUDE.md, the rule files in .claude/rules/, the token list and a summary of every contract in the registry (version ${index.version}). The index of addresses is ${origin}/llms.txt.`,
     '',

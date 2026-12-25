@@ -45,7 +45,7 @@ export function LintRulesTable({ rows }: { rows: { id: string; text: string }[] 
   );
 }
 
-export function DocumentationLinksTable({ rows }: { rows: { name: string; nodeId: string; href: string }[] }) {
+export function DocumentationLinksTable({ rows }: { rows: { name: string; nodeId: string; href: string; page: string }[] }) {
   return (
     <DataTable
       caption="Documentation links on the Figma component sets"
@@ -53,13 +53,13 @@ export function DocumentationLinksTable({ rows }: { rows: { name: string; nodeId
       columns={[
         { key: 'name', header: 'Component set' },
         { key: 'nodeId', header: 'Figma node', mono: true },
-        { key: 'href', header: 'Links to' },
+        { key: 'page', header: 'Docs page' },
       ]}
       rows={rows}
       renderCell={(row, key) =>
-        key === 'href' ? (
+        key === 'page' ? (
           <a href={String(row.href)} className={`break-all rounded-control font-mono text-data text-text-accent underline ${FOCUS}`}>
-            {String(row.href).replace(/^.*\/blob\/main\//, '')}
+            {row.page}
           </a>
         ) : (
           row[key]
