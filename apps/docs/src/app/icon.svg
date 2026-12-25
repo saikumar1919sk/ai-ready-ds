@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+  <!-- The mark in the site header. A file cannot read CSS variables, so these are the light values of
+       interactive.primary, interactive.accent and radius.mark. Update them if those tokens change. -->
+  <rect width="16" height="16" rx="4" fill="#09090b"/>
+  <circle cx="8" cy="8" r="2" fill="#2563eb"/>
+</svg>

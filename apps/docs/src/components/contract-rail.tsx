@@ -36,7 +36,7 @@ export function ContractRail({ contract }: { contract: Contract }) {
           <li key={token.name}>
             <Link
               href={`/tokens?q=${token.name}#explorer`}
-              className={`flex items-center gap-sm rounded-control font-mono text-data text-text-primary hover:bg-surface-tint ${FOCUS}`}
+              className={`flex min-h-control-sm items-center gap-sm rounded-control font-mono text-data text-text-primary hover:bg-surface-tint ${FOCUS}`}
             >
               <span className="flex w-xl shrink-0">
                 <TokenPreview token={token} />
