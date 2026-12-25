@@ -56,7 +56,7 @@ export function App() {
 
   return (
     // overflow-clip, not overflow-hidden: hidden makes this root a scroll container, which the glow layers could scroll
-    // sideways, and which stopped the workbench's sticky decision bar from sticking to the viewport. Clip does neither.
+    // sideways, and which would stop any sticky element inside it from sticking to the viewport. Clip does neither.
     <div className="relative min-h-screen overflow-clip bg-surface-base font-sans text-body text-text-primary antialiased">
       <div aria-hidden="true" className="pointer-events-none absolute -right-1/4 -top-1/2 h-full w-2/3 rounded-pill bg-glow-primary/60 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-1/2 -left-1/4 h-full w-1/2 rounded-pill bg-glow-secondary/80 blur-3xl" />

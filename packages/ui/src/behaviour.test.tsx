@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { Button, Checkbox, DataTable, Dialog, ExecutionTrace, FormField, Input, Tabs, Textarea, Toast, Tooltip } from './index';
 import { ApprovalWorkbench } from './patterns/approval-workbench';
 import { AuditLogRow } from './patterns/audit-log-row';
-import { sampleProposal } from './patterns/approval-workbench.contract';
+import { approvalWorkbenchContract, sampleProposal } from './patterns/approval-workbench.contract';
 import { ConfidenceBadge, confidenceLevel } from './patterns/confidence-badge';
 import { confidenceBadgeContract } from './patterns/confidence-badge.contract';
 import { IdempotencyBanner } from './patterns/idempotency-banner';
@@ -257,6 +257,19 @@ describe('AI patterns', () => {
     await userEvent.click(reject);
     await userEvent.click(review);
     expect([on.onApprove, on.onReject, on.onRequestReview].map((f) => f.mock.calls.length)).toEqual([0, 1, 1]);
+  });
+
+  // Found by the Stage C proof test: the bar was `sticky`, so it hid the evidence and the note on any window shorter than the card.
+  // jsdom has no layout, so this checks the cause: nothing in the workbench is taken out of the normal flow over the evidence.
+  it.each(Object.entries(approvalWorkbenchContract.fixtures))('never floats the decision bar over the evidence: %s', (_state, fixture) => {
+    render(<>{fixture()}</>);
+    const article = screen.getByRole('article');
+    const bar = article.querySelector(':scope > footer')!;
+    expect(bar).toBe(article.lastElementChild);
+    for (const el of [article, bar]) {
+      const lifted = [...el.classList].filter((c) => /(^|:)(sticky|fixed|absolute)$|(^|:)-(m[tby]?|translate-y)-/.test(c));
+      expect(lifted, 'the decision bar must follow the evidence, not cover it').toEqual([]);
+    }
   });
 
   it('gives a reason even when the screen passes none', () => {

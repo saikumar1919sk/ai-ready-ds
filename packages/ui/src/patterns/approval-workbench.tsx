@@ -41,7 +41,8 @@ const NO_REASON = 'You do not have permission to approve this.';
 
 /**
  * Where a person decides on one agent proposal. Evidence and the reviewer note sit on a solid card;
- * the decision bar is frosted glass because it floats above the evidence.
+ * the decision bar is a frosted glass toolbar below that card. It scrolls with the card and never floats over it:
+ * a bar pinned to the window would hide the evidence, the note or the focused control on any window shorter than the card.
  */
 export function ApprovalWorkbench({ itemId, title, subtitle, confidence, citations = [], quarantined = [], steps, audit, decision = 'pending', permission = 'allowed', permissionReason, approveLabel = 'Approve', note, defaultNote = '', onApprove, onReject, onRequestReview, onNoteChange, className }: ApprovalWorkbenchProps) {
   const headingId = React.useId();
@@ -117,7 +118,7 @@ export function ApprovalWorkbench({ itemId, title, subtitle, confidence, citatio
         )}
         {audit && <AuditLogRow {...audit} />}
       </div>
-      <footer className="sticky bottom-lg flex flex-wrap items-center gap-sm rounded-glass border border-border-glass bg-surface-glass px-lg py-md shadow-glass backdrop-blur-glass">
+      <footer className="flex flex-wrap items-center gap-sm rounded-glass border border-border-glass bg-surface-glass px-lg py-md shadow-glass backdrop-blur-glass">
         {pending ? (
           <>
             <div className="flex min-w-0 flex-1 flex-col">
