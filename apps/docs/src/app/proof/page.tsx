@@ -7,7 +7,7 @@ import { Badge } from '@ai-ready-ds/ui';
 import { InlineCode } from '../../components/inline-code';
 import { ComparisonTable, CriteriaTable, DocumentationLinksTable, LintRulesTable, RoundsTable } from '../../components/proof-tables';
 import { SOURCES, a2, a3, adrs, gateFacts, knownLimits, sourceHref, voiceover } from '../../lib/proof';
-import { BRIEFS, compare, criteria, settledBy, show, stageCTrials } from '../../lib/stage-c';
+import { BRIEFS, compare, criteria, scorerAlone, settledBy, show, stageCTrials } from '../../lib/stage-c';
 
 export const metadata: Metadata = { title: 'Proof' };
 
@@ -288,16 +288,22 @@ export default function ProofPage() {
           </p>
           <CriteriaTable rows={criteria(trials)} />
           {BRIEFS.map((brief) => (
-            <ComparisonTable
-              key={brief.id}
-              caption={`Brief ${brief.name}`}
-              rows={compare(trials, brief.id).map((row) => ({ measure: row.measure, system: show(row.system), baseline: show(row.baseline), verdict: row.verdict }))}
-            />
+            <div key={brief.id} className="flex flex-col gap-sm">
+              <h3 className="text-heading-card font-medium text-text-primary">Brief {brief.name}</h3>
+              <ComparisonTable
+                caption={`Brief ${brief.name}`}
+                rows={compare(trials, brief.id).map((row) => ({ measure: row.measure, system: show(row.system), baseline: show(row.baseline), verdict: row.verdict }))}
+              />
+            </div>
           ))}
           <ul className="flex list-disc flex-col gap-xs pl-lg text-text-secondary">
             <li>
               The automatic scorer failed {settled.fails} checks and could not reach {settled.unresolved}. The blind reviewer settled them on the running
-              screens and overturned {settled.overturned} of the {settled.fails} fails. The results page gives the scorer&apos;s own figures and every reason.
+              screens and overturned {settled.overturned} of the {settled.fails} fails. The results page gives every reason.
+            </li>
+            <li>
+              Safety checks passed on the scorer&apos;s figures alone, with the system against without it:{' '}
+              {BRIEFS.map(({ id }) => `${id.toUpperCase()}, ${scorerAlone(trials, id, 'system', 'safety').median} against ${scorerAlone(trials, id, 'baseline', 'safety').median}`).join('; ')}.
             </li>
             <li>
               The preregistration does not say whether fewer guesses, turns, seconds or raw values are better, so the tables only say which side is lower. Our
