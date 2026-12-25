@@ -9,6 +9,7 @@
     "zod"
   ],
   "registryDependencies": [
+    "theme",
     "cx"
   ],
   "files": [

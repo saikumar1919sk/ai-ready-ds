@@ -57,7 +57,75 @@ describe('/r: the registry, served', () => {
 
   test('with the site address, dependencies on this registry become full addresses', () => {
     const item = JSON.parse(servedFile(root, 'dialog.json', 'https://example.test')) as RegistryItem;
-    assert.deepEqual(item.registryDependencies, ['https://example.test/r/cx.json', 'https://example.test/r/button.json']);
+    assert.deepEqual(item.registryDependencies, ['https://example.test/r/theme.json', 'https://example.test/r/cx.json', 'https://example.test/r/button.json']);
+  });
+});
+
+// What `npx shadcn add` gives an app is the item and everything it depends on, and nothing else from this repository.
+describe('an installed item has everything it needs', () => {
+  type CssTree = { [key: string]: string | CssTree };
+  type Installed = RegistryItem & { dependencies?: string[]; cssVars?: { theme: Record<string, string> }; css?: CssTree };
+  const itemOf = (name: string) => JSON.parse(readFileSync(join(root, 'registry', `${name}.json`), 'utf8')) as Installed;
+  const withDependencies = (name: string, seen = new Map<string, Installed>()): Map<string, Installed> => {
+    if (seen.has(name)) return seen;
+    const item = itemOf(name);
+    seen.set(name, item);
+    for (const dependency of item.registryDependencies ?? []) withDependencies(dependency, seen);
+    return seen;
+  };
+  const contractItems = index.items.filter((item) => item.kind !== 'lib');
+  const theme = itemOf('theme').css ?? {};
+  const utilities = itemOf('theme').cssVars?.theme ?? {};
+
+  test('every import is react, a declared npm package or an installed file', () => {
+    for (const { name } of contractItems) {
+      const installed = [...withDependencies(name).values()];
+      const packages = new Set(['react', ...installed.flatMap((item) => item.dependencies ?? [])]);
+      const files = installed.flatMap((item) => item.files ?? []);
+      const paths = new Set(files.map((file) => file.path.replace(/\.tsx?$/, '')));
+      for (const file of files) {
+        for (const [, from = ''] of file.content.matchAll(/^(?:import|export)\s[^;]*?from '([^']+)'/gm)) {
+          const path = from.startsWith('@/') ? from.slice(2) : from.startsWith('./') ? join(file.path, '..', from) : null;
+          assert.ok(path ? paths.has(path) : packages.has(from), `${name}: ${file.path} imports ${from}, which is not installed with it`);
+        }
+      }
+    }
+  });
+
+  test('every token a contract lists reaches the app as a utility and a variable', () => {
+    const light = theme[':root, [data-theme="light"]'] as Record<string, string>;
+    // shadow-glass uses its colours through --ds-shadow-glass-elevation; every other utility names its variable directly.
+    const values = [...Object.values(utilities), ...Object.values(theme).flatMap((rule) => (typeof rule === 'object' && rule['--ds-shadow-glass-elevation'] ? [String(rule['--ds-shadow-glass-elevation'])] : []))];
+    for (const { name } of contractItems) {
+      assert.ok(withDependencies(name).has('theme'), `${name} does not depend on the theme`);
+      for (const token of itemOf(name).meta?.tokens ?? []) {
+        const variable = `--ds-${token.replace(/\./g, '-')}`;
+        assert.ok(light[variable], `${name}: ${variable} is not in the theme`);
+        assert.ok(values.some((value) => value.includes(`var(${variable})`)), `${name}: no utility uses ${variable}`);
+      }
+    }
+  });
+
+  test('the theme takes nothing from the app: no resets, no fonts, and max-w-lg keeps its width', () => {
+    assert.ok(Object.keys(utilities).length > 0);
+    for (const name of Object.keys(utilities)) assert.doesNotMatch(name, /\*|^-|^font-/);
+    // The shadcn CLI fails on declarations placed directly in an at-rule of `css`.
+    for (const [key, rule] of Object.entries(theme)) if (key.startsWith('@')) for (const value of Object.values(rule)) assert.equal(typeof value, 'object', `${key} holds a declaration`);
+    assert.equal(utilities['max-width-lg'], 'var(--container-lg)');
+    // Every variable a value refers to is defined by the theme itself or, for the widths, by Tailwind.
+    const defined = new Set(JSON.stringify(theme).match(/--ds-[a-z0-9-]+(?=":)/g));
+    for (const used of JSON.stringify([theme, utilities]).match(/(?<=var\()--ds-[a-z0-9-]+/g) ?? []) assert.ok(defined.has(used), `${used} is used but not defined`);
+  });
+
+  test('no file has an asChild attribute, which the shadcn CLI rewrites for Base UI', () => {
+    for (const { name } of contractItems) for (const file of itemOf(name).files ?? []) assert.doesNotMatch(file.content, /<[^<>]*\sasChild(?=[\s=>])/, `${name}: ${file.path}`);
+  });
+
+  test('files that attach handlers or keep state are client files, and FormField is not', () => {
+    const startsClient = (name: string) => /^'use client';/.test(itemOf(name).files?.[0]?.content ?? '');
+    for (const name of ['button', 'checkbox', 'data-table', 'dialog', 'toast', 'quarantined-content', 'approval-workbench']) assert.ok(startsClient(name), `${name} has no 'use client'`);
+    // Its child is a function, which a Server Component cannot pass to a client file.
+    assert.ok(!startsClient('form-field'));
   });
 });
 

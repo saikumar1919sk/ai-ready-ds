@@ -6,6 +6,14 @@
   "tokens": "/r/tokens.json",
   "items": [
     {
+      "name": "theme",
+      "type": "registry:lib",
+      "kind": "lib",
+      "title": "Theme",
+      "description": "The tokens, as CSS variables and Tailwind utilities, added to the app's CSS file. Every component depends on it.",
+      "url": "/r/theme.json"
+    },
+    {
       "name": "cx",
       "type": "registry:lib",
       "kind": "lib",
